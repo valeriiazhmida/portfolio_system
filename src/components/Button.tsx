@@ -1,0 +1,93 @@
+import { useId, type ButtonHTMLAttributes, type MouseEvent } from 'react';
+
+export type ButtonVariant = 'primary' | 'secondary';
+export type ButtonSize = 'md' | 'lg';
+
+export interface ButtonProps
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'disabled'> {
+  /** Вигляд кнопки: `primary` — на акценті, `secondary` — без заливки, з межею. */
+  variant?: ButtonVariant;
+  /** Розмір: `md` — звичайний, `lg` — великий. */
+  size?: ButtonSize;
+  /** Вимкнена кнопка. Лишається у фокусі (aria-disabled), клік не спрацьовує. */
+  disabled?: boolean;
+  /** Пояснення під вимкненою кнопкою, звʼязане з нею через aria-describedby. */
+  disabledReason?: string;
+}
+
+const base =
+  'inline-flex items-center justify-center rounded-control font-ui text-button cursor-pointer ' +
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text';
+
+const sizes: Record<ButtonSize, string> = {
+  md: 'px-6 py-3',
+  lg: 'px-8 py-4',
+};
+
+const variants: Record<ButtonVariant, string> = {
+  primary:
+    'bg-accent text-on-accent shadow-control hover:bg-text hover:text-canvas hover:shadow-none',
+  secondary:
+    'border-2 border-text-muted bg-transparent text-text hover:bg-surface',
+};
+
+const disabledStyles: Record<ButtonVariant, string> = {
+  primary: 'bg-line text-text-muted cursor-not-allowed',
+  secondary: 'border-2 border-line bg-transparent text-text-muted cursor-not-allowed',
+};
+
+/**
+ * Кнопка дизайн-системи. Два варіанти (основна й другорядна), два розміри.
+ * Вимкнена кнопка не використовує атрибут `disabled`, тому лишається у фокусі.
+ */
+export function Button({
+  variant = 'primary',
+  size = 'md',
+  disabled = false,
+  disabledReason,
+  className = '',
+  children,
+  onClick,
+  type = 'button',
+  ...rest
+}: ButtonProps) {
+  const reasonId = useId();
+  const hasReason = disabled && Boolean(disabledReason);
+
+  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+    if (disabled) {
+      event.preventDefault();
+      return;
+    }
+    onClick?.(event);
+  };
+
+  const classes = [
+    base,
+    sizes[size],
+    disabled ? disabledStyles[variant] : variants[variant],
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  return (
+    <div className="inline-flex flex-col items-start gap-2">
+      <button
+        {...rest}
+        type={type}
+        aria-disabled={disabled || undefined}
+        aria-describedby={hasReason ? reasonId : rest['aria-describedby']}
+        onClick={handleClick}
+        className={classes}
+      >
+        {children}
+      </button>
+      {hasReason && (
+        <p id={reasonId} className="font-ui text-nav text-text-muted">
+          {disabledReason}
+        </p>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,80 @@
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { Button } from './Button';
+
+const meta = {
+  title: 'Components/Button',
+  component: Button,
+  tags: ['autodocs'],
+  argTypes: {
+    variant: { control: 'select', options: ['primary', 'secondary'] },
+    size: { control: 'select', options: ['md', 'lg'] },
+    disabled: { control: 'boolean' },
+  },
+  args: {
+    children: 'Написати мені',
+    variant: 'primary',
+    size: 'md',
+    disabled: false,
+    disabledReason: 'Кнопка стане активною, коли заповнено всі поля.',
+  },
+  parameters: {
+    docs: {
+      description: {
+        component: `
+Кнопка для головних і другорядних дій на сайті. Є два варіанти (\`primary\`, \`secondary\`), два розміри (\`md\`, \`lg\`) і чотири стани: звичайний, hover, focus, disabled.
+
+## Параметри
+
+| Параметр | Значення | За замовчуванням |
+| --- | --- | --- |
+| \`variant\` | \`primary\` (на \`accent\`), \`secondary\` (без заливки, межа \`text-muted\`) | \`primary\` |
+| \`size\` | \`md\` (звичайний), \`lg\` (великий) | \`md\` |
+| \`disabled\` | \`true\` вимикає кнопку через \`aria-disabled\` | \`false\` |
+| \`disabledReason\` | пояснення під вимкненою кнопкою, звʼязане через \`aria-describedby\` | немає |
+| \`onClick\`, \`type\`, інші атрибути \`button\` | передаються кнопці | \`type="button"\` |
+
+## Варіанти і стани
+
+- **Основна:** текст \`on-accent\` на \`accent\`, контраст 6,29:1. На hover фон стає \`text\`, а текст \`canvas\`. Під кнопкою тінь \`shadow-control\`.
+- **Другорядна:** без заливки, межа \`text-muted\` (на \`canvas\` 5,28:1, не менше 3:1), текст \`text\`. На hover фон \`surface\`.
+- **Focus (Tab):** контур 2 px кольору \`text\` з відступом 8 px, контраст з \`canvas\` 13,75:1.
+- **Disabled:** \`aria-disabled="true"\` замість атрибута \`disabled\`, тому кнопка лишається у фокусі й читається екранним диктором. Клік не спрацьовує. Пояснення під кнопкою звʼязане з нею через \`aria-describedby\`. Вимкнена основна: \`text-muted\` на \`line\`; вимкнена другорядна: межа \`line\`, текст \`text-muted\`.
+- Текст у робочих станах (звичайний, hover, focus) має контраст не менше 4,5:1.
+
+## Токени
+
+Кольори: \`accent\`, \`on-accent\`, \`text\`, \`text-muted\`, \`canvas\`, \`surface\`, \`line\`. Радіус: \`rounded-control\`. Текст: \`text-button\` (пояснення — \`text-nav\`), шрифт \`font-ui\`. Тінь: \`shadow-control\`. Відступи: \`md\` — 12 і 24 px (\`py-3 px-6\`), \`lg\` — 16 і 32 px (\`py-4 px-8\`), проміжок до пояснення 8 px (\`gap-2\`).
+
+## Коли використовувати
+
+- \`primary\` — одна головна дія на екрані (наприклад, «Написати мені»).
+- \`secondary\` — другорядна дія поруч з основною або сама, коли головної немає.
+- \`lg\` — для головного екрана й великих блоків, \`md\` — всюди інде.
+- Якщо дія веде на іншу сторінку, використовуй посилання, а не кнопку.
+- Вимикай кнопку лише разом з \`disabledReason\`: людина має розуміти, чому вона неактивна.
+
+## Як брати в код
+
+\`\`\`tsx
+import { Button } from '@/components/Button';
+
+<Button variant="primary" size="lg" onClick={send}>Написати мені</Button>
+
+<Button
+  variant="secondary"
+  disabled={!isValid}
+  disabledReason="Заповніть імʼя та email."
+>
+  Надіслати
+</Button>
+\`\`\`
+`,
+      },
+    },
+  },
+} satisfies Meta<typeof Button>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
