@@ -1,0 +1,94 @@
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { Navigation } from './Navigation';
+
+const items = [
+  { label: 'Проєкти', href: '#projects' },
+  { label: 'Про мене', href: '#about' },
+  { label: 'Контакти', href: '#contacts' },
+];
+
+const meta = {
+  title: 'Components/Navigation',
+  component: Navigation,
+  tags: ['autodocs'],
+  argTypes: {
+    active: {
+      control: {
+        type: 'select',
+        labels: {
+          '#projects': 'Проєкти',
+          '#about': 'Про мене',
+          '#contacts': 'Контакти',
+        },
+      },
+      options: ['#projects', '#about', '#contacts'],
+    },
+  },
+  args: { items, active: '#projects' },
+  decorators: [
+    (Story) => (
+      <div className="rounded-card bg-canvas p-4">
+        <Story />
+        <p className="mt-8 font-ui text-nav text-text-muted">
+          Текст сторінки під меню. На вузькому екрані відкрите меню лягає поверх
+          нього й не зсуває його вниз.
+        </p>
+      </div>
+    ),
+  ],
+  parameters: {
+    layout: 'padded',
+    docs: {
+      description: {
+        component: `
+Меню сайту. На широкому екрані пункти стоять у рядок, на вузькому згортаються в кнопку «Меню». Щоб побачити вузький екран, обери розмір у кнопці Viewport у тулбарі Storybook.
+
+## Параметри
+
+| Параметр | Значення | За замовчуванням |
+| --- | --- | --- |
+| \`items\` | список пунктів \`{ label, href }\` | обовʼязковий |
+| \`active\` | \`href\` активного пункту; він отримує \`aria-current="page"\` | немає активного |
+| \`label\` | назва меню для екранного диктора | «Головне меню» |
+
+## Варіанти і стани
+
+- **Default:** текст \`text\`, без фону.
+- **Hover:** фон \`surface\` (у відкритому меню на вузькому екрані — \`canvas\`, бо фон панелі вже \`surface\`).
+- **Focus (Tab):** контур 2 px кольору \`text\` з відступом 8 px; контраст з \`canvas\` і \`surface\` значно вищий за 3:1.
+- **Активний пункт:** текст \`accent\` з підкресленням 2 px (відступ від тексту 4 px) того ж кольору, без заливки. Підкреслення не займає місця: відступи всіх пунктів однакові, а текст не зсувається. Контраст \`accent\` з \`canvas\` 4,91:1, з \`surface\` (відкрите меню) 5,63:1. Колір тексту сам по собі не ознака (з \`text\` лише 2,8:1), тому є ще підкреслення; пункт також має \`aria-current="page"\`. Hover і focus працюють як у решти пунктів.
+- **Вузький екран (менше ширини \`md\`):** кнопка «Меню» (\`secondary\`) з \`aria-expanded\`. Відкрите меню — панель поверх контенту (\`surface\`, межа \`line\`, \`rounded-card\`), сторінка не зсувається. Закривається клавішею Escape (фокус повертається на кнопку) або вибором пункту.
+
+## Токени
+
+Кольори: \`text\`, \`surface\`, \`canvas\`, \`line\`, \`accent\` (текст і підкреслення активного), \`line\` (межа панелі). Радіуси: \`rounded-control\` (пункти), \`rounded-card\` (панель). Текст: \`text-nav\`, шрифт \`font-ui\`. Відступи: пункт 16 і 8 px (\`px-4 py-2\`), проміжки 8 px (\`gap-2\`), панель 16 px (\`p-4\`).
+
+## Коли використовувати
+
+- Одна навігація в шапці сайту, на кожній сторінці.
+- Тримай 3–5 пунктів: довге меню не вміститься в рядок.
+- Для дій («Написати мені») використовуй \`Button\`, а не пункт меню.
+
+## Як брати в код
+
+\`\`\`tsx
+import { Navigation } from '@/components/Navigation';
+
+<Navigation
+  items={[
+    { label: 'Проєкти', href: '/projects' },
+    { label: 'Про мене', href: '/about' },
+  ]}
+  active="/projects"
+/>
+\`\`\`
+`,
+      },
+    },
+  },
+} satisfies Meta<typeof Navigation>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
