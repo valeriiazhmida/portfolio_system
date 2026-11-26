@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import { Button } from './Button';
 
 export interface NavigationItem {
   /** Текст пункту. */
@@ -33,7 +32,7 @@ const linkActiveInPanel = `${activeMark} hover:bg-canvas`;
 
 /**
  * Навігація сайту. Від ширини `md` пункти стоять у рядок. На вужчому екрані
- * меню згортається в кнопку «Меню»: відкрите, воно лежить поверх контенту
+ * меню згортається в кнопку-бургер (три риски; у відкритому стані хрестик): відкрите, воно лежить поверх контенту
  * (не зсуває сторінку) і закривається клавішею Escape.
  */
 export function Navigation({
@@ -81,18 +80,35 @@ export function Navigation({
       <ul className="hidden items-center gap-2 md:flex">{renderItems()}</ul>
 
       <div ref={wrapperRef} className="md:hidden">
-        <Button
-          variant="secondary"
+        <button
+          type="button"
+          aria-label="Меню"
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((value) => !value)}
+          className="flex cursor-pointer items-center justify-center rounded-control p-3 text-text hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
         >
-          Меню
-        </Button>
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            {open ? (
+              <path d="M6 6l12 12M18 6L6 18" />
+            ) : (
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            )}
+          </svg>
+        </button>
         {open && (
           <ul
             id={panelId}
-            className="absolute left-0 top-full z-10 mt-2 flex w-full flex-col gap-2 rounded-card border border-line bg-surface p-4"
+            className="absolute right-0 top-full z-10 mt-2 flex w-max min-w-full flex-col gap-2 rounded-card border border-line bg-surface p-4"
           >
             {renderItems(() => setOpen(false))}
           </ul>

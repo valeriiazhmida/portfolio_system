@@ -31,6 +31,7 @@ const meta = {
 | \`size\` | \`md\` (звичайний), \`lg\` (великий) | \`md\` |
 | \`disabled\` | \`true\` вимикає кнопку через \`aria-disabled\` | \`false\` |
 | \`disabledReason\` | пояснення під вимкненою кнопкою, звʼязане через \`aria-describedby\` | немає |
+| \`href\` | замість кнопки рендерить посилання \`<a>\` з тим самим виглядом | немає |
 | \`onClick\`, \`type\`, інші атрибути \`button\` | передаються кнопці | \`type="button"\` |
 
 ## Варіанти і стани
@@ -50,7 +51,7 @@ const meta = {
 - \`primary\` — одна головна дія на екрані (наприклад, «Написати мені»).
 - \`secondary\` — другорядна дія поруч з основною або сама, коли головної немає.
 - \`lg\` — для головного екрана й великих блоків, \`md\` — всюди інде.
-- Якщо дія веде на іншу сторінку, використовуй посилання, а не кнопку.
+- Якщо дія веде на секцію чи іншу сторінку, задай \`href\`: вийде посилання (\`<a>\`) з виглядом кнопки. Вимкнути посилання не можна.
 - Вимикай кнопку лише разом з \`disabledReason\`: людина має розуміти, чому вона неактивна.
 
 ## Як брати в код
@@ -59,6 +60,8 @@ const meta = {
 import { Button } from '@/components/Button';
 
 <Button variant="primary" size="lg" onClick={send}>Написати мені</Button>
+
+<Button variant="secondary" href="#cases">Переглянути проєкти</Button>
 
 <Button
   variant="secondary"
@@ -78,3 +81,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+export const AsLink: Story = {
+  args: { href: '#contact', children: 'Написати' },
+};

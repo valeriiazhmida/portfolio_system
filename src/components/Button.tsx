@@ -13,6 +13,11 @@ export interface ButtonProps
   disabled?: boolean;
   /** Пояснення під вимкненою кнопкою, звʼязане з нею через aria-describedby. */
   disabledReason?: string;
+  /**
+   * Якщо задано, замість `<button>` рендериться посилання `<a>` з тим самим
+   * виглядом. Для дій, що ведуть на секцію чи сторінку. Не поєднується з `disabled`.
+   */
+  href?: string;
 }
 
 const base =
@@ -49,6 +54,7 @@ export function Button({
   children,
   onClick,
   type = 'button',
+  href,
   ...rest
 }: ButtonProps) {
   const reasonId = useId();
@@ -70,6 +76,19 @@ export function Button({
   ]
     .filter(Boolean)
     .join(' ');
+
+  if (href !== undefined) {
+    return (
+      <a
+        href={href}
+        className={[base, sizes[size], variants[variant], className]
+          .filter(Boolean)
+          .join(' ')}
+      >
+        {children}
+      </a>
+    );
+  }
 
   return (
     <div className="inline-flex flex-col items-start gap-2">

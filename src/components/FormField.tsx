@@ -58,19 +58,20 @@ export function FormField({
           role="alert"
           className="flex items-start gap-2 font-ui text-nav text-danger"
         >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 16 16"
-            className="size-4 shrink-0 translate-y-1"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          >
-            <circle cx="8" cy="8" r="7" />
-            <path d="M8 4.5v4" />
-            <circle cx="8" cy="11.25" r="0.6" fill="currentColor" />
-          </svg>
+          <span aria-hidden="true" className="flex h-6 shrink-0 items-center">
+            <svg
+              viewBox="0 0 16 16"
+              className="size-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            >
+              <circle cx="8" cy="8" r="7" />
+              <path d="M8 4.5v4" />
+              <circle cx="8" cy="11.25" r="0.6" fill="currentColor" />
+            </svg>
+          </span>
           <span>{error}</span>
         </p>
       )}

@@ -1,12 +1,10 @@
 @AGENTS.md
 
-# Портфоліо
+# Портфоліо: дизайн-система
 
-## Стек
+## Проєкт і стек
 
-- Next.js (App Router)
-- TypeScript
-- Tailwind CSS
+Сайт-портфоліо UX/UI дизайнерки (UA/EN). Next.js (App Router), TypeScript, Tailwind CSS v4, Storybook 10. Токени — блок `@theme` у `src/app/globals.css`; шрифти підключено в `src/app/fonts.ts`. Стандартні палітру, розміри тексту й радіуси Tailwind скинуто (`--color-*: initial` тощо), тож існують лише токени нижче.
 
 ## Робота з Git
 
@@ -14,27 +12,69 @@
 - Нових гілок не створюй, поки я прямо не попрошу.
 - Пуш у `main` публікує сайт, тому перед пушем питай мене.
 
-## Токени
+## Кольори
 
-Джерело — блок `@theme` у `src/app/globals.css`. Стандартні палітру, розміри тексту й радіуси Tailwind скинуто, тому існують лише ці назви. Шрифти підключено в `src/app/fonts.ts`.
+Класи: `bg-*`, `text-*`, `border-*`, `outline-*` з назвою токена (наприклад, `bg-accent`, `text-text-muted`).
 
-- Кольори (`--color-*`): `canvas`, `surface`, `line`, `accent`, `on-accent`, `text`, `text-muted`, `danger`.
-- Розміри тексту (`--text-*`, з висотою рядка, трекінгом і жирністю): `h1`, `subtitle`, `logo`, `button`, `nav`.
-- Шрифти (`--font-*`): `heading` (Playfair Display), `ui` (Inter), `logo` (Julius Sans One).
-- Радіуси (`--radius-*`): `control` (кнопки й поля, повне заокруглення), `card` (картки).
-- Пропорції картинок (`--aspect-*`): `cover`, `portrait`, `hero`, `avatar`.
-- Лише для сторінок, не для компонентів: `--container-page` (ширина контенту), `--spacing-section` (відстань між великими секціями).
-- Тінь: `--shadow-control` (під акцентною кнопкою).
-- Відступи окремо не оголошені: беремо кроки 8, 12, 16, 24 і 32 px (числа Tailwind 2, 3, 4, 6, 8, наприклад `p-4`).
+| Токен | Значення | Для чого |
+| --- | --- | --- |
+| `canvas` | #e8e1ec | Фон сторінки; фон вимкненого поля |
+| `surface` | #f5f1f8 | Поля, картки, відкрите меню, hover на прозорих елементах |
+| `line` | #cbc2d3 | Розділювачі, межі карток, фон вимкненої кнопки |
+| `accent` | #4f46e5 | Головна дія, активний пункт меню, hover логотипа |
+| `on-accent` | #ffffff | Текст і іконки на `accent` |
+| `text` | #1a1530 | Основний текст, контур фокуса, hover основної кнопки (`bg-text`) |
+| `text-muted` | #5e5870 | Другорядний текст, плейсхолдер, межа поля, вимкнений текст |
+| `danger` | #b3202a | Помилка: межа поля й текст помилки |
+
+## Типографіка
+
+Розмір задає також висоту рядка, трекінг і жирність: `text-h1` уже містить усе. Окремо `leading-*`, `tracking-*` для цих розмірів не додавай.
+
+| Клас | Розмір | Де |
+| --- | --- | --- |
+| `text-h1` | 56px, 500, -0.01em | Заголовок першого екрана |
+| `text-subtitle` | 20px, 300 | Підзаголовок |
+| `text-logo` | 20px, 0.08em | Логотип (від `md`) |
+| `text-button` | 18px | Кнопки, текст у полях |
+| `text-nav` | 16px | Меню, підписи, помилки, перемикач мови, логотип на вузькому екрані |
+
+Шрифти: `font-heading` (Playfair Display) — заголовки; `font-ui` (Inter) — інтерфейс і текст; `font-logo` (Julius Sans One) — лише логотип, кирилиці в ньому немає.
+
+## Відступи, радіуси й пропорції
+
+- Відступи в компонентах: 8, 12, 16, 24, 32 px — числа 2, 3, 4, 6, 8 (`p-4`, `gap-2`, `px-6 py-3`).
+- Радіуси: `rounded-control` (кнопки, поля, пункти меню; повне заокруглення), `rounded-card` (16px, картки й випадне меню).
+- Пропорції: `aspect-cover` (16/10), `aspect-portrait` (4/5), `aspect-hero` (2/1), `aspect-avatar` (1/1).
+- Токени розкладки, лише для сторінок: `max-w-page` (`--container-page`, 1344px) і `--spacing-section` (112px, відстань між великими секціями, наприклад `py-section`).
+- Тінь: `shadow-control` — лише під основною кнопкою.
 
 ## Компоненти
 
-Заповнимо далі.
+Лежать у `src/components/`, поруч файл історії `*.stories.tsx`. Усі експортуються іменованим експортом.
+
+- **Button** (`Button.tsx`) — `variant`: `primary` (`bg-accent`) | `secondary` (межа, без заливки); `size`: `md` | `lg`. Стани: default, hover, focus-visible, disabled. З `href` рендериться `<a>` з тим самим виглядом. Вимкнена: проп `disabled` ставить `aria-disabled`, не атрибут `disabled`; `disabledReason` показує пояснення під кнопкою.
+- **FormField** (`FormField.tsx`) — текстове поле; `label` над полем, `error` під полем (іконка, `text-danger`, `role="alert"`). Стани: default, hover, focus-visible, disabled, error.
+- **Navigation** (`Navigation.tsx`) — пункти `items`, активний через `active` (`aria-current="page"`, `text-accent` з підкресленням). Від `md` у рядок; на вужчому екрані бургер, меню поверх контенту, закривається Escape.
+- **Logo** (`Logo.tsx`) — посилання на початок сторінки; hover `text-accent`.
+- **LanguageSwitcher** (`LanguageSwitcher.tsx`) — UA | EN; поточна мова `font-medium text-text` з `aria-current`, решта `text-text-muted`, hover фон `bg-surface` (як у пунктів меню).
+
+Фокус у всіх: `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text`.
 
 ## Правила
 
-Заповнимо далі.
+1. Кольори, розміри тексту, радіуси й пропорції беремо лише з токенів.
+2. Класів, яких немає в `@theme`, не використовуємо: `text-white`, `bg-black`, `bg-gray-100`, `text-lg`, `rounded-lg` тощо.
+3. Відступи в компонентах — лише з кроків 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8). Токени розкладки (`--container-page`, `--spacing-section`) — лише на сторінках.
+4. Довільні значення в квадратних дужках заборонені: `p-[13px]`, `h-[150px]`, `text-[#fff]`.
+5. Нові кольори не додаємо.
+6. Використовуй готові компоненти замість нових; новий компонент — лише якщо готового немає.
+7. Кожен інтерактивний елемент має стани default, hover, focus і disabled; поле форми ще й помилку.
+8. Вимкнену кнопку робимо через `aria-disabled` з поясненням (`disabledReason`), не через `disabled`.
+9. Картинки лежать у `src/assets/` і імпортуються (`import photo from '@/assets/hero-photo.png'`), не з `public` за рядком.
+10. Після змін у компонентах оновлюй його історію й документацію в Storybook (скіл `storybook`).
 
 ## Посилання
 
 - План сайту: `docs/plan.md`
+- Storybook: `npm run storybook` (http://localhost:6006), збірка `npm run build-storybook`. Історії: `Components/Button`, `Components/FormField`, `Components/Navigation`, `Components/Logo`, `Components/LanguageSwitcher`, сторінка `Foundations/Tokens`. Налаштування — `.storybook/`.
