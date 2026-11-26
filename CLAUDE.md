@@ -16,7 +16,16 @@
 
 ## Токени
 
-Заповнимо далі.
+Джерело — блок `@theme` у `src/app/globals.css`. Стандартні палітру, розміри тексту й радіуси Tailwind скинуто, тому існують лише ці назви. Шрифти підключено в `src/app/fonts.ts`.
+
+- Кольори (`--color-*`): `canvas`, `surface`, `line`, `accent`, `on-accent`, `text`, `text-muted`, `danger`.
+- Розміри тексту (`--text-*`, з висотою рядка, трекінгом і жирністю): `h1`, `subtitle`, `logo`, `button`, `nav`.
+- Шрифти (`--font-*`): `heading` (Playfair Display), `ui` (Inter), `logo` (Julius Sans One).
+- Радіуси (`--radius-*`): `control` (кнопки й поля, повне заокруглення), `card` (картки).
+- Пропорції картинок (`--aspect-*`): `cover`, `portrait`, `hero`, `avatar`.
+- Лише для сторінок, не для компонентів: `--container-page` (ширина контенту), `--spacing-section` (відстань між великими секціями).
+- Тінь: `--shadow-control` (під акцентною кнопкою).
+- Відступи окремо не оголошені: беремо кроки 8, 12, 16, 24 і 32 px (числа Tailwind 2, 3, 4, 6, 8, наприклад `p-4`).
 
 ## Компоненти
 

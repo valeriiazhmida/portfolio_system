@@ -1,3 +1,61 @@
 @import "tailwindcss";
 
-/* Дизайн-токени (кольори, шрифти, відступи) додамо наступним кроком. */
+/* Шрифти беруть значення зі змінних next/font (див. fonts.ts). */
+@theme static {
+  --font-heading: var(--font-playfair), serif;
+  --font-ui: var(--font-inter), sans-serif;
+  --font-logo: var(--font-julius), sans-serif;
+}
+
+/* static: усі токени завжди потрапляють у CSS як змінні, навіть якщо ще не
+   використані (потрібно для сторінки токенів у Storybook). */
+@theme static {
+  /* Кольори: стандартну палітру Tailwind скинуто. */
+  --color-*: initial;
+  --color-canvas: #e8e1ec;
+  --color-surface: #f5f1f8;
+  --color-line: #cbc2d3;
+  --color-accent: #4f46e5;
+  --color-on-accent: #ffffff;
+  --color-text: #1a1530;
+  --color-text-muted: #5e5870;
+  --color-danger: #b3202a;
+
+  /* Розміри тексту: стандартні скинуто. Висота рядка, трекінг і жирність парами. */
+  --text-*: initial;
+  --text-h1: 60px;
+  --text-h1--line-height: 1.2;
+  --text-h1--letter-spacing: -0.01em;
+  --text-h1--font-weight: 500;
+  --text-subtitle: 24px;
+  --text-subtitle--line-height: 1.5;
+  --text-subtitle--font-weight: 300;
+  --text-logo: 20px;
+  --text-logo--line-height: 1.5;
+  --text-logo--letter-spacing: 0.08em;
+  --text-logo--font-weight: 400;
+  --text-button: 18px;
+  --text-button--line-height: 1.5;
+  --text-button--font-weight: 400;
+  --text-nav: 16px;
+  --text-nav--line-height: 1.5;
+  --text-nav--font-weight: 400;
+
+  /* Радіуси: стандартні скинуто. */
+  --radius-*: initial;
+  --radius-control: 9999px;
+  --radius-card: 16px;
+
+  /* Пропорції картинок: стандартні лишаються. */
+  --aspect-cover: 16 / 10;
+  --aspect-portrait: 4 / 5;
+  --aspect-hero: 2 / 1;
+  --aspect-avatar: 1 / 1;
+
+  /* Лише для сторінок, не для компонентів. */
+  --container-page: 1344px;
+  --spacing-section: 112px;
+
+  /* Тінь під акцентною кнопкою (25% accent). */
+  --shadow-control: 0 10px 24px rgb(79 70 229 / 0.25);
+}

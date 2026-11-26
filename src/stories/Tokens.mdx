@@ -1,0 +1,106 @@
+import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Tokens" />
+
+<div>
+
+# Токени
+
+Усі значення беруться зі змінних блоку `@theme` у `globals.css`. Тут вони не вписані вручну, тому сторінка завжди збігається з сайтом.
+
+## Кольори
+
+<ColorPalette>
+  <ColorItem
+    title="Кольори"
+    subtitle="canvas, surface, line, accent, on-accent, text, text-muted, danger"
+    colors={{
+      canvas: 'var(--color-canvas)',
+      surface: 'var(--color-surface)',
+      line: 'var(--color-line)',
+      accent: 'var(--color-accent)',
+      'on-accent': 'var(--color-on-accent)',
+      text: 'var(--color-text)',
+      'text-muted': 'var(--color-text-muted)',
+      danger: 'var(--color-danger)',
+    }}
+  />
+</ColorPalette>
+
+## Шрифти
+
+<div className="flex flex-col gap-6">
+  <div className="bg-surface rounded-card p-6 border border-line">
+    <div className="font-ui! text-nav! text-text-muted!">font-heading · Playfair Display</div>
+    <div className="font-heading! text-subtitle! text-text!">Дизайн, що працює на ваш бізнес</div>
+  </div>
+  <div className="bg-surface rounded-card p-6 border border-line">
+    <div className="font-ui! text-nav! text-text-muted!">font-ui · Inter</div>
+    <div className="font-ui! text-subtitle! text-text!">Дизайн, що працює на ваш бізнес</div>
+  </div>
+  <div className="bg-surface rounded-card p-6 border border-line">
+    <div className="font-ui! text-nav! text-text-muted!">font-logo · Julius Sans One</div>
+    <div className="font-logo! text-subtitle! text-text!">VALERIA ZHMIDA</div>
+  </div>
+</div>
+
+## Шкала тексту
+
+<div className="flex flex-col gap-6">
+  <div className="bg-surface rounded-card p-6 border border-line">
+    <div className="font-ui! text-nav! text-text-muted!">text-h1</div>
+    <div className="font-heading! text-h1! text-text!">Заголовок</div>
+  </div>
+  <div className="bg-surface rounded-card p-6 border border-line">
+    <div className="font-ui! text-nav! text-text-muted!">text-subtitle</div>
+    <div className="font-ui! text-subtitle! text-text!">Підзаголовок сторінки</div>
+  </div>
+  <div className="bg-surface rounded-card p-6 border border-line">
+    <div className="font-ui! text-nav! text-text-muted!">text-logo</div>
+    <div className="font-logo! text-logo! text-text!">LOGO</div>
+  </div>
+  <div className="bg-surface rounded-card p-6 border border-line">
+    <div className="font-ui! text-nav! text-text-muted!">text-button</div>
+    <div className="font-ui! text-button! text-text!">Написати мені</div>
+  </div>
+  <div className="bg-surface rounded-card p-6 border border-line">
+    <div className="font-ui! text-nav! text-text-muted!">text-nav</div>
+    <div className="font-ui! text-nav! text-text!">Проєкти · Про мене · Контакти</div>
+  </div>
+</div>
+
+## Радіуси
+
+<div className="flex flex-wrap gap-8">
+  <div className="flex flex-col gap-3">
+    <div className="bg-accent rounded-control w-32 h-12" />
+    <div className="font-ui! text-nav! text-text!">rounded-control</div>
+  </div>
+  <div className="flex flex-col gap-3">
+    <div className="bg-accent rounded-card w-32 h-24" />
+    <div className="font-ui! text-nav! text-text!">rounded-card</div>
+  </div>
+</div>
+
+## Пропорції картинок
+
+<div className="flex flex-wrap items-end gap-8">
+  <div className="flex flex-col gap-3 w-48">
+    <div className="bg-line rounded-card aspect-cover" />
+    <div className="font-ui! text-nav! text-text!">aspect-cover</div>
+  </div>
+  <div className="flex flex-col gap-3 w-48">
+    <div className="bg-line rounded-card aspect-portrait" />
+    <div className="font-ui! text-nav! text-text!">aspect-portrait</div>
+  </div>
+  <div className="flex flex-col gap-3 w-48">
+    <div className="bg-line rounded-card aspect-hero" />
+    <div className="font-ui! text-nav! text-text!">aspect-hero</div>
+  </div>
+  <div className="flex flex-col gap-3 w-24">
+    <div className="bg-line rounded-card aspect-avatar" />
+    <div className="font-ui! text-nav! text-text!">aspect-avatar</div>
+  </div>
+</div>
+
+</div>
