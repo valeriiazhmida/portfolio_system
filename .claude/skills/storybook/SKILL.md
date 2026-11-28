@@ -21,7 +21,7 @@ Storybook показує токени й компоненти дизайн-си�
 - Кольори: `canvas` (фон сторінки), `surface` (картки й поля), `line` (декоративні лінії й рамки карток), `accent` (акцентні кнопки й посилання), `on-accent` (текст на акценті), `text` (основний текст), `text-muted` (другорядний текст), `danger` (помилка). Класи: `bg-canvas`, `bg-surface`, `border-line`, `bg-accent`, `text-on-accent`, `text-text`, `text-text-muted`, `text-danger`, `border-danger`.
 - Межа поля форми й кнопки без заливки: `text-muted` (контраст не менше 3:1), не `line`.
 - Радіуси: `rounded-control` (кнопки й поля, повне заокруглення), `rounded-card` (картки).
-- Розміри тексту: `text-h1`, `text-subtitle`, `text-logo`, `text-button`, `text-nav`. Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`).
+- Розміри тексту: `text-display`, `text-heading`, `text-lead`, `text-body`, `text-caption`, `text-button`, `text-logo`. Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`).
 - Шрифти: `font-heading` (Playfair Display, заголовки), `font-ui` (Inter, інтерфейс і підзаголовок), `font-logo` (Julius Sans One, лише логотип і лише латиницею). Підключені в `src/app/fonts.ts`.
 - Пропорції картинок: `aspect-cover` (обкладинка картки), `aspect-portrait`, `aspect-hero`, `aspect-avatar`.
 - Тінь: `shadow-control` (під акцентною кнопкою).
@@ -126,7 +126,7 @@ Hover і focus. За замовчуванням показуй їх справж
 
 Як зробити: тег `autodocs` у `tags`; JSDoc-коментарі над компонентом і над кожним пропсом; довший опис у `parameters.docs.description.component`. Коли JSDoc не вміщає структуру, зроби MDX-файл: `<Meta of={...} />`, `<Canvas of={...} />`, `<Controls />` (імпорт з `@storybook/addon-docs/blocks`).
 
-Токени називай за іменами: `accent`, `ink-muted`, `rounded-control`. Значень (hex, px) не пиши ні в `.tsx`, ні в `.mdx`: вони живуть тільки в `@theme`. Опис пиши так, щоб агент, який прочитав лише його, міг правильно взяти компонент.
+Токени називай за іменами: `accent`, `text-muted`, `rounded-control`. Значень (hex, px) не пиши ні в `.tsx`, ні в `.mdx`: вони живуть тільки в `@theme`. Опис пиши так, щоб агент, який прочитав лише його, міг правильно взяти компонент.
 
 ## Після кожної зміни компонента або токенів
 

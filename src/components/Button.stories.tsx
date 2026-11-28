@@ -44,7 +44,7 @@ const meta = {
 
 ## Токени
 
-Кольори: \`accent\`, \`on-accent\`, \`text\`, \`text-muted\`, \`canvas\`, \`surface\`, \`line\`. Радіус: \`rounded-control\`. Текст: \`text-button\` (пояснення — \`text-nav\`), шрифт \`font-ui\`. Тінь: \`shadow-control\`. Відступи: \`md\` — 12 і 24 px (\`py-3 px-6\`), \`lg\` — 16 і 32 px (\`py-4 px-8\`), проміжок до пояснення 8 px (\`gap-2\`).
+Кольори: \`accent\`, \`on-accent\`, \`text\`, \`text-muted\`, \`canvas\`, \`surface\`, \`line\`. Радіус: \`rounded-control\`. Текст: \`text-button\` (пояснення — \`text-caption\`), шрифт \`font-ui\`. Тінь: \`shadow-control\`. Відступи: \`md\` — 12 і 24 px (\`py-3 px-6\`), \`lg\` — 16 і 32 px (\`py-4 px-8\`), проміжок до пояснення 8 px (\`gap-2\`).
 
 ## Коли використовувати
 

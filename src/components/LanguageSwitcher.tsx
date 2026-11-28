@@ -17,7 +17,7 @@ export interface LanguageSwitcherProps {
 }
 
 const link =
-  'rounded-control px-2 font-ui text-nav ' +
+  'rounded-control px-2 font-ui text-body ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text';
 
 /**
@@ -36,7 +36,7 @@ export function LanguageSwitcher({
         return (
           <li key={option.code} className="flex items-center">
             {index > 0 && (
-              <span aria-hidden="true" className="font-ui text-nav text-text-muted">
+              <span aria-hidden="true" className="font-ui text-body text-text-muted">
                 |
               </span>
             )}

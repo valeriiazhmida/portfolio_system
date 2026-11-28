@@ -51,7 +51,7 @@ const meta = {
 
 ## Токени
 
-Кольори: \`text\`, \`text-muted\`, \`danger\`, \`surface\`, \`canvas\`, \`line\`. Радіус: \`rounded-control\`. Текст: \`text-button\` (поле), \`text-nav\` (підпис і помилка), шрифт \`font-ui\`. Відступи: поле 16 і 12 px (\`px-4 py-3\`), проміжок між підписом, полем і помилкою 8 px (\`gap-2\`).
+Кольори: \`text\`, \`text-muted\`, \`danger\`, \`surface\`, \`canvas\`, \`line\`. Радіус: \`rounded-control\`. Текст: \`text-button\` (поле), \`text-body\` (підпис), \`text-caption\` (помилка), шрифт \`font-ui\`. Відступи: поле 16 і 12 px (\`px-4 py-3\`), проміжок між підписом, полем і помилкою 8 px (\`gap-2\`).
 
 ## Коли використовувати
 

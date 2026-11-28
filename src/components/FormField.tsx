@@ -40,7 +40,7 @@ export function FormField({
     <div className="flex w-full flex-col gap-2">
       <label
         htmlFor={inputId}
-        className={`font-ui text-nav ${disabled ? 'text-text-muted' : 'text-text'}`}
+        className={`font-ui text-body ${disabled ? 'text-text-muted' : 'text-text'}`}
       >
         {label}
       </label>
@@ -56,7 +56,7 @@ export function FormField({
         <p
           id={errorId}
           role="alert"
-          className="flex items-start gap-2 font-ui text-nav text-danger"
+          className="flex items-start gap-2 font-ui text-caption text-danger"
         >
           <span aria-hidden="true" className="flex h-6 shrink-0 items-center">
             <svg

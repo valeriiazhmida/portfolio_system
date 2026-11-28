@@ -103,7 +103,7 @@ export function Button({
         {children}
       </button>
       {hasReason && (
-        <p id={reasonId} className="font-ui text-nav text-text-muted">
+        <p id={reasonId} className="font-ui text-caption text-text-muted">
           {disabledReason}
         </p>
       )}

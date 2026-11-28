@@ -29,7 +29,7 @@ const meta = {
     (Story) => (
       <div className="rounded-card bg-canvas p-4">
         <Story />
-        <p className="mt-8 font-ui text-nav text-text-muted">
+        <p className="mt-8 font-ui text-body text-text-muted">
           Текст сторінки під меню. На вузькому екрані відкрите меню лягає поверх
           нього й не зсуває його вниз.
         </p>
@@ -61,7 +61,7 @@ const meta = {
 
 ## Токени
 
-Кольори: \`text\`, \`surface\`, \`canvas\`, \`line\`, \`accent\` (текст і підкреслення активного), \`line\` (межа панелі). Радіуси: \`rounded-control\` (пункти), \`rounded-card\` (панель). Текст: \`text-nav\`, шрифт \`font-ui\`. Відступи: пункт 16 і 8 px (\`px-4 py-2\`), проміжки 8 px (\`gap-2\`), панель 16 px (\`p-4\`).
+Кольори: \`text\`, \`surface\`, \`canvas\`, \`line\`, \`accent\` (текст і підкреслення активного), \`line\` (межа панелі). Радіуси: \`rounded-control\` (пункти), \`rounded-card\` (панель). Текст: \`text-body\`, шрифт \`font-ui\`. Відступи: пункт 16 і 8 px (\`px-4 py-2\`), проміжки 8 px (\`gap-2\`), панель 16 px (\`p-4\`).
 
 ## Коли використовувати
 
