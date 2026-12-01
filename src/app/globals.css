@@ -45,7 +45,7 @@
   --text-button--font-weight: 400;
   --text-logo: 20px;
   --text-logo--line-height: 1.5;
-  --text-logo--letter-spacing: 0.08em;
+  --text-logo--letter-spacing: 0.16em;
   --text-logo--font-weight: 400;
 
   /* Радіуси: стандартні скинуто. */
@@ -65,4 +65,7 @@
 
   /* Тінь під акцентною кнопкою (25% accent). */
   --shadow-control: 0 10px 24px rgb(79 70 229 / 0.25);
+
+  /* Тінь під фото першого екрана (18% text). */
+  --shadow-photo: 0 6px 16px rgb(26 21 48 / 0.18);
 }

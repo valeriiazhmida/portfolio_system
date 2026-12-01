@@ -39,7 +39,7 @@
 | `text-body` | 16px | Меню, підписи полів, перемикач мови, логотип на вузькому екрані |
 | `text-caption` | 14px | Помилки, підказки й пояснення під кнопкою |
 | `text-button` | 18px | Кнопки, текст у полях |
-| `text-logo` | 20px, 0.08em | Логотип (від `md`) |
+| `text-logo` | 20px, 0.16em | Логотип (від `md`) |
 
 Шрифти: `font-heading` (Playfair Display) — заголовки; `font-ui` (Inter) — інтерфейс і текст; `font-logo` (Julius Sans One) — лише логотип, кирилиці в ньому немає.
 
@@ -49,7 +49,7 @@
 - Радіуси: `rounded-control` (кнопки, поля, пункти меню; повне заокруглення), `rounded-card` (16px, картки й випадне меню).
 - Пропорції: `aspect-cover` (16/10), `aspect-portrait` (4/5), `aspect-hero` (2/1), `aspect-avatar` (1/1).
 - Токени розкладки, лише для сторінок: `max-w-page` (`--container-page`, 1344px) і `--spacing-section` (112px, відстань між великими секціями, наприклад `py-section`).
-- Тінь: `shadow-control` — лише під основною кнопкою.
+- Тіні: `shadow-control` — лише під основною кнопкою; `shadow-photo` — лише під фото першого екрана.
 
 ## Компоненти
 
