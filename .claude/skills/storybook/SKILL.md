@@ -24,7 +24,7 @@ Storybook показує токени й компоненти дизайн-си�
 - Розміри тексту: `text-display`, `text-heading`, `text-lead`, `text-body`, `text-caption`, `text-button`, `text-logo`. Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`).
 - Шрифти: `font-heading` (Playfair Display, заголовки), `font-ui` (Inter, інтерфейс і підзаголовок), `font-logo` (Julius Sans One, лише логотип і лише латиницею). Підключені в `src/app/fonts.ts`.
 - Пропорції картинок: `aspect-cover` (обкладинка картки), `aspect-portrait`, `aspect-hero`, `aspect-avatar`.
-- Тінь: `shadow-control` (під акцентною кнопкою).
+- Тіні: `shadow-control` (лише під акцентною кнопкою), `shadow-photo` (лише під фото першого екрана).
 - Токени розкладки лише для сторінок, не для компонентів: `max-w-page` (`--container-page`, ширина контенту) і `--spacing-section` (відстань між великими секціями, наприклад `py-section`).
 - Відступи: тільки 8, 12, 16, 24 і 32 px, тобто числа 2, 3, 4, 6, 8 у класах (`p-2`, `gap-4`).
 
