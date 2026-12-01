@@ -46,7 +46,7 @@ export default function Home() {
           <span aria-hidden="true" className={`${tape} -bottom-3 -right-12`} />
         </div>
 
-        <div className="mt-auto flex min-w-0 flex-col gap-8 md:col-span-8 md:col-start-5 md:mt-0 md:justify-self-end">
+        <div className="mt-auto flex min-w-0 flex-col gap-8 md:col-span-8 md:col-start-5 md:mt-0 md:mr-2 md:justify-self-end">
           <div className="flex flex-col gap-4">
             <h1 className="font-heading text-display text-text">
               <span className="md:block md:whitespace-nowrap">
