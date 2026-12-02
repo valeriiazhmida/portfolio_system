@@ -36,7 +36,7 @@ const meta = {
 
 ## Варіанти і стани
 
-- **Основна:** текст \`on-accent\` на \`accent\`, контраст 6,29:1. На hover фон стає \`text\`, а текст \`canvas\`. Під кнопкою тінь \`shadow-control\`.
+- **Основна:** текст \`on-accent\` на \`accent\`, контраст 5,92:1. На hover фон стає \`accent-hover\`, текст лишається \`on-accent\` (контраст 7,98:1). Під кнопкою тінь \`shadow-control\`.
 - **Другорядна:** без заливки, межа \`text-muted\` (на \`canvas\` 5,28:1, не менше 3:1), текст \`text\`. На hover фон \`surface\`.
 - **Focus (Tab):** контур 2 px кольору \`text\` з відступом 8 px, контраст з \`canvas\` 13,75:1.
 - **Disabled:** \`aria-disabled="true"\` замість атрибута \`disabled\`, тому кнопка лишається у фокусі й читається екранним диктором. Клік не спрацьовує. Пояснення під кнопкою звʼязане з нею через \`aria-describedby\`. Вимкнена основна: \`text-muted\` на \`line\`; вимкнена другорядна: межа \`line\`, текст \`text-muted\`.
@@ -44,7 +44,7 @@ const meta = {
 
 ## Токени
 
-Кольори: \`accent\`, \`on-accent\`, \`text\`, \`text-muted\`, \`canvas\`, \`surface\`, \`line\`. Радіус: \`rounded-control\`. Текст: \`text-button\` (пояснення — \`text-caption\`), шрифт \`font-ui\`. Тінь: \`shadow-control\`. Відступи: \`md\` — 12 і 24 px (\`py-3 px-6\`), \`lg\` — 16 і 32 px (\`py-4 px-8\`), проміжок до пояснення 8 px (\`gap-2\`).
+Кольори: \`accent\`, \`accent-hover\`, \`on-accent\`, \`text\`, \`text-muted\`, \`canvas\`, \`surface\`, \`line\`. Радіус: \`rounded-control\`. Текст: \`text-button\` (пояснення — \`text-caption\`), шрифт \`font-ui\`. Тінь: \`shadow-control\`. Відступи: \`md\` — 12 і 24 px (\`py-3 px-6\`), \`lg\` — 16 і 32 px (\`py-4 px-8\`), проміжок до пояснення 8 px (\`gap-2\`).
 
 ## Коли використовувати
 

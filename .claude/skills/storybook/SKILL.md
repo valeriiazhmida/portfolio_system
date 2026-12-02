@@ -18,7 +18,7 @@ Storybook показує токени й компоненти дизайн-си�
 
 Цей розділ описує токени саме цього проєкту. Якщо назви тут не збігаються з `@theme`, правдою вважай `@theme` і скажи студенту, що розділ треба оновити.
 
-- Кольори: `canvas` (фон сторінки), `surface` (картки й поля), `line` (декоративні лінії й рамки карток), `accent` (акцентні кнопки й посилання), `on-accent` (текст на акценті), `text` (основний текст), `text-muted` (другорядний текст), `danger` (помилка). Класи: `bg-canvas`, `bg-surface`, `border-line`, `bg-accent`, `text-on-accent`, `text-text`, `text-text-muted`, `text-danger`, `border-danger`.
+- Кольори: `canvas` (фон сторінки), `surface` (картки й поля), `line` (декоративні лінії й рамки карток), `accent` (акцентні кнопки й посилання), `accent-hover` (hover основної кнопки), `on-accent` (текст на акценті), `text` (основний текст), `text-muted` (другорядний текст), `danger` (помилка). Класи: `bg-canvas`, `bg-surface`, `border-line`, `bg-accent`, `bg-accent-hover`, `text-on-accent`, `text-text`, `text-text-muted`, `text-danger`, `border-danger`.
 - Межа поля форми й кнопки без заливки: `text-muted` (контраст не менше 3:1), не `line`.
 - Радіуси: `rounded-control` (кнопки й поля, повне заокруглення), `rounded-card` (картки).
 - Розміри тексту: `text-display`, `text-heading`, `text-lead`, `text-body`, `text-caption`, `text-button`, `text-logo`. Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`).

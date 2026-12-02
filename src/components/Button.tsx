@@ -31,7 +31,7 @@ const sizes: Record<ButtonSize, string> = {
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    'bg-accent text-on-accent shadow-control hover:bg-text hover:text-canvas hover:shadow-none',
+    'bg-accent text-on-accent shadow-control hover:bg-accent-hover hover:shadow-none',
   secondary:
     'border-2 border-text-muted bg-transparent text-text hover:bg-surface',
 };
