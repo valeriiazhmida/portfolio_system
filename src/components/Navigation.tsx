@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 
 export interface NavigationItem {
   /** Текст пункту. */
@@ -16,6 +16,8 @@ export interface NavigationProps {
   active?: string;
   /** Назва меню для екранного диктора. */
   label?: string;
+  /** Додатковий вміст унизу відкритого меню (лише вужче `lg`), наприклад перемикач мови. */
+  menuExtra?: ReactNode;
 }
 
 const link =
@@ -31,7 +33,7 @@ const linkActive = `${activeMark} hover:bg-surface`;
 const linkActiveInPanel = `${activeMark} hover:bg-canvas`;
 
 /**
- * Навігація сайту. Від ширини `md` пункти стоять у рядок. На вужчому екрані
+ * Навігація сайту. Від ширини `lg` пункти стоять у рядок. На вужчому екрані
  * меню згортається в кнопку-бургер (три риски; у відкритому стані хрестик): відкрите, воно лежить поверх контенту
  * (не зсуває сторінку) і закривається клавішею Escape.
  */
@@ -39,6 +41,7 @@ export function Navigation({
   items,
   active,
   label = 'Головне меню',
+  menuExtra,
 }: NavigationProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
@@ -77,9 +80,9 @@ export function Navigation({
 
   return (
     <nav aria-label={label} className="relative">
-      <ul className="hidden items-center gap-2 md:flex">{renderItems()}</ul>
+      <ul className="hidden items-center gap-2 lg:flex">{renderItems()}</ul>
 
-      <div ref={wrapperRef} className="md:hidden">
+      <div ref={wrapperRef} className="lg:hidden">
         <button
           type="button"
           aria-label="Меню"
@@ -111,6 +114,16 @@ export function Navigation({
             className="absolute right-0 top-full z-10 mt-2 flex w-max min-w-full flex-col gap-2 rounded-card border border-line bg-surface p-4"
           >
             {renderItems(() => setOpen(false))}
+            {menuExtra && (
+              <li
+                onClick={(event) => {
+                  if ((event.target as Element).closest('a')) setOpen(false);
+                }}
+                className="border-t border-line px-2 pt-2"
+              >
+                {menuExtra}
+              </li>
+            )}
           </ul>
         )}
       </div>

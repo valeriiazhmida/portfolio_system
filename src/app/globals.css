@@ -61,8 +61,8 @@
   --aspect-avatar: 1 / 1;
 
   /* Лише для сторінок, не для компонентів. */
-  --container-page: 1344px;
-  --spacing-section: 112px;
+  --container-page: 1320px;
+  --spacing-section: 60px;
 
   /* Тінь під акцентною кнопкою (25% accent). */
   --shadow-control: 0 10px 24px rgb(79 70 229 / 0.25);

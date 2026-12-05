@@ -21,11 +21,11 @@ export interface ButtonProps
 }
 
 const base =
-  'inline-flex items-center justify-center rounded-control font-ui text-button cursor-pointer ' +
+  'inline-flex items-center justify-center rounded-control font-ui text-body md:text-button cursor-pointer' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text';
 
 const sizes: Record<ButtonSize, string> = {
-  md: 'px-6 py-3',
+  md: 'px-4 py-3 md:px-6',
   lg: 'px-8 py-4',
 };
 

@@ -14,6 +14,8 @@ export interface LanguageSwitcherProps {
   current: string;
   /** Назва перемикача для екранного диктора. */
   label?: string;
+  /** Перемикач стоїть у відкритому меню (фон `surface`), тому hover робимо `canvas`. */
+  inPanel?: boolean;
 }
 
 const link =
@@ -28,6 +30,7 @@ export function LanguageSwitcher({
   options,
   current,
   label = 'Мова сайту',
+  inPanel = false,
 }: LanguageSwitcherProps) {
   return (
     <ul aria-label={label} className="flex items-center">
@@ -46,7 +49,7 @@ export function LanguageSwitcher({
               aria-label={option.name}
               aria-current={isCurrent ? 'true' : undefined}
               className={`${link} ${
-                isCurrent ? 'font-medium text-text' : 'text-text-muted hover:bg-surface'
+                isCurrent ? 'font-medium text-text' : `text-text-muted ${inPanel ? 'hover:bg-canvas' : 'hover:bg-surface'}`
               }`}
             >
               {option.code}

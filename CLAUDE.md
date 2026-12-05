@@ -34,12 +34,12 @@
 
 | Клас | Розмір | Де |
 | --- | --- | --- |
-| `text-display` | 56px, 500, -0.01em | Заголовок першого екрана |
+| `text-display` | 56px, 500, -0.01em | Заголовок першого екрана (від `md`; на телефоні `text-heading`) |
 | `text-heading` | 32px, 500, -0.01em | Заголовки розділів |
 | `text-lead` | 20px, 300 | Підзаголовок |
 | `text-body` | 16px | Меню, підписи полів, перемикач мови, логотип на вузькому екрані |
 | `text-caption` | 14px | Помилки, підказки й пояснення під кнопкою |
-| `text-button` | 18px | Кнопки, текст у полях |
+| `text-button` | 18px | Кнопки (від `md`; на телефоні `text-body`), текст у полях |
 | `text-logo` | 20px, 0.16em | Логотип (від `md`) |
 
 Шрифти: `font-heading` (Playfair Display) — заголовки; `font-ui` (Inter) — інтерфейс і текст; `font-logo` (Julius Sans One) — лише логотип, кирилиці в ньому немає.
@@ -49,7 +49,7 @@
 - Відступи в компонентах: 8, 12, 16, 24, 32 px — числа 2, 3, 4, 6, 8 (`p-4`, `gap-2`, `px-6 py-3`).
 - Радіуси: `rounded-control` (кнопки, поля, пункти меню; повне заокруглення), `rounded-card` (16px, картки й випадне меню).
 - Пропорції: `aspect-cover` (16/10), `aspect-portrait` (4/5), `aspect-hero` (2/1), `aspect-avatar` (1/1).
-- Токени розкладки, лише для сторінок: `max-w-page` (`--container-page`, 1344px) і `--spacing-section` (112px, відстань між великими секціями, наприклад `py-section`).
+- Токени розкладки, лише для сторінок: `max-w-page` (`--container-page`, 1320px) і `--spacing-section` (60px, відстань між великими секціями, наприклад `py-section`).
 - Тіні: `shadow-control` — лише під основною кнопкою; `shadow-photo` — лише під фото першого екрана.
 
 ## Компоненти
@@ -58,9 +58,9 @@
 
 - **Button** (`Button.tsx`) — `variant`: `primary` (`bg-accent`) | `secondary` (межа, без заливки); `size`: `md` | `lg`. Стани: default, hover, focus-visible, disabled. З `href` рендериться `<a>` з тим самим виглядом. Вимкнена: проп `disabled` ставить `aria-disabled`, не атрибут `disabled`; `disabledReason` показує пояснення під кнопкою.
 - **FormField** (`FormField.tsx`) — текстове поле; `label` над полем, `error` під полем (іконка, `text-danger`, `role="alert"`). Стани: default, hover, focus-visible, disabled, error.
-- **Navigation** (`Navigation.tsx`) — пункти `items`, активний через `active` (`aria-current="page"`, `text-accent` з підкресленням). Від `md` у рядок; на вужчому екрані бургер, меню поверх контенту, закривається Escape.
+- **Navigation** (`Navigation.tsx`) — пункти `items`, активний через `active` (`aria-current="page"`, `text-accent` з підкресленням). Від `lg` у рядок; на вужчому екрані бургер, меню поверх контенту, закривається Escape; `menuExtra` — додатковий вміст унизу цього меню (перемикач мови).
 - **Logo** (`Logo.tsx`) — посилання на початок сторінки; hover `text-accent`.
-- **LanguageSwitcher** (`LanguageSwitcher.tsx`) — UA | EN; поточна мова `font-medium text-text` з `aria-current`, решта `text-text-muted`, hover фон `bg-surface` (як у пунктів меню).
+- **LanguageSwitcher** (`LanguageSwitcher.tsx`) — UA | EN; поточна мова `font-medium text-text` з `aria-current`, решта `text-text-muted`, hover фон `bg-surface` (як у пунктів меню), з `inPanel` — `bg-canvas`. До `lg` стоїть у бургер-меню.
 
 Фокус у всіх: `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text`.
 
@@ -76,6 +76,8 @@
 8. Вимкнену кнопку робимо через `aria-disabled` з поясненням (`disabledReason`), не через `disabled`.
 9. Картинки лежать у `src/assets/` і імпортуються (`import photo from '@/assets/hero-photo.png'`), не з `public` за рядком.
 10. Після змін у компонентах оновлюй його історію й документацію в Storybook (скіл `storybook`).
+11. Ширини курсу в класах Tailwind: 375 — без префікса, 768 — `md:`, 1024 — `lg:`, 1440 — `xl:` (діє від 1280). `sm:` і `2xl:` не використовуємо.
+12. Секції сторінок лежать у `src/components/sections/`. Це не компоненти системи: історій у Storybook вони не потребують.
 
 ## Посилання
 

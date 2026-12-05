@@ -12,8 +12,9 @@ const meta = {
   tags: ['autodocs'],
   argTypes: {
     current: { control: 'select', options: ['UA', 'EN'] },
+    inPanel: { control: 'boolean' },
   },
-  args: { options, current: 'UA' },
+  args: { options, current: 'UA', inPanel: false },
   parameters: {
     docs: {
       description: {
@@ -27,6 +28,7 @@ const meta = {
 | \`options\` | список мов \`{ code, name, href }\` | обовʼязковий |
 | \`current\` | \`code\` поточної мови; вона отримує \`aria-current="true"\` | обовʼязковий |
 | \`label\` | назва перемикача для екранного диктора | «Мова сайту» |
+| \`inPanel\` | перемикач у відкритому меню: hover \`canvas\` замість \`surface\` | \`false\` |
 
 ## Варіанти і стани
 
@@ -41,7 +43,7 @@ const meta = {
 
 ## Коли використовувати
 
-- Один раз у шапці, праворуч від меню.
+- Один раз у шапці: від \`lg\` праворуч від меню, на вужчому екрані всередині меню-бургера (проп \`menuExtra\` у \`Navigation\`, з \`inPanel\`).
 - Для двох-трьох мов. Це не пункти меню, тому в \`Navigation\` їх не додавай.
 
 ## Як брати в код
