@@ -80,4 +80,5 @@
 ## Посилання
 
 - План сайту: `docs/plan.md`
+- Опис головної сторінки (секції, тексти, поведінка на 375–1440): `docs/homepage.md`
 - Storybook: `npm run storybook` (http://localhost:6006), збірка `npm run build-storybook`. Історії: `Components/Button`, `Components/FormField`, `Components/Navigation`, `Components/Logo`, `Components/LanguageSwitcher`, сторінка `Foundations/Tokens`. Налаштування — `.storybook/`.
