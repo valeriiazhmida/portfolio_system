@@ -7,7 +7,7 @@ const blocks = [
         <path d="M6 11v5c3 3 9 3 12 0v-5M22 9v6" />
       </>
     ),
-    text: <>Завершила курси «UX/UI дизайнер» та «AI UX/UI Engineering» у&nbsp;GoIT.</>,
+    text: <>Завершила курси «UX/UI дизайнер» та «AI UX/UI Engineering» у GoIT.</>,
   },
   {
     label: 'Досвід',
@@ -19,7 +19,7 @@ const blocks = [
     ),
     text: (
       <>
-        Здобуваю командний досвід в&nbsp;українському волонтерському{' '}
+        Здобуваю командний досвід в українському волонтерському{' '}
         <span className="whitespace-nowrap">IT-проєкті</span> Junfolio.
       </>
     ),
@@ -34,8 +34,8 @@ const blocks = [
     ),
     text: (
       <>
-        Працюю у&nbsp;Figma та Adobe Photoshop. Залучаю Claude і&nbsp;ChatGPT,
-        а&nbsp;також Krea.
+        Працюю у Figma та Adobe Photoshop. Для пошуку ідей і швидшої
+        роботи використовую Claude, ChatGPT та Krea.
       </>
     ),
   },
@@ -49,35 +49,32 @@ const blocks = [
     ),
     text: (
       <>
-        Шукаю віддалену роботу з&nbsp;частковою зайнятістю. Хочу
-        працювати в&nbsp;команді та вчитися на&nbsp;реальних задачах.
+        Шукаю віддалену роботу з частковою зайнятістю. Хочу
+        працювати в команді та вчитися на реальних задачах.
       </>
     ),
   },
 ];
 
-/* Заголовок над усім розділом. Від `lg`: вступ із синьою лінією на висоту тексту ліворуч, по центру висоти карток, чотири картки праворуч. */
+/* Від `lg`: ліворуч заголовок (верхом нарівні з картками) і вступ по центру, праворуч чотири картки. */
 export function About() {
   return (
     <section
       id="about"
       className="flex flex-col gap-6 font-ui text-body text-text"
     >
-      <h2 className="font-heading text-heading">Про мене</h2>
-
       <div className="flex flex-col gap-6 lg:grid lg:grid-cols-12">
-        <div className="md:w-3/4 lg:col-span-5 lg:w-auto lg:self-center">
-          {/* Привітання лише від `lg`; разом із вступом по центру висоти карток. */}
-          <p className="mb-4 hidden text-subheading lg:block">
-            Давай знайомитися
-          </p>
-          <div className="border-l-4 border-accent pl-4">
-            <p className="text-pretty text-lead font-normal">
+        {/* Від `lg` заголовок угорі колонки, нарівні з верхом карток; вступ по центру їхньої висоти. */}
+        <div className="relative flex flex-col gap-6 lg:col-span-5 lg:justify-center">
+          {/* `-mt-2` прибирає порожнечу над літерами, щоб вони стояли врівень із межею картки. */}
+          <h2 className="font-heading text-heading lg:absolute lg:top-0 lg:-mt-2">Про мене</h2>
+          <div className="border-l-4 border-accent pl-4 md:w-3/4 lg:w-auto">
+            <p className="text-lead font-normal lg:text-subheading">
               Мене звати Валерія, я{' '}
               <span className="font-medium text-accent">UX/UI дизайнерка</span>.{' '}
               <span className="font-medium text-accent">Спрощую</span> складні
               інтерфейси, щоб ними можна було користуватися{' '}
-              <span className="whitespace-nowrap font-medium text-accent">без підказок</span> і&nbsp;запитань
+              <span className="font-medium text-accent">без підказок</span> і запитань
               до ШІ. Мені важливо, щоб людина одразу розуміла, що робити далі.
             </p>
           </div>
@@ -88,7 +85,7 @@ export function About() {
           {blocks.map((block) => (
             <div
               key={block.label}
-              className="flex flex-col gap-3 rounded-card border border-line bg-surface p-6 text-pretty"
+              className="flex flex-col gap-3 rounded-card border border-line bg-surface p-6"
             >
               <div className="flex items-center justify-between gap-4">
                 <h3 className="text-lead font-medium text-accent">{block.label}</h3>
