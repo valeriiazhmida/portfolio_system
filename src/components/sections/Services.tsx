@@ -88,7 +88,7 @@ const steps = (count: number) =>
   ));
 
 /* Сходинки: від `lg` три картки однакової висоти в ряд, кожна наступна на 64px нижча.
-   До `lg` одна під одною. Наведення лише декоративне: картки нікуди не ведуть. */
+   До `lg` одна під одною. Картки не клікабельні, тому ефекту наведення немає. */
 export function Services() {
   return (
     <section
@@ -101,9 +101,9 @@ export function Services() {
         {services.map((service, index) => (
           <div key={service.title} className="flex flex-col">
             {steps(index * 2)}
-            <div className="group flex flex-1 flex-col gap-4 rounded-card border border-line bg-surface p-6 text-pretty transition-colors hover:border-accent">
+            <div className="flex flex-1 flex-col gap-4 rounded-card border border-accent bg-surface p-6 text-pretty">
               <div className="flex items-start justify-between gap-4">
-                <div className="flex size-12 shrink-0 items-center justify-center rounded-card border border-line text-accent transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent">
+                <div className="flex size-12 shrink-0 items-center justify-center rounded-card border border-line text-accent">
                   <svg viewBox="0 0 24 24" className="size-6" {...lineIcon}>
                     {service.icon}
                   </svg>

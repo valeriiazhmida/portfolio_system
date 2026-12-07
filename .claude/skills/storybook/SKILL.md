@@ -21,7 +21,7 @@ Storybook показує токени й компоненти дизайн-си�
 - Кольори: `canvas` (фон сторінки), `surface` (картки й поля), `line` (декоративні лінії й рамки карток), `accent` (акцентні кнопки й посилання), `accent-hover` (hover основної кнопки), `on-accent` (текст на акценті), `text` (основний текст), `text-muted` (другорядний текст), `danger` (помилка). Класи: `bg-canvas`, `bg-surface`, `border-line`, `bg-accent`, `bg-accent-hover`, `text-on-accent`, `text-text`, `text-text-muted`, `text-danger`, `border-danger`.
 - Межа поля форми й кнопки без заливки: `text-muted` (контраст не менше 3:1), не `line`.
 - Радіуси: `rounded-control` (кнопки й поля, повне заокруглення), `rounded-card` (картки).
-- Розміри тексту: `text-display`, `text-heading`, `text-lead`, `text-body`, `text-caption`, `text-button`, `text-logo`. Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`).
+- Розміри тексту: `text-display`, `text-heading`, `text-subheading`, `text-lead`, `text-body`, `text-caption`, `text-button`, `text-logo`. Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`).
 - Шрифти: `font-heading` (Playfair Display, заголовки), `font-ui` (Inter, інтерфейс і підзаголовок), `font-logo` (Julius Sans One, лише логотип і лише латиницею). Підключені в `src/app/fonts.ts`.
 - Пропорції картинок: `aspect-cover` (обкладинка картки), `aspect-portrait`, `aspect-hero`, `aspect-avatar`.
 - Тіні: `shadow-control` (лише під акцентною кнопкою), `shadow-photo` (лише під фото першого екрана).
