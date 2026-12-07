@@ -7,6 +7,12 @@ interface FormFieldOwnProps {
   error?: string;
   /** Префікс перед текстом помилки: його чує диктор, на екрані його не видно. В англійській версії — `Error:`. */
   errorPrefix?: string;
+  /** Підказка під полем. Поки є помилка, замість неї показується текст помилки. */
+  hint?: string;
+  /** Лічильник під полем праворуч, наприклад `12 / 1000`. Понад ліміт — стан помилки задає `counterOver`. */
+  counter?: string;
+  /** `true` — лічильник кольору `danger`: ліміт перевищено. */
+  counterOver?: boolean;
 }
 
 type InputFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & {
@@ -21,7 +27,7 @@ type TextareaFieldProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
 export type FormFieldProps = FormFieldOwnProps & (InputFieldProps | TextareaFieldProps);
 
 const base =
-  'w-full border-2 px-4 py-3 font-ui text-button text-text ' +
+  'w-full border-2 px-4 py-2 font-ui text-button text-text ' +
   'placeholder:text-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 ' +
   'focus-visible:outline-text';
 
@@ -56,6 +62,9 @@ export function FormField({
   label,
   error,
   errorPrefix = 'Помилка:',
+  hint,
+  counter,
+  counterOver = false,
   disabled = false,
   id,
   className = '',
@@ -65,6 +74,8 @@ export function FormField({
   const fieldId = id ?? autoId;
   const errorId = `${fieldId}-error`;
   const hasError = Boolean(error) && !disabled;
+  const hintId = `${fieldId}-hint`;
+  const hasHint = Boolean(hint) && !hasError;
 
   const stateClasses = disabled ? disabledStyles : hasError ? invalid : normal;
 
@@ -72,7 +83,7 @@ export function FormField({
     id: fieldId,
     disabled,
     'aria-invalid': hasError || undefined,
-    'aria-describedby': hasError ? errorId : rest['aria-describedby'],
+    'aria-describedby': hasError ? errorId : hasHint ? hintId : rest['aria-describedby'],
   };
   const classes = (shape: string) =>
     [base, shape, stateClasses, className].filter(Boolean).join(' ');
@@ -90,31 +101,47 @@ export function FormField({
       ) : (
         <InputControl {...rest} {...controlProps} className={classes(singleLine)} />
       )}
-      {hasError && (
-        <p
-          id={errorId}
-          role="alert"
-          className="flex items-start gap-2 font-ui text-caption text-danger"
-        >
-          <span aria-hidden="true" className="flex h-6 shrink-0 items-center">
-            <svg
-              viewBox="0 0 16 16"
-              className="size-4"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
+      {(hasHint || hasError || counter) && (
+        <div className="flex items-start justify-between gap-4">
+          {hasHint && (
+            <p id={hintId} className="font-ui text-caption text-text-muted">
+              {hint}
+            </p>
+          )}
+          {hasError && (
+            <p
+              id={errorId}
+              role="alert"
+              className="flex items-start gap-2 font-ui text-caption text-danger"
             >
-              <circle cx="8" cy="8" r="7" />
-              <path d="M8 4.5v4" />
-              <circle cx="8" cy="11.25" r="0.6" fill="currentColor" />
-            </svg>
-          </span>
-          <span>
-            <span className="sr-only">{errorPrefix} </span>
-            {error}
-          </span>
-        </p>
+              <span aria-hidden="true" className="flex h-6 shrink-0 items-center">
+                <svg
+                  viewBox="0 0 16 16"
+                  className="size-4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                >
+                  <circle cx="8" cy="8" r="7" />
+                  <path d="M8 4.5v4" />
+                  <circle cx="8" cy="11.25" r="0.6" fill="currentColor" />
+                </svg>
+              </span>
+              <span>
+                <span className="sr-only">{errorPrefix} </span>
+                {error}
+              </span>
+            </p>
+          )}
+          {counter && (
+            <p
+              className={`ml-auto shrink-0 font-ui text-caption ${counterOver ? 'text-danger' : 'text-text-muted'}`}
+            >
+              {counter}
+            </p>
+          )}
+        </div>
       )}
     </div>
   );

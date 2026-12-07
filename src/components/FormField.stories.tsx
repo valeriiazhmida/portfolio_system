@@ -10,6 +10,9 @@ const meta = {
     defaultValue: { control: 'text', description: 'Значення поля. Непорожнє дає стан «заповнене».' },
     error: { control: 'text', description: 'Текст помилки. Порожній — помилки немає.' },
     disabled: { control: 'boolean' },
+    counter: { control: 'text', description: 'Лічильник під полем праворуч.' },
+    counterOver: { control: 'boolean', description: 'Ліміт перевищено.' },
+    hint: { control: 'text', description: 'Підказка під полем. Порожня — підказки немає.' },
     placeholder: { control: 'text' },
     multiline: { control: 'boolean', description: 'Багаторядкове поле для повідомлення.' },
     autoComplete: {
@@ -26,6 +29,9 @@ const meta = {
     defaultValue: '',
     error: '',
     disabled: false,
+    hint: '',
+    counter: '',
+    counterOver: false,
     multiline: false,
     autoComplete: 'off',
     id: '',
@@ -53,6 +59,9 @@ const meta = {
 | \`label\` | підпис над полем, обовʼязковий | немає |
 | \`defaultValue\` | початкове значення; непорожнє дає стан «заповнене» | порожньо |
 | \`error\` | текст помилки; якщо він є, поле в стані помилки | немає |
+| \`hint\` | підказка під полем; поки є помилка, замість неї помилка | немає |
+| \`counter\` | лічильник під полем праворуч, наприклад \`12 / 1000\`; значення рахує той, хто використовує поле | немає |
+| \`counterOver\` | \`true\` робить лічильник \`danger\` | \`false\` |
 | \`disabled\` | \`true\` вимикає поле | \`false\` |
 | \`multiline\` | \`true\` дає багаторядкове поле (\`textarea\`) | \`false\` |
 | \`rows\` | висота багаторядкового поля в рядках | \`5\` |
@@ -73,11 +82,13 @@ const meta = {
 - **Focus (Tab або клік):** контур 2 px кольору \`text\` з відступом 8 px, контраст не менше 3:1.
 - **Заповнене:** текст \`text\` у полі; вмикається через \`defaultValue\` у Controls.
 - **Помилка:** межа \`danger\`, під полем іконка й текст помилки кольору \`danger\`. Поле отримує \`aria-invalid\`, текст помилки звʼязаний через \`aria-describedby\` і читається диктором. Перед текстом диктор читає прихований префікс «Помилка:», тому в \`error\` його не пиши.
+- **Підказка:** текст \`text-muted\` розміру \`text-caption\` під полем, звʼязаний через \`aria-describedby\`. У стані помилки замість неї текст помилки.
+- **Лічильник:** \`text-muted\` під полем праворуч, понад ліміт \`danger\`.
 - **Disabled:** атрибут \`disabled\`, межа \`line\`, фон \`canvas\`, текст \`text-muted\`, курсор «заборонено». Помилка у вимкненому полі не показується.
 
 ## Токени
 
-Кольори: \`text\`, \`text-muted\`, \`danger\`, \`surface\`, \`canvas\`, \`line\`. Радіуси: \`rounded-control\`, \`rounded-card\`. Текст: \`text-button\` (поле), \`text-body\` (підпис), \`text-caption\` (помилка), шрифт \`font-ui\`. Відступи: поле 16 і 12 px (\`px-4 py-3\`), проміжок між підписом, полем і помилкою 8 px (\`gap-2\`).
+Кольори: \`text\`, \`text-muted\`, \`danger\`, \`surface\`, \`canvas\`, \`line\`. Радіуси: \`rounded-control\`, \`rounded-card\`. Текст: \`text-button\` (поле), \`text-body\` (підпис), \`text-caption\` (помилка), шрифт \`font-ui\`. Відступи: поле 16 і 8 px (\`px-4 py-2\`), проміжок між підписом, полем і помилкою 8 px (\`gap-2\`).
 
 ## Коли використовувати
 
