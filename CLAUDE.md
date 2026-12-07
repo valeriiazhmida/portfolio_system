@@ -48,7 +48,7 @@
 ## Відступи, радіуси й пропорції
 
 - Відступи в компонентах: 8, 12, 16, 24, 32 px — числа 2, 3, 4, 6, 8 (`p-4`, `gap-2`, `px-6 py-3`).
-- Радіуси: `rounded-control` (кнопки, поля, пункти меню; повне заокруглення), `rounded-card` (16px, картки й випадне меню).
+- Радіуси: `rounded-control` (кнопки, поля, пункти меню; повне заокруглення), `rounded-card` (16px, картки, випадне меню, багаторядкове поле).
 - Пропорції: `aspect-cover` (16/10), `aspect-portrait` (4/5), `aspect-hero` (2/1), `aspect-avatar` (1/1).
 - Токени розкладки, лише для сторінок: `max-w-page` (`--container-page`, 1320px) і `--spacing-section` (60px, відстань між великими секціями, наприклад `py-section`).
 - Тіні: `shadow-control` — лише під основною кнопкою; `shadow-photo` — лише під фото першого екрана.
@@ -58,7 +58,7 @@
 Лежать у `src/components/`, поруч файл історії `*.stories.tsx`. Усі експортуються іменованим експортом.
 
 - **Button** (`Button.tsx`) — `variant`: `primary` (`bg-accent`) | `secondary` (межа, без заливки); `size`: `md` | `lg`. Стани: default, hover, focus-visible, disabled. З `href` рендериться `<a>` з тим самим виглядом. Вимкнена: проп `disabled` ставить `aria-disabled`, не атрибут `disabled`; `disabledReason` показує пояснення під кнопкою.
-- **FormField** (`FormField.tsx`) — текстове поле; `label` над полем, `error` під полем (іконка, `text-danger`, `role="alert"`). Стани: default, hover, focus-visible, disabled, error.
+- **FormField** (`FormField.tsx`) — текстове поле; `label` над полем, `error` під полем (іконка, `text-danger`, `role="alert"`, прихований префікс `errorPrefix`, типово «Помилка:»). `multiline` дає `textarea` з `rounded-card`; `autoComplete` та інші атрибути передаються полю; власний `id` — для посилань зі зведення помилок. Стани: default, hover, focus-visible, disabled, error.
 - **Navigation** (`Navigation.tsx`) — пункти `items`, активний через `active` (`aria-current="page"`, `text-accent` з підкресленням). Від `lg` у рядок; на вужчому екрані бургер, меню поверх контенту, закривається Escape; `menuExtra` — додатковий вміст унизу цього меню (перемикач мови).
 - **Logo** (`Logo.tsx`) — посилання на початок сторінки; hover `text-accent`.
 - **LanguageSwitcher** (`LanguageSwitcher.tsx`) — UA | EN; поточна мова `font-medium text-text` з `aria-current`, решта `text-text-muted`, hover фон `bg-surface` (як у пунктів меню), з `inPanel` — `bg-canvas`. До `lg` стоїть у бургер-меню.

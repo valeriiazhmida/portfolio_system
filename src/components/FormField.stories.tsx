@@ -11,6 +11,14 @@ const meta = {
     error: { control: 'text', description: 'Текст помилки. Порожній — помилки немає.' },
     disabled: { control: 'boolean' },
     placeholder: { control: 'text' },
+    multiline: { control: 'boolean', description: 'Багаторядкове поле для повідомлення.' },
+    autoComplete: {
+      control: 'select',
+      options: ['off', 'name', 'email', 'tel'],
+      description: 'Підказка браузеру для автозаповнення.',
+    },
+    id: { control: 'text', description: 'Власний id. Порожній — id створюється сам.' },
+    errorPrefix: { control: 'text', description: 'Прихований префікс помилки (чує диктор).' },
   },
   args: {
     label: 'Email',
@@ -18,10 +26,18 @@ const meta = {
     defaultValue: '',
     error: '',
     disabled: false,
+    multiline: false,
+    autoComplete: 'off',
+    id: '',
+    errorPrefix: 'Помилка:',
   },
   render: (args) => (
     <div className="w-80">
-      <FormField key={String(args.defaultValue)} {...args} />
+      <FormField
+        key={`${args.multiline}-${args.defaultValue}`}
+        {...args}
+        id={args.id || undefined}
+      />
     </div>
   ),
   parameters: {
@@ -38,7 +54,17 @@ const meta = {
 | \`defaultValue\` | початкове значення; непорожнє дає стан «заповнене» | порожньо |
 | \`error\` | текст помилки; якщо він є, поле в стані помилки | немає |
 | \`disabled\` | \`true\` вимикає поле | \`false\` |
-| \`placeholder\`, \`type\`, \`name\`, \`onChange\`, інші атрибути \`input\` | передаються полю | \`type="text"\` |
+| \`multiline\` | \`true\` дає багаторядкове поле (\`textarea\`) | \`false\` |
+| \`rows\` | висота багаторядкового поля в рядках | \`5\` |
+| \`autoComplete\` | підказка браузеру для автозаповнення: \`name\`, \`email\`, \`tel\` | немає |
+| \`id\` | власний id поля; id тексту помилки — \`<id>-error\` | створюється сам |
+| \`errorPrefix\` | прихований префікс перед помилкою; в англійській версії \`Error:\` | \`Помилка:\` |
+| \`placeholder\`, \`type\`, \`name\`, \`onChange\`, інші атрибути \`input\` або \`textarea\` | передаються полю | \`type="text"\` |
+
+## Варіанти
+
+- **Однорядковий:** радіус \`rounded-control\`.
+- **Багаторядковий (\`multiline\`):** радіус \`rounded-card\`, висоту можна тягнути мишею. Стани ті самі.
 
 ## Стани
 
@@ -46,26 +72,28 @@ const meta = {
 - **Hover:** межа стає \`text\`.
 - **Focus (Tab або клік):** контур 2 px кольору \`text\` з відступом 8 px, контраст не менше 3:1.
 - **Заповнене:** текст \`text\` у полі; вмикається через \`defaultValue\` у Controls.
-- **Помилка:** межа \`danger\`, під полем іконка й текст помилки кольору \`danger\`. Поле отримує \`aria-invalid\`, текст помилки звʼязаний через \`aria-describedby\` і читається диктором.
+- **Помилка:** межа \`danger\`, під полем іконка й текст помилки кольору \`danger\`. Поле отримує \`aria-invalid\`, текст помилки звʼязаний через \`aria-describedby\` і читається диктором. Перед текстом диктор читає прихований префікс «Помилка:», тому в \`error\` його не пиши.
 - **Disabled:** атрибут \`disabled\`, межа \`line\`, фон \`canvas\`, текст \`text-muted\`, курсор «заборонено». Помилка у вимкненому полі не показується.
 
 ## Токени
 
-Кольори: \`text\`, \`text-muted\`, \`danger\`, \`surface\`, \`canvas\`, \`line\`. Радіус: \`rounded-control\`. Текст: \`text-button\` (поле), \`text-body\` (підпис), \`text-caption\` (помилка), шрифт \`font-ui\`. Відступи: поле 16 і 12 px (\`px-4 py-3\`), проміжок між підписом, полем і помилкою 8 px (\`gap-2\`).
+Кольори: \`text\`, \`text-muted\`, \`danger\`, \`surface\`, \`canvas\`, \`line\`. Радіуси: \`rounded-control\`, \`rounded-card\`. Текст: \`text-button\` (поле), \`text-body\` (підпис), \`text-caption\` (помилка), шрифт \`font-ui\`. Відступи: поле 16 і 12 px (\`px-4 py-3\`), проміжок між підписом, полем і помилкою 8 px (\`gap-2\`).
 
 ## Коли використовувати
 
-- Для будь-якого короткого тексту: імʼя, email, тема.
+- Для короткого тексту: імʼя, email, тема. Для повідомлення — з \`multiline\`.
 - Підпис пиши завжди, не заміняй його підказкою всередині поля.
 - Текст помилки має пояснювати, що виправити («Введіть email у форматі name@example.com»), а не просто казати «Помилка».
-- Для довгого тексту потрібне окреме багаторядкове поле, цей компонент його не покриває.
+- Для зведення помилок задай полю \`id\` і постав посилання \`href="#<id>"\`.
 
 ## Як брати в код
 
 \`\`\`tsx
 import { FormField } from '@/components/FormField';
 
-<FormField label="Імʼя" name="name" />
+<FormField id="name" label="Імʼя" name="name" autoComplete="name" />
+
+<FormField multiline label="Повідомлення" name="message" />
 
 <FormField
   label="Email"

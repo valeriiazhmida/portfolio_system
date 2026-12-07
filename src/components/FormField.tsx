@@ -1,22 +1,53 @@
-import { useId, type InputHTMLAttributes } from 'react';
+import { useId, type InputHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 
-export interface FormFieldProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
+interface FormFieldOwnProps {
   /** Підпис поля. Завжди стоїть над полем. */
   label: string;
   /** Текст помилки. Якщо він є, поле в стані помилки: межа й текст `danger`, іконка. */
   error?: string;
+  /** Префікс перед текстом помилки: його чує диктор, на екрані його не видно. В англійській версії — `Error:`. */
+  errorPrefix?: string;
 }
 
+type InputFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & {
+  /** `true` — багаторядкове поле (`textarea`), наприклад для повідомлення. */
+  multiline?: false;
+};
+
+type TextareaFieldProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
+  multiline: true;
+};
+
+export type FormFieldProps = FormFieldOwnProps & (InputFieldProps | TextareaFieldProps);
+
 const base =
-  'w-full rounded-control border-2 px-4 py-3 font-ui text-button text-text ' +
+  'w-full border-2 px-4 py-3 font-ui text-button text-text ' +
   'placeholder:text-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 ' +
   'focus-visible:outline-text';
+
+// Повне заокруглення обрізало б текст у кутах високого поля, тому там радіус картки.
+const singleLine = 'rounded-control';
+const multiLine = 'rounded-card resize-y';
 
 const normal = 'border-text-muted bg-surface hover:border-text';
 const invalid = 'border-danger bg-surface hover:border-danger';
 const disabledStyles =
   'border-line bg-canvas text-text-muted cursor-not-allowed placeholder:text-text-muted';
+
+// Обгортки не пускають проп `multiline` у DOM.
+function InputControl(props: InputFieldProps) {
+  const attributes = { ...props };
+  delete attributes.multiline;
+  return <input {...attributes} />;
+}
+
+function TextareaControl({ rows = 5, ...props }: TextareaFieldProps) {
+  const attributes: TextareaHTMLAttributes<HTMLTextAreaElement> & { multiline?: boolean } = {
+    ...props,
+  };
+  delete attributes.multiline;
+  return <textarea {...attributes} rows={rows} />;
+}
 
 /**
  * Текстове поле з підписом. Підпис завжди над полем, помилка під полем.
@@ -24,34 +55,41 @@ const disabledStyles =
 export function FormField({
   label,
   error,
+  errorPrefix = 'Помилка:',
   disabled = false,
   id,
   className = '',
   ...rest
 }: FormFieldProps) {
   const autoId = useId();
-  const inputId = id ?? autoId;
-  const errorId = `${inputId}-error`;
+  const fieldId = id ?? autoId;
+  const errorId = `${fieldId}-error`;
   const hasError = Boolean(error) && !disabled;
 
   const stateClasses = disabled ? disabledStyles : hasError ? invalid : normal;
 
+  const controlProps = {
+    id: fieldId,
+    disabled,
+    'aria-invalid': hasError || undefined,
+    'aria-describedby': hasError ? errorId : rest['aria-describedby'],
+  };
+  const classes = (shape: string) =>
+    [base, shape, stateClasses, className].filter(Boolean).join(' ');
+
   return (
     <div className="flex w-full flex-col gap-2">
       <label
-        htmlFor={inputId}
+        htmlFor={fieldId}
         className={`font-ui text-body ${disabled ? 'text-text-muted' : 'text-text'}`}
       >
         {label}
       </label>
-      <input
-        {...rest}
-        id={inputId}
-        disabled={disabled}
-        aria-invalid={hasError || undefined}
-        aria-describedby={hasError ? errorId : rest['aria-describedby']}
-        className={[base, stateClasses, className].filter(Boolean).join(' ')}
-      />
+      {rest.multiline ? (
+        <TextareaControl {...rest} {...controlProps} className={classes(multiLine)} />
+      ) : (
+        <InputControl {...rest} {...controlProps} className={classes(singleLine)} />
+      )}
       {hasError && (
         <p
           id={errorId}
@@ -72,7 +110,10 @@ export function FormField({
               <circle cx="8" cy="11.25" r="0.6" fill="currentColor" />
             </svg>
           </span>
-          <span>{error}</span>
+          <span>
+            <span className="sr-only">{errorPrefix} </span>
+            {error}
+          </span>
         </p>
       )}
     </div>
