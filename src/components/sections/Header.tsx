@@ -1,14 +1,7 @@
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { Logo } from '@/components/Logo';
 import { Navigation } from '@/components/Navigation';
-
-/* Пункти ведуть на секції головної сторінки. */
-const navItems = [
-  { label: 'Про мене', href: '#about' },
-  { label: 'Мої послуги', href: '#services' },
-  { label: 'Мої проєкти', href: '#cases' },
-  { label: 'Контакти', href: '#contact' },
-];
+import { navItems } from './navItems';
 
 const languages = [
   { code: 'UA', name: 'Українська', href: '#ua' },
