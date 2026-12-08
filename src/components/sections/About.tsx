@@ -40,7 +40,7 @@ const blocks = [
     ),
   },
   {
-    label: 'Співпраця',
+    label: 'Формат роботи',
     icon: (
       <>
         <path d="M4 5h16v11H11l-5 4v-4H4z" />
