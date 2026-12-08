@@ -85,7 +85,7 @@ export function About() {
           {blocks.map((block) => (
             <div
               key={block.label}
-              className="flex flex-col gap-3 rounded-card border border-line bg-surface p-6"
+              className="flex flex-col gap-3 rounded-card border border-accent bg-surface p-6"
             >
               <div className="flex items-center justify-between gap-4">
                 <h3 className="text-lead font-medium text-accent">{block.label}</h3>
