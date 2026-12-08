@@ -22,7 +22,7 @@ export function Hero() {
             <span className="xl:block xl:whitespace-nowrap">
               з якими можна працювати{' '}
             </span>
-            <span className="font-bold italic text-accent xl:block xl:whitespace-nowrap">
+            <span className="font-bold italic text-accent whitespace-nowrap xl:block">
               без інструкцій
             </span>
           </h1>
