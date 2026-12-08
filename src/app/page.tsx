@@ -13,7 +13,7 @@ export default function Home() {
       <div className="mx-auto flex w-full max-w-page flex-col gap-section">
         <main className="flex flex-col gap-section">
           {/* Шапка й перший екран разом займають висоту вікна. */}
-          <div className="flex min-h-svh flex-col pt-8">
+          <div className="flex min-h-svh flex-col pt-4">
             <Header />
             <Hero />
           </div>
