@@ -174,9 +174,6 @@ export function ContactForm() {
             <Button type="submit" disabled={pending} className="self-stretch md:self-start">
               {pending ? 'Надсилання повідомлення…' : 'Надіслати повідомлення'}
             </Button>
-            <p className="text-body text-text-muted">
-              Відповім вам протягом одного робочого дня.
-            </p>
           </div>
         </form>
       )}

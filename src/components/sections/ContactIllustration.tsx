@@ -4,7 +4,7 @@ export function ContactIllustration({ sent }: { sent: boolean }) {
     <div className="flex justify-center lg:justify-start">
       <svg
         viewBox="32 0 288 220"
-        className="h-auto w-24 text-accent lg:w-1/2"
+        className="h-auto w-24 text-accent lg:w-48"
         fill="none"
         stroke="currentColor"
         strokeWidth="2"
