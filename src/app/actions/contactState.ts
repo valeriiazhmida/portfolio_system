@@ -1,7 +1,7 @@
 export type ContactField = 'name' | 'email' | 'message';
 
 export type ContactState = {
-  status: 'idle' | 'error' | 'success';
+  status: 'idle' | 'error' | 'failure' | 'success';
   errors: Partial<Record<ContactField, string>>;
   /** Введене людиною: React 19 скидає форму після action, тому значення повертаються в поля. */
   values: Record<ContactField, string>;

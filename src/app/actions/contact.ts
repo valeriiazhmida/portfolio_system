@@ -1,11 +1,43 @@
 'use server';
 
+import { Resend } from 'resend';
 import { initialContactState, TRAP_FIELD, type ContactState } from './contactState';
 
 const EMAIL_FORMAT = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MESSAGE_LIMIT = 1000;
+const MAIL_FROM = 'Портфоліо <onboarding@resend.dev>';
+const MAIL_TO = 'valeriiazhmida@gmail.com';
 
-/** Перевіряє форму заявки. Листа поки не надсилає. */
+/** Надсилає заявку листом. Повертає false за будь-якої помилки й пише її в лог без ключа. */
+async function sendContactEmail(name: string, email: string, message: string): Promise<boolean> {
+  const apiKey = process.env.RESEND_API_KEY;
+
+  try {
+    if (!apiKey) throw new Error('Змінну RESEND_API_KEY не задано');
+
+    const resend = new Resend(apiKey);
+    const { error } = await resend.emails.send({
+      from: MAIL_FROM,
+      to: MAIL_TO,
+      replyTo: email,
+      subject: `Заявка з сайту від ${name.replace(/\s+/g, ' ')}`,
+      text: `Ім’я: ${name}\nПошта: ${email}\n\nПовідомлення:\n${message}`,
+    });
+    if (error) throw new Error(`${error.name}: ${error.message}`);
+
+    return true;
+  } catch (error) {
+    const details = error instanceof Error ? (error.stack ?? error.message) : String(error);
+    // Текст помилки може містити заголовок із ключем, тому вирізаємо його.
+    console.error(
+      'Заявку з форми не надіслано:',
+      apiKey ? details.replaceAll(apiKey, '[ключ приховано]') : details,
+    );
+    return false;
+  }
+}
+
+/** Перевіряє форму заявки й надсилає її листом через Resend. */
 export async function submitContact(
   _prevState: ContactState,
   formData: FormData,
@@ -37,5 +69,6 @@ export async function submitContact(
 
   if (Object.keys(errors).length > 0) return { status: 'error', errors, values };
 
-  return success;
+  const sent = await sendContactEmail(name, email, message);
+  return sent ? success : { status: 'failure', errors: {}, values };
 }

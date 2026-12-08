@@ -26,6 +26,7 @@ const highlight = 'font-medium text-accent';
 export function ContactForm() {
   const [state, formAction, pending] = useActionState(submitContact, initialContactState);
   const summaryRef = useRef<HTMLDivElement>(null);
+  const failureRef = useRef<HTMLDivElement>(null);
   const sendingRef = useRef(false);
   const [messageLength, setMessageLength] = useState(0);
 
@@ -33,6 +34,7 @@ export function ContactForm() {
   useEffect(() => {
     sendingRef.current = false;
     if (state.status === 'error') summaryRef.current?.focus();
+    if (state.status === 'failure') failureRef.current?.focus();
   }, [state]);
 
   // Скасовує повторне надсилання, поки триває попереднє.
@@ -102,6 +104,20 @@ export function ContactForm() {
                 ),
             )}
           </ul>
+        </div>
+      )}
+
+      {state.status === 'failure' && (
+        <div
+          ref={failureRef}
+          tabIndex={-1}
+          role="alert"
+          className="mb-4 rounded-card border-2 border-danger bg-surface p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
+        >
+          <p className="text-danger">
+            Повідомлення не надіслано через збій. Спробуйте надіслати ще раз або напишіть мені на
+            пошту valeriiazhmida@gmail.com.
+          </p>
         </div>
       )}
 
