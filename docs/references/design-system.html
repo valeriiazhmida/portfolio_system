@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дизайн-система: токени й компоненти</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Julius+Sans+One&family=Playfair+Display:ital,wght@0,500;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--canvas:#e8e1ec;--surface:#f5f1f8;--line:#cbc2d3;--accent:#384DF5;--accent-hover:#3745AF;--on-accent:#fff;--text:#1a1530;--muted:#5e5870;--danger:#b3202a}
+*{box-sizing:border-box}
+body{margin:0;padding:32px 16px;background:var(--canvas);color:var(--text);font:16px/1.5 Inter,sans-serif}
+main{max-width:1000px;margin:auto}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500;line-height:1.25}
+h2{margin:48px 0 16px;border-top:1px solid var(--line);padding-top:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.sw{height:64px;border-radius:12px;border:1px solid var(--line);margin-bottom:8px}
+small{display:block;color:var(--muted);font-size:14px}
+.new{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:0 8px;font-size:14px;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn{border-radius:999px;padding:12px 24px;font-size:18px;display:inline-block}
+.primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px rgb(79 70 229/.25)}
+.secondary{border:2px solid var(--muted)}
+.off{background:var(--line);color:var(--muted)}
+.field{width:100%;border:2px solid var(--muted);border-radius:999px;padding:8px 16px;background:var(--surface);color:var(--muted);font-size:18px}
+.card{background:var(--surface);border:1px solid var(--accent);border-radius:16px;padding:24px}
+.icon{width:48px;height:48px;border:1px solid var(--line);border-radius:16px;color:var(--accent);display:flex;align-items:center;justify-content:center}
+.logo{font-family:'Julius Sans One',sans-serif;letter-spacing:.16em;font-size:20px}
+</style>
+</head>
+<body>
+<main>
+<h1>Дизайн-система: токени й компоненти</h1>
+<p>Знімок стану коду. Позначка <span class="new">нове</span> — є на сайті, але не описано в таблицях і правилах CLAUDE.md.</p>
+
+<h2>Кольори</h2>
+<div class="grid">
+<div class="box"><div class="sw" style="background:var(--canvas)"></div>canvas<small>#e8e1ec</small></div>
+<div class="box"><div class="sw" style="background:var(--surface)"></div>surface<small>#f5f1f8</small></div>
+<div class="box"><div class="sw" style="background:var(--line)"></div>line<small>#cbc2d3</small></div>
+<div class="box"><div class="sw" style="background:var(--accent)"></div>accent<small>#384DF5</small></div>
+<div class="box"><div class="sw" style="background:var(--accent-hover)"></div>accent-hover<small>#3745AF</small></div>
+<div class="box"><div class="sw" style="background:var(--on-accent)"></div>on-accent<small>#ffffff</small></div>
+<div class="box"><div class="sw" style="background:var(--text)"></div>text<small>#1a1530</small></div>
+<div class="box"><div class="sw" style="background:var(--muted)"></div>text-muted<small>#5e5870</small></div>
+<div class="box"><div class="sw" style="background:var(--danger)"></div>danger<small>#b3202a</small></div>
+<div class="box"><span class="new">нове</span><div class="sw" style="background:rgb(55 69 175/.15);border:2px solid rgb(55 69 175/.3)"></div>accent-hover /15 і /30<small>Картка успіху форми</small></div>
+<div class="box"><span class="new">нове</span><div class="sw" style="background:rgb(203 194 211/.8)"></div>line /80<small>Скотч на фото</small></div>
+</div>
+
+<h2>Шрифти й типографіка</h2>
+<div class="box">
+<div style="font:500 56px/1.2 'Playfair Display';letter-spacing:-.01em">display 56</div>
+<div style="font:500 32px/1.25 'Playfair Display'">heading 32</div>
+<div style="font:700 24px/1.25 Inter">subheading 24</div>
+<div style="font:300 20px/1.5 Inter">lead 20</div>
+<div style="font-size:18px">button 18</div>
+<div>body 16</div>
+<div style="font-size:14px">caption 14</div>
+<div class="logo">LOGO 20</div>
+<p><span class="new">нове</span></p>
+<div style="font:italic 700 32px/1.25 'Playfair Display';color:var(--accent)">Акцент у заголовку: жирний курсив</div>
+<div style="font-size:20px">lead зі звичайною та <b style="font-weight:500;color:var(--accent)">середньою акцентною</b> жирністю</div>
+</div>
+
+<h2>Радіуси, тіні, розкладка</h2>
+<div class="row">
+<div class="box" style="border-radius:999px">control</div>
+<div class="box">card 16</div>
+<div class="box" style="box-shadow:0 10px 24px rgb(79 70 229/.25)">shadow-control</div>
+<div class="box" style="box-shadow:0 6px 16px rgb(26 21 48/.18)">shadow-photo</div>
+</div>
+<small>Сторінка: max-w-page 1320, section 60. Відступи компонентів: 8, 12, 16, 24, 32. Пропорції: cover 16/10, portrait 4/5, hero 2/1, avatar 1/1.</small>
+
+<h2>Компоненти</h2>
+<div class="grid">
+<div class="box">Button<div class="row"><span class="btn primary">Основна</span><span class="btn secondary">Другорядна</span><span class="btn off">Вимкнена</span></div></div>
+<div class="box">FormField <span class="new">нове: hint, counter</span><div class="field">Поле</div><div class="row" style="justify-content:space-between"><small>Підказка</small><small>0 / 1000</small></div></div>
+<div class="box">Navigation<p>Про мене · <span style="color:var(--accent);text-decoration:underline 2px;text-underline-offset:4px">Мої послуги</span> · ☰</p></div>
+<div class="box">LanguageSwitcher<p><b>UA</b> <span style="color:var(--muted)">| EN</span></p></div>
+<div class="box">TextLink<p>Email</p></div>
+<div class="box">Logo<p class="logo">VALERIA ZHMIDA</p></div>
+</div>
+
+<h2>Повторювані елементи без компонента <span class="new">нове</span></h2>
+<div class="grid">
+<div class="card"><div class="row" style="justify-content:space-between"><b style="font-weight:500;font-size:20px;color:var(--accent)">Картка</b><span class="icon">✎</span></div><p style="color:var(--muted)">«Про мене», «Мої послуги»; та сама рамка у формі.</p></div>
+<div class="box" style="border-left:4px solid var(--accent);border-radius:0;font-size:20px">Вступний текст з акцентною лінією</div>
+<div class="box" style="border:2px solid var(--danger);color:var(--danger)">Зведення помилок і повідомлення про збій</div>
+<div class="box" style="border:2px solid rgb(55 69 175/.3);background:rgb(55 69 175/.15)"><b style="font-weight:500;color:var(--accent)">Повідомлення надіслано.</b></div>
+<div class="box" style="border-radius:0;border-width:0 0 1px;background:none">Розділювач під шапкою (до 1024)</div>
+</div>
+<small>Також: декоративні SVG-ілюстрації (конверт, схеми в послугах) та лінійні іконки з товщиною 1.5.</small>
+</main>
+</body>
+</html>

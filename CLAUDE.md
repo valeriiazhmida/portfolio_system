@@ -20,10 +20,10 @@
 | --- | --- | --- |
 | `canvas` | #e8e1ec | Фон сторінки; фон вимкненого поля |
 | `surface` | #f5f1f8 | Поля, картки, відкрите меню, hover на прозорих елементах |
-| `line` | #cbc2d3 | Розділювачі, межі карток, фон вимкненої кнопки |
-| `accent` | #384DF5 | Головна дія, активний пункт меню, hover логотипа |
-| `accent-hover` | #3745AF | Hover основної кнопки (`bg-accent-hover`) |
-| `on-accent` | #ffffff | Текст і іконки на `accent` |
+| `line` | #cbc2d3 | Розділювачі (перед футером; під шапкою до `lg`), межі квадратів з іконками й меню, фон вимкненої кнопки, скотч на фото (`bg-line/80`) |
+| `accent` | #384DF5 | Головна дія, активний пункт меню, hover логотипа й текстових посилань; рамки контентних карток, їхні заголовки й іконки, виділені слова, лінія біля вступного тексту |
+| `accent-hover` | #3745AF | Hover основної кнопки (`bg-accent-hover`); картка успіху форми (`bg-accent-hover/15`, `border-accent-hover/30`) |
+| `on-accent` | #ffffff | Текст і іконки на `accent`; біла підкладка під карткою успіху форми |
 | `text` | #1a1530 | Основний текст, контур фокуса |
 | `text-muted` | #5e5870 | Другорядний текст, плейсхолдер, межа поля, вимкнений текст |
 | `danger` | #b3202a | Помилка: межа поля й текст помилки |
@@ -37,7 +37,7 @@
 | `text-display` | 56px, 500, -0.01em | Заголовок першого екрана (від `md`; на телефоні `text-heading`) |
 | `text-heading` | 32px, 500, -0.01em | Заголовки розділів |
 | `text-subheading` | 24px, 700 | Вступ у «Про мене» від `lg` (з `font-normal`) |
-| `text-lead` | 20px, 300 | Підзаголовок |
+| `text-lead` | 20px, 300 | Підзаголовок; заголовки карток (з `font-medium`); вступні тексти до `lg` (з `font-normal`) |
 | `text-body` | 16px | Меню, підписи полів, перемикач мови, логотип на вузькому екрані |
 | `text-caption` | 14px | Помилки, підказки й пояснення під кнопкою |
 | `text-button` | 18px | Кнопки (від `md`; на телефоні `text-body`), текст у полях |
@@ -45,20 +45,33 @@
 
 Шрифти: `font-heading` (Playfair Display) — заголовки; `font-ui` (Inter) — інтерфейс і текст; `font-logo` (Julius Sans One) — лише логотип, кирилиці в ньому немає.
 
+Додаткові накреслення: `font-bold italic text-accent` — акцентна фраза в заголовку першого екрана; `font-medium text-accent` — виділені слова у вступних текстах.
+
 ## Відступи, радіуси й пропорції
 
 - Відступи в компонентах: 8, 12, 16, 24, 32 px — числа 2, 3, 4, 6, 8 (`p-4`, `gap-2`, `px-6 py-3`).
 - Радіуси: `rounded-control` (кнопки, поля, пункти меню; повне заокруглення), `rounded-card` (16px, картки, випадне меню, багаторядкове поле).
 - Пропорції: `aspect-cover` (16/10), `aspect-portrait` (4/5), `aspect-hero` (2/1), `aspect-avatar` (1/1).
 - Токени розкладки, лише для сторінок: `max-w-page` (`--container-page`, 1320px) і `--spacing-section` (60px, відстань між великими секціями, наприклад `py-section`).
-- Тіні: `shadow-control` — лише під основною кнопкою; `shadow-photo` — лише під фото першого екрана.
+- Тіні: `shadow-control` — лише під основною кнопкою; `shadow-photo` — лише під фото першого екрана. Колір у `shadow-control` (`rgb(79 70 229)`) не збігається з `accent`.
+- Розміри поза кроками відступів, що вже є на сторінці: квадрат під іконку `size-12` (48px), скотч `h-6 w-24` зі зсувом `-left-12` / `-right-12`, лінія біля вступного тексту `border-l-4`.
+
+## Повторювані елементи секцій
+
+Окремих компонентів для них немає; повторюй ті самі класи.
+
+- **Контентна картка** («Про мене», послуги, форма): `rounded-card border border-accent bg-surface p-6`. Не клікабельна, hover немає.
+- **Квадрат з іконкою**: `size-12 rounded-card border border-line text-accent`; лінійна іконка `size-6`, товщина 1.5.
+- **Вступний текст**: `border-l-4 border-accent pl-4`.
+- **Повідомлення форми**: помилки й збій — `rounded-card border-2 border-danger bg-surface p-4`; успіх — блакитна картка (див. `accent-hover`).
+- **Ілюстрації**: декоративні векторні, `text-accent`, `aria-hidden`.
 
 ## Компоненти
 
 Лежать у `src/components/`, поруч файл історії `*.stories.tsx`. Усі експортуються іменованим експортом.
 
 - **Button** (`Button.tsx`) — `variant`: `primary` (`bg-accent`) | `secondary` (межа, без заливки); `size`: `md` | `lg`. Стани: default, hover, focus-visible, disabled. З `href` рендериться `<a>` з тим самим виглядом. Вимкнена: проп `disabled` ставить `aria-disabled`, не атрибут `disabled`; `disabledReason` показує пояснення під кнопкою.
-- **FormField** (`FormField.tsx`) — текстове поле; `label` над полем, `error` під полем (іконка, `text-danger`, `role="alert"`, прихований префікс `errorPrefix`, типово «Помилка:»). `multiline` дає `textarea` з `rounded-card`; `autoComplete` та інші атрибути передаються полю; власний `id` — для посилань зі зведення помилок. Стани: default, hover, focus-visible, disabled, error.
+- **FormField** (`FormField.tsx`) — текстове поле; `label` над полем, `error` під полем (іконка, `text-danger`, `role="alert"`, прихований префікс `errorPrefix`, типово «Помилка:»). `hint` — підказка під полем (поки є помилка, замість неї помилка); `counter` — лічильник праворуч, `counterOver` робить його `text-danger`. `multiline` дає `textarea` з `rounded-card`; `autoComplete` та інші атрибути передаються полю; власний `id` — для посилань зі зведення помилок. Стани: default, hover, focus-visible, disabled, error.
 - **Navigation** (`Navigation.tsx`) — пункти `items`, активний через `active` (`aria-current="page"`, `text-accent` з підкресленням). Від `lg` у рядок; на вужчому екрані бургер, меню поверх контенту, закривається Escape; `menuExtra` — додатковий вміст унизу цього меню (перемикач мови).
 - **TextLink** (`TextLink.tsx`) — текстове посилання без заливки; hover `text-accent`; `disabled` ставить `aria-disabled` і прибирає перехід. Пункти меню у футері.
 - **Logo** (`Logo.tsx`) — посилання на початок сторінки; hover `text-accent`.
