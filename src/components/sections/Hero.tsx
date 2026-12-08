@@ -10,7 +10,7 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="flex flex-1 flex-col gap-8 py-8 lg:grid lg:grid-cols-12 lg:items-center"
+      className="flex flex-1 flex-col gap-8 pt-4 pb-8 lg:pt-8 lg:grid lg:grid-cols-12 lg:items-center"
     >
       {/* z-1: текст і кнопки лежать поверх скотчу, але під меню (z-10). */}
       <div className="relative z-1 flex min-w-0 flex-col gap-8 lg:col-span-8 lg:col-start-5 lg:row-start-1 lg:mr-2 lg:justify-self-end">
