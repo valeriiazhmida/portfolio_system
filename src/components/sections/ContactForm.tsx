@@ -171,7 +171,7 @@ export function ContactForm() {
           </div>
 
           <div className="flex flex-col gap-3">
-            <Button type="submit" disabled={pending} className="self-stretch md:self-start">
+            <Button type="submit" disabled={pending} className="self-stretch whitespace-nowrap md:self-start">
               {pending ? 'Надсилання повідомлення…' : 'Надіслати повідомлення'}
             </Button>
           </div>
