@@ -43,7 +43,7 @@ export function Footer() {
     >
       {/* На телефоні рік збоку від логотипа, від `md` під ним. */}
       <div className="flex items-center gap-3 md:flex-col md:items-start md:gap-2">
-        <Logo href="#" />
+        <Logo href="/" />
         <p className="font-ui text-caption text-text-muted">© 2026</p>
       </div>
       {/* `-ml-3` на телефоні вирівнює текст посилань із логотипом. */}

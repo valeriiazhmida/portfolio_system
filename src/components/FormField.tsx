@@ -27,7 +27,7 @@ type TextareaFieldProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
 export type FormFieldProps = FormFieldOwnProps & (InputFieldProps | TextareaFieldProps);
 
 const base =
-  'w-full border-2 px-4 py-2 font-ui text-button text-text ' +
+  'w-full border-2 px-4 py-2 font-ui text-body text-text md:text-button ' +
   'placeholder:text-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 ' +
   'focus-visible:outline-text';
 

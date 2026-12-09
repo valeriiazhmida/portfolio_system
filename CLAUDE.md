@@ -34,13 +34,17 @@
 
 | Клас | Розмір | Де |
 | --- | --- | --- |
-| `text-display` | 56px, 500, -0.01em | Заголовок першого екрана (від `md`; на телефоні `text-heading`) |
-| `text-heading` | 32px, 500, -0.01em | Заголовки розділів |
+| `text-display` | 56px, 500, -0.01em | Заголовок першого екрана від `xl` |
+| `text-display-md` | 48px, 500, -0.01em | Той самий заголовок на `lg` |
+| `text-display-sm` | 40px, 500, -0.01em | Той самий заголовок на `md`; на телефоні `text-heading` |
+| `text-heading` | 32px, 500, -0.01em | Заголовки розділів від `lg` |
+| `text-heading-md` | 28px, 500, -0.01em | Заголовки розділів на `md` |
+| `text-heading-sm` | 24px, 500, -0.01em | Заголовки розділів на телефоні |
 | `text-subheading` | 24px, 700 | Вступ у «Про мене» від `lg` (з `font-normal`) |
 | `text-lead` | 20px, 300 | Підзаголовок; заголовки карток (з `font-medium`); вступні тексти до `lg` (з `font-normal`) |
 | `text-body` | 16px | Меню, підписи полів, перемикач мови, логотип на вузькому екрані |
 | `text-caption` | 14px | Помилки, підказки й пояснення під кнопкою |
-| `text-button` | 18px | Кнопки (від `md`; на телефоні `text-body`), текст у полях |
+| `text-button` | 18px | Кнопки й текст у полях (від `md`; на телефоні `text-body`) |
 | `text-logo` | 20px, 0.16em | Логотип (від `md`) |
 
 Шрифти: `font-heading` (Playfair Display) — заголовки; `font-ui` (Inter) — інтерфейс і текст; `font-logo` (Julius Sans One) — лише логотип, кирилиці в ньому немає.
@@ -53,6 +57,7 @@
 - Радіуси: `rounded-control` (кнопки, поля, пункти меню; повне заокруглення), `rounded-card` (16px, картки, випадне меню, багаторядкове поле).
 - Пропорції: `aspect-cover` (16/10), `aspect-portrait` (4/5), `aspect-hero` (2/1), `aspect-avatar` (1/1).
 - Токени розкладки, лише для сторінок: `max-w-page` (`--container-page`, 1320px) і `--spacing-section` (60px, відстань між великими секціями, наприклад `py-section`).
+- Перший екран: `min-h-first-screen` (вікно без шапки; висота шапки з відступом — `--header-height` у `globals.css`, 73px до `lg`, 65px від `lg`; змінюєш шапку — онови).
 - Тіні: `shadow-control` — лише під основною кнопкою; `shadow-photo` — лише під фото першого екрана. Колір у `shadow-control` (`rgb(79 70 229)`) не збігається з `accent`.
 - Розміри поза кроками відступів, що вже є на сторінці: квадрат під іконку `size-12` (48px), скотч `h-6 w-24` зі зсувом `-left-12` / `-right-12`, лінія біля вступного тексту `border-l-4`.
 
@@ -93,6 +98,7 @@
 10. Після змін у компонентах оновлюй його історію й документацію в Storybook (скіл `storybook`).
 11. Ширини курсу в класах Tailwind: 375 — без префікса, 768 — `md:`, 1024 — `lg:`, 1440 — `xl:` (діє від 1280). `sm:` і `2xl:` не використовуємо.
 12. Секції сторінок лежать у `src/components/sections/`. Це не компоненти системи: історій у Storybook вони не потребують.
+13. Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють.
 
 ## Форма заявки
 
@@ -106,5 +112,6 @@
 ## Посилання
 
 - План сайту: `docs/plan.md`
+- Шапка й футер, спільні для всіх сторінок: `docs/layout.md`
 - Опис головної сторінки (секції, тексти, поведінка на 375–1440): `docs/homepage.md`
 - Storybook: `npm run storybook` (http://localhost:6006), збірка `npm run build-storybook`. Історії: `Components/Button`, `Components/FormField`, `Components/Navigation`, `Components/Logo`, `Components/LanguageSwitcher`, `Components/TextLink`, сторінка `Foundations/Tokens`. Налаштування — `.storybook/`.

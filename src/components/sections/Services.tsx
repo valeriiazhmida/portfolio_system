@@ -95,7 +95,7 @@ export function Services() {
       id="services"
       className="flex flex-col gap-8 font-ui text-body text-text"
     >
-      <h2 className="font-heading text-heading">Мої послуги</h2>
+      <h2 className="font-heading text-heading-sm md:text-heading-md lg:text-heading">Мої послуги</h2>
 
       <div className="grid gap-4 lg:grid-cols-3">
         {services.map((service, index) => (

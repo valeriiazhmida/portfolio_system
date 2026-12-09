@@ -10,12 +10,12 @@ const languages = [
 
 export function Header() {
   return (
-    /* До `lg` текст першого екрана йде одразу під шапкою, тож їх ділить лінія, як перед футером. */
+    /* Лінія під шапкою на всіх ширинах, така сама, як перед футером. */
     <header
       id="nav"
-      className="flex items-center gap-4 border-b border-line pb-2 lg:border-b-0 lg:pb-0"
+      className="flex items-center gap-4 border-b border-line pb-2"
     >
-      <Logo href="#" />
+      <Logo href="/" />
       <div className="-mr-3 ml-auto flex items-center lg:mr-0 lg:gap-8">
         <Navigation
           items={navItems}

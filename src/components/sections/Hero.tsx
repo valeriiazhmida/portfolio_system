@@ -15,7 +15,7 @@ export function Hero() {
       {/* z-1: текст і кнопки лежать поверх скотчу, але під меню (z-10). */}
       <div className="relative z-1 flex min-w-0 flex-col gap-8 lg:col-span-8 lg:col-start-5 lg:row-start-1 lg:mr-2 lg:justify-self-end">
         <div className="flex flex-col gap-4">
-          <h1 className="font-heading text-heading text-text md:text-display">
+          <h1 className="font-heading text-heading text-text md:text-display-sm lg:text-display-md xl:text-display">
             <span className="xl:block xl:whitespace-nowrap">
               Створюю вебпродукти,{' '}
             </span>
@@ -30,15 +30,15 @@ export function Hero() {
             UX/UI дизайнер для малого та середнього бізнесу
           </p>
         </div>
-        {/* В один ряд, доки влазять; інакше кожна на всю ширину. */}
+        {/* За шириною тексту, в один ряд, доки влазять; інакше одна під одною. */}
         <div className="flex flex-wrap gap-2 md:gap-4">
-          <Button href="#contact" className="flex-auto md:flex-none">
+          <Button href="#contact" className="flex-none">
             Написати
           </Button>
           <Button
             href="#cases"
             variant="secondary"
-            className="flex-auto whitespace-nowrap md:flex-none"
+            className="flex-none whitespace-nowrap"
           >
             Переглянути проєкти
           </Button>

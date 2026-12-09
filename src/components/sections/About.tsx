@@ -67,7 +67,7 @@ export function About() {
         {/* Від `lg` заголовок угорі колонки, нарівні з верхом карток; вступ по центру їхньої висоти. */}
         <div className="relative flex flex-col gap-6 lg:col-span-5 lg:justify-center">
           {/* `-mt-2` прибирає порожнечу над літерами, щоб вони стояли врівень із межею картки. */}
-          <h2 className="font-heading text-heading lg:absolute lg:top-0 lg:-mt-2">Про мене</h2>
+          <h2 className="font-heading text-heading-sm md:text-heading-md lg:text-heading lg:absolute lg:top-0 lg:-mt-2">Про мене</h2>
           <div className="border-l-4 border-accent pl-4 md:w-3/4 lg:w-auto">
             <p className="text-lead font-normal lg:text-subheading">
               Мене звати Валерія, я{' '}
