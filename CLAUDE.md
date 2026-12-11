@@ -75,7 +75,7 @@
 
 Лежать у `src/components/`, поруч файл історії `*.stories.tsx`. Усі експортуються іменованим експортом.
 
-- **Button** (`Button.tsx`) — `variant`: `primary` (`bg-accent`) | `secondary` (межа, без заливки); `size`: `md` | `lg`. Стани: default, hover, focus-visible, disabled. З `href` рендериться `<a>` з тим самим виглядом. Вимкнена: проп `disabled` ставить `aria-disabled`, не атрибут `disabled`; `disabledReason` показує пояснення під кнопкою.
+- **Button** (`Button.tsx`) — `variant`: `primary` (`bg-accent`) | `secondary` (межа, без заливки); `size`: `md` | `lg`. Стани: default, hover, focus-visible, disabled. З `href` рендериться `<a>` з тим самим виглядом; `download` разом з `href` завантажує файл. Вимкнена: проп `disabled` ставить `aria-disabled`, не атрибут `disabled`; `disabledReason` показує пояснення під кнопкою.
 - **FormField** (`FormField.tsx`) — текстове поле; `label` над полем, `error` під полем (іконка, `text-danger`, `role="alert"`, прихований префікс `errorPrefix`, типово «Помилка:»). `hint` — підказка під полем (поки є помилка, замість неї помилка); `counter` — лічильник праворуч, `counterOver` робить його `text-danger`. `multiline` дає `textarea` з `rounded-card`; `autoComplete` та інші атрибути передаються полю; власний `id` — для посилань зі зведення помилок. Стани: default, hover, focus-visible, disabled, error.
 - **Navigation** (`Navigation.tsx`) — пункти `items`, активний через `active` (`aria-current="page"`, `text-accent` з підкресленням). Від `lg` у рядок; на вужчому екрані бургер, меню поверх контенту, закривається Escape; `menuExtra` — додатковий вміст унизу цього меню (перемикач мови).
 - **TextLink** (`TextLink.tsx`) — текстове посилання без заливки; hover `text-accent`; `disabled` ставить `aria-disabled` і прибирає перехід. Пункти меню у футері.
@@ -114,4 +114,5 @@
 - План сайту: `docs/plan.md`
 - Шапка й футер, спільні для всіх сторінок: `docs/layout.md`
 - Опис головної сторінки (секції, тексти, поведінка на 375–1440): `docs/homepage.md`
+- Опис сторінки «Про мене», `/about` (секції, тексти, поведінка на 375–1440): `docs/about.md`
 - Storybook: `npm run storybook` (http://localhost:6006), збірка `npm run build-storybook`. Історії: `Components/Button`, `Components/FormField`, `Components/Navigation`, `Components/Logo`, `Components/LanguageSwitcher`, `Components/TextLink`, сторінка `Foundations/Tokens`. Налаштування — `.storybook/`.

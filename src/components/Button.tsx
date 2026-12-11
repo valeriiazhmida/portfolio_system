@@ -18,6 +18,8 @@ export interface ButtonProps
    * виглядом. Для дій, що ведуть на секцію чи сторінку. Не поєднується з `disabled`.
    */
   href?: string;
+  /** Разом з `href`: посилання завантажує файл. Рядок задає назву збереженого файлу. */
+  download?: string | boolean;
 }
 
 const base =
@@ -55,6 +57,7 @@ export function Button({
   onClick,
   type = 'button',
   href,
+  download,
   ...rest
 }: ButtonProps) {
   const reasonId = useId();
@@ -81,6 +84,7 @@ export function Button({
     return (
       <a
         href={href}
+        download={download}
         className={[base, sizes[size], variants[variant], className]
           .filter(Boolean)
           .join(' ')}

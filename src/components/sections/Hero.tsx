@@ -45,7 +45,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="relative mx-auto w-2/3 -rotate-3 md:w-1/2 lg:col-span-4 lg:col-start-1 lg:row-start-1 lg:mx-8 lg:w-auto xl:mr-0 xl:w-full">
+      <div className="relative mx-auto w-2/3 -rotate-3 md:w-1/2 lg:col-span-4 lg:col-start-1 lg:row-start-1 lg:mx-8 lg:my-2 lg:w-auto xl:mr-0 xl:w-full">
         <Image
           src={heroPhoto}
           alt="Валерія Жміда"

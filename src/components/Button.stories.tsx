@@ -32,6 +32,7 @@ const meta = {
 | \`disabled\` | \`true\` вимикає кнопку через \`aria-disabled\` | \`false\` |
 | \`disabledReason\` | пояснення під вимкненою кнопкою, звʼязане через \`aria-describedby\` | немає |
 | \`href\` | замість кнопки рендерить посилання \`<a>\` з тим самим виглядом | немає |
+| \`download\` | разом з \`href\`: посилання завантажує файл; рядок задає назву файлу | немає |
 | \`onClick\`, \`type\`, інші атрибути \`button\` | передаються кнопці | \`type="button"\` |
 
 ## Варіанти і стани
@@ -62,6 +63,12 @@ import { Button } from '@/components/Button';
 <Button variant="primary" size="lg" onClick={send}>Написати мені</Button>
 
 <Button variant="secondary" href="#cases">Переглянути проєкти</Button>
+
+// Завантаження файлу. Значок клади всередину кнопки й додай проміжок gap-2.
+<Button variant="secondary" href="/resume.pdf" download className="gap-2">
+  <DownloadIcon />
+  Завантажити резюме
+</Button>
 
 <Button
   variant="secondary"
