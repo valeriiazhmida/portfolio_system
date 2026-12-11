@@ -7,7 +7,7 @@ export function AboutCta() {
       <h2 className="font-heading text-heading-sm text-text md:text-heading-md lg:text-heading">
         Маєте вакансію для мене? Напишіть
       </h2>
-      <Button href="/#contact" className="w-full md:w-auto">
+      <Button href="/contact" className="w-full md:w-auto">
         Написати мені
       </Button>
     </section>
