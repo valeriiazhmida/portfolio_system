@@ -115,4 +115,5 @@
 - Шапка й футер, спільні для всіх сторінок: `docs/layout.md`
 - Опис головної сторінки (секції, тексти, поведінка на 375–1440): `docs/homepage.md`
 - Опис сторінки «Про мене», `/about` (секції, тексти, поведінка на 375–1440): `docs/about.md`
+- Опис сторінки «Контакти», `/contact` (секції, тексти, поведінка на 375–1440): `docs/contact.md`
 - Storybook: `npm run storybook` (http://localhost:6006), збірка `npm run build-storybook`. Історії: `Components/Button`, `Components/FormField`, `Components/Navigation`, `Components/Logo`, `Components/LanguageSwitcher`, `Components/TextLink`, сторінка `Foundations/Tokens`. Налаштування — `.storybook/`.
