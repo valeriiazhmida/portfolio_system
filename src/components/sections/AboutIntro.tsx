@@ -31,9 +31,9 @@ export function AboutIntro() {
         <h1 className="font-heading text-heading text-text md:text-display-sm lg:text-display-md xl:text-display">
           UX/UI дизайнерка
         </h1>
-        <div className="border-l-4 border-accent pl-4">
+        <div className="border-l-4 border-accent pl-4 md:w-3/4">
           <p className="font-ui text-lead font-normal text-text lg:text-subheading">
-            Мене звати Валерія. Люблю робити складне простим. Мені важливо, щоб
+            Мене звати Валерія&nbsp;Жміда. Люблю робити складне простим. Мені важливо, щоб
             користувач легко орієнтувався в&nbsp;продукті й&nbsp;без зусиль
             досягав своєї мети.
           </p>
