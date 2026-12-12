@@ -62,7 +62,7 @@ export function AboutExperience() {
             </div>
             <div className="flex flex-col gap-2">
               <h3 className="text-lead font-medium text-accent">{item.label}</h3>
-              <p className="text-body md:text-lead">{item.text}</p>
+              <p className="text-lead">{item.text}</p>
             </div>
           </li>
         ))}

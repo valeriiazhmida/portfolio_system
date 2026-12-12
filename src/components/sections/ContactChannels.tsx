@@ -16,7 +16,7 @@ const labels: Record<CopyState, string> = {
 
 /* Канали: три блоки, у кожному одне під одним назва, посилання й підпис. До `lg` блоки один під одним, від `lg`
    три блоки поруч (пошта, LinkedIn, резюме) на всю ширину контенту: перший біля лівого краю, останній біля правого, проміжки рівні; усередині блоку все по лівому краю. `-ml-3` на посиланні вирівнює його текст
-   з лівим краєм колонки (у посилання є px-3), `-ml-1` на іконці тримає її біля тексту, але так, щоб фон при hover не заходив на текст. */
+   з лівим краєм колонки (у посилання є px-3). Іконка стоїть упритул до поля посилання, без накладання зон натискання. */
 const row = 'flex flex-col py-4 lg:py-0';
 const name = 'text-lead font-medium text-accent';
 const linkCell = 'flex items-center';
@@ -59,7 +59,7 @@ export function ContactChannels() {
               aria-label={labels[copy]}
               title={labels[copy]}
               className={
-                '-ml-1 inline-flex cursor-pointer rounded-control p-2 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text ' +
+                'inline-flex cursor-pointer rounded-control p-2 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text ' +
                 (copy === 'fail' ? 'text-danger' : 'text-text hover:text-accent active:text-accent-hover')
               }
             >

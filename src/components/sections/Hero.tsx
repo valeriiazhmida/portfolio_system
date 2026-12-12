@@ -20,7 +20,7 @@ export function Hero() {
               Створюю вебпродукти,{' '}
             </span>
             <span className="xl:block xl:whitespace-nowrap">
-              з якими можна працювати{' '}
+              з&nbsp;якими можна працювати{' '}
             </span>
             <span className="font-bold italic text-accent whitespace-nowrap xl:block">
               без інструкцій

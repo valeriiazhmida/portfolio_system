@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 /* Заголовок, під ним текст з лінією (як вступ на `/about`), під текстом канали. Канали приходять дітьми. */
 export function ContactIntro({ children }: { children: ReactNode }) {
   return (
-    <section id="contact-intro" className="flex flex-col gap-4 pt-8 font-ui text-text">
+    <section id="contact-intro" className="flex flex-col gap-4 pt-4 font-ui text-text lg:pt-8">
       <h1 className="font-heading text-heading-sm md:text-heading-md lg:text-heading">Контакти</h1>
       <div className="flex flex-col gap-6 lg:gap-8">
         <div className="border-l-4 border-accent pl-4 lg:w-2/3">
