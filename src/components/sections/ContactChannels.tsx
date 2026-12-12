@@ -14,7 +14,7 @@ const labels: Record<CopyState, string> = {
 };
 
 /* Канали: три блоки, у кожному одне під одним назва, посилання й підпис. До `lg` блоки один під одним, від `lg`
-   три рівні колонки поруч (пошта, LinkedIn, резюме), усе по лівому краю. `-ml-3` на посиланні вирівнює його текст
+   три блоки поруч (пошта, LinkedIn, резюме) на всю ширину контенту: перший біля лівого краю, останній біля правого, проміжки рівні; усередині блоку все по лівому краю. `-ml-3` на посиланні вирівнює його текст
    з лівим краєм колонки (у посилання є px-3), `-ml-1` на іконці тримає її біля тексту, але так, щоб фон при hover не заходив на текст. */
 const row = 'flex flex-col py-4 lg:py-0';
 const name = 'text-lead font-medium text-accent';
@@ -41,7 +41,7 @@ export function ContactChannels() {
 
   return (
     <section id="contact-channels" className="font-ui text-text">
-      <ul className="flex w-full flex-col lg:grid lg:grid-cols-3 lg:gap-4 xl:gap-8">
+      <ul className="flex w-full flex-col lg:flex-row lg:justify-between lg:gap-4 xl:gap-8">
         {/* Пошта: посилання й іконка копіювання. Іконка стає галочкою чи хрестиком на 2 секунди. */}
         <li className={row}>
           <p className={name}>Пошта</p>
