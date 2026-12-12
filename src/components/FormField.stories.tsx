@@ -88,7 +88,7 @@ const meta = {
 
 ## Токени
 
-Кольори: \`text\`, \`text-muted\`, \`danger\`, \`surface\`, \`canvas\`, \`line\`. Радіуси: \`rounded-control\`, \`rounded-card\`. Текст: \`text-button\` (поле), \`text-body\` (підпис), \`text-caption\` (помилка), шрифт \`font-ui\`. Відступи: поле 16 і 8 px (\`px-4 py-2\`), проміжок між підписом, полем і помилкою 8 px (\`gap-2\`).
+Кольори: \`text\`, \`text-muted\`, \`danger\`, \`surface\`, \`canvas\`, \`line\`. Радіуси: \`rounded-control\`, \`rounded-card\`. Текст: поле \`text-body\`, від \`md\` \`text-button\`; підпис \`text-body\`, \`text-caption\` (помилка), шрифт \`font-ui\`. Відступи: поле 16 і 8 px (\`px-4 py-2\`), проміжок між підписом, полем і помилкою 8 px (\`gap-2\`).
 
 ## Коли використовувати
 
