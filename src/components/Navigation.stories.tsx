@@ -5,7 +5,6 @@ import { Navigation } from './Navigation';
 
 const items = [
   { label: 'Про мене', href: '/about' },
-  { label: 'Мої послуги', href: '/#services' },
   { label: 'Мої проєкти', href: '/#cases' },
   { label: 'Контакти', href: '/contact' },
 ];

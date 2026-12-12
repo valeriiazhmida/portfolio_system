@@ -1,4 +1,4 @@
-import { Button } from '@/components/Button';
+import { ResumeLink } from './ResumeLink';
 
 const items = [
   {
@@ -67,26 +67,7 @@ export function AboutExperience() {
           </li>
         ))}
       </ul>
-      <Button
-        href="/resume.pdf"
-        download="Zhmida-Valeriia-resume.pdf"
-        variant="secondary"
-        className="w-full gap-2 whitespace-nowrap md:w-auto"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          className="size-6"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 4v11m-5-5 5 5 5-5M5 20h14" />
-        </svg>
-        Завантажити резюме
-      </Button>
+      <ResumeLink />
     </section>
   );
 }
