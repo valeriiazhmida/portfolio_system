@@ -29,7 +29,7 @@ export function Logo({
       onClick={onClick}
       /* `inline-block`: поле посилання дорівнює висоті рядка (не менше 24 px). */
       className={`inline-block whitespace-nowrap rounded-control font-logo text-body uppercase hover:text-accent md:text-logo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text ${
-        current ? 'text-accent underline decoration-2 underline-offset-4' : 'text-text'
+        current ? 'text-accent' : 'text-text'
       }`}
     >
       {children}
