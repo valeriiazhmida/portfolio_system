@@ -7,8 +7,9 @@ const meta = {
   tags: ['autodocs'],
   argTypes: {
     disabled: { control: 'boolean' },
+    size: { control: 'inline-radio', options: ['md', 'lg'] },
   },
-  args: { children: 'Про мене', href: '#about', disabled: false },
+  args: { children: 'Про мене', href: '#about', disabled: false, size: 'md' },
   parameters: {
     docs: {
       description: {
@@ -21,6 +22,7 @@ const meta = {
 | --- | --- | --- |
 | \`href\` | адреса посилання | обовʼязковий |
 | \`disabled\` | \`true\` вимикає посилання через \`aria-disabled\` | \`false\` |
+| \`size\` | \`md\` — \`text-body\`; \`lg\` — крупний: \`text-lead\` з \`font-medium\`, на hover не синіє, а підкреслюється | \`md\` |
 | інші атрибути \`a\` | передаються посиланню | немає |
 
 ## Варіанти і стани
@@ -32,11 +34,12 @@ const meta = {
 
 ## Токени
 
-Кольори: \`text\`, \`text-muted\`, \`accent\`. Текст: \`text-body\`, шрифт \`font-ui\`. Радіус: \`rounded-control\`. Відступи: \`px-3 py-2\`.
+Кольори: \`text\`, \`text-muted\`, \`accent\`. Текст: \`text-body\` (для \`lg\` див. таблицю вище), шрифт \`font-ui\`. Радіус: \`rounded-control\`. Відступи: \`px-3 py-2\`.
 
 ## Коли використовувати
 
 - Для переходів, які мають виглядати тихіше за кнопку.
+- \`size="lg"\` — коли посилання самі є головним змістом блоку (наприклад, канали зв'язку на /contact).
 - Не для головної дії (це \`Button\`) і не для меню в шапці (це \`Navigation\`).
 
 ## Як брати в код
