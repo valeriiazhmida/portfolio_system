@@ -26,8 +26,8 @@ export function AboutIntro() {
       </div>
 
       {/* z-1: текст лежить поверх скотчу, але під меню (z-10). */}
-      {/* xl:pl-8: фото на цій ширині виходить за свою колонку на 32px. */}
-      <div className="relative z-1 flex min-w-0 flex-col gap-4 lg:col-span-8 xl:pl-8">
+      {/* Від `lg` текст у колонках 6–12: пʼята порожня й відділяє його від фото. */}
+      <div className="relative z-1 flex min-w-0 flex-col gap-4 lg:col-span-7 lg:col-start-6">
         <h1 className="font-heading text-heading text-text md:text-display-sm lg:text-display-md xl:text-display">
           UX/UI дизайнерка
         </h1>
