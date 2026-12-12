@@ -1,6 +1,9 @@
+import Link from 'next/link';
 import { ContactFormCard } from './ContactFormCard';
+import { sectionLink } from './sectionLink';
 
-/* Заголовок над карткою з формою. Сама картка — `ContactFormCard`, спільна з `/contact`. */
+/* Заголовок над карткою з формою. Сама картка — `ContactFormCard`, спільна з `/contact`.
+   Під карткою посилання на /contact. */
 export function Contact() {
   return (
     <section
@@ -9,6 +12,12 @@ export function Contact() {
     >
       <h2 className="font-heading text-heading-sm md:text-heading-md lg:text-heading">Співпраця</h2>
       <ContactFormCard />
+      <p className="text-lead font-normal text-text-muted">
+        Інші способи зв&apos;язку — на сторінці{' '}
+        <Link href="/contact" className={sectionLink}>
+          Контакти
+        </Link>
+      </p>
     </section>
   );
 }
