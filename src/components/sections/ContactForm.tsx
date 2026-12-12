@@ -96,7 +96,7 @@ export function ContactForm() {
                   <li key={field}>
                     <a
                       href={`#${fieldIds[field]}`}
-                      className="inline-block py-2 text-danger underline hover:text-textfocus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
+                      className="inline-block text-danger underline hover:text-textfocus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
                     >
                       {state.errors[field]}
                     </a>
