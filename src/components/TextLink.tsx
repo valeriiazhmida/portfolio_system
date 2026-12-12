@@ -15,7 +15,7 @@ export const linkStates =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text';
 
 /* Посилання в тілі сторінки завжди підкреслене. */
-export const bodyLink = `text-text underline underline-offset-4 ${linkStates}`;
+export const bodyLink = `text-text underline decoration-1 underline-offset-4 ${linkStates}`;
 
 /* Посилання в меню шапки й футера: без підкреслення, крім поточної сторінки. */
 export const navLink = `text-text ${linkStates}`;
@@ -48,7 +48,7 @@ export function TextLink({
 }: TextLinkProps) {
   const look = disabled
     ? 'cursor-not-allowed text-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text ' +
-      (variant === 'body' ? 'underline underline-offset-4' : '')
+      (variant === 'body' ? 'underline decoration-1 underline-offset-4' : '')
     : variant === 'body'
       ? bodyLink
       : current
