@@ -22,7 +22,7 @@
 | `surface` | #f5f1f8 | Поля, картки, відкрите меню, hover на прозорих елементах |
 | `line` | #cbc2d3 | Розділювачі (перед футером; під шапкою до `lg`), межі квадратів з іконками й меню, фон вимкненої кнопки, скотч на фото (`bg-line/80`) |
 | `accent` | #384DF5 | Головна дія, активний пункт меню, hover логотипа й текстових посилань; рамки контентних карток, їхні заголовки й іконки, виділені слова, лінія біля вступного тексту |
-| `accent-hover` | #3745AF | Hover основної кнопки (`bg-accent-hover`); картка успіху форми (`bg-accent-hover/15`, `border-accent-hover/30`) |
+| `accent-hover` | #3745AF | Hover основної кнопки (`bg-accent-hover`), натиснуте посилання (`active:text-accent-hover`); картка успіху форми (`bg-accent-hover/15`, `border-accent-hover/30`) |
 | `on-accent` | #ffffff | Текст і іконки на `accent`; біла підкладка під карткою успіху форми |
 | `text` | #1a1530 | Основний текст, контур фокуса |
 | `text-muted` | #5e5870 | Другорядний текст, плейсхолдер, межа поля, вимкнений текст |
@@ -78,7 +78,7 @@
 - **Button** (`Button.tsx`) — `variant`: `primary` (`bg-accent`) | `secondary` (межа, без заливки); `size`: `md` | `lg`. Стани: default, hover, focus-visible, disabled. З `href` рендериться `<a>` з тим самим виглядом; `download` разом з `href` завантажує файл. Вимкнена: проп `disabled` ставить `aria-disabled`, не атрибут `disabled`; `disabledReason` показує пояснення під кнопкою.
 - **FormField** (`FormField.tsx`) — текстове поле; `label` над полем, `error` під полем (іконка, `text-danger`, `role="alert"`, прихований префікс `errorPrefix`, типово «Помилка:»). `hint` — підказка під полем (поки є помилка, замість неї помилка); `counter` — лічильник праворуч, `counterOver` робить його `text-danger`. `multiline` дає `textarea` з `rounded-card`; `autoComplete` та інші атрибути передаються полю; власний `id` — для посилань зі зведення помилок. Стани: default, hover, focus-visible, disabled, error.
 - **Navigation** (`Navigation.tsx`, клієнтський) — ім'я (`Logo`) зліва на `/`, пункти `items` через `Link`; активний визначається з адреси (`usePathname`, `aria-current="page"`, `text-accent` з підкресленням). Від `lg` у рядок; на вужчому екрані кнопка «Меню» (disclosure), меню поверх контенту, закривається Escape, натисканням пункту і зі зміною адреси; `menuExtra` — додатковий вміст унизу цього меню (перемикач мови).
-- **TextLink** (`TextLink.tsx`) — текстове посилання без заливки; hover `text-accent`; сторінки сайту відкриває через `Link`; `disabled` ставить `aria-disabled` і прибирає перехід. Пункти меню у футері.
+- **TextLink** (`TextLink.tsx`) — текстове посилання без заливки; `variant`: `body` (тіло сторінки, завжди підкреслене) | `nav` (меню шапки й футера, без підкреслення; `current` — `accent` з підкресленням 2 px). Hover `text-accent`, натискання `text-accent-hover`, фону на hover немає. Сторінки сайту відкриває через `Link`; `disabled` ставить `aria-disabled` і прибирає перехід. Класи `bodyLink`, `navLink` звідси беруть `sectionLink` і `Navigation`; футер показує меню через `FooterNavigation` з `Navigation.tsx`.
 - **Logo** (`Logo.tsx`) — посилання на початок сторінки (`Link`); hover `text-accent`; `current` — стан поточної сторінки.
 - **LanguageSwitcher** (`LanguageSwitcher.tsx`) — UA | EN; поточна мова `font-medium text-text` з `aria-current`, решта `text-text-muted`, hover фон `bg-surface` (як у пунктів меню), з `inPanel` — `bg-canvas`. До `lg` стоїть у бургер-меню.
 

@@ -60,7 +60,7 @@ export function ContactChannels() {
               title={labels[copy]}
               className={
                 '-ml-1 inline-flex cursor-pointer rounded-control p-2 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text ' +
-                (copy === 'fail' ? 'text-danger' : 'text-text hover:text-accent')
+                (copy === 'fail' ? 'text-danger' : 'text-text hover:text-accent active:text-accent-hover')
               }
             >
               <svg

@@ -27,7 +27,7 @@
 
 ### Зміст
 
-Кожен канал — рядок із трьох частин: назва, посилання, підпис. Посилання `TextLink` `size="lg"` (`text-lead` з `font-medium`, на hover текст лишається чорним, з’являється підкреслення), назва (`text-lead font-medium text-accent`, як заголовки карток на головній) і підпис (`text-caption text-text-muted`). Розділювачів між каналами немає.
+Кожен канал — рядок із трьох частин: назва, посилання, підпис. Посилання `TextLink` `size="lg"` (`text-lead` з `font-medium`, посилання тіла сторінки: завжди підкреслене, hover text-accent, натискання text-accent-hover), назва (`text-lead font-medium text-accent`, як заголовки карток на головній) і підпис (`text-caption text-text-muted`). Розділювачів між каналами немає.
 
 - Назва «Пошта»; пошта `valeriiazhmida@gmail.com`, `href` з `mailto:`; поруч кнопка-іконка копіювання без межі: іконка «два аркуші» `size-5`, відступи `p-2`, hover `bg-surface` і `text-accent`, `aria-label` і `title` «Скопіювати пошту»; підпис «Відповідаю протягом одного робочого дня» (дублює підзаголовок, так задумано)
 - Назва «Лінкедін»; посилання «LinkedIn»: `https://www.linkedin.com/in/valeriia-zhmida/`; підпис «У LinkedIn відповідаю довше, ніж на пошту»

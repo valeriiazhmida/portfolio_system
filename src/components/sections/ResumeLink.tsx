@@ -15,7 +15,7 @@ export function ResumeLink() {
         download="Zhmida-Valeriia-resume.pdf"
         aria-label="Завантажити резюме"
         title="Завантажити резюме"
-        className="-ml-1 inline-flex rounded-control p-2 text-text hover:bg-surface hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
+        className="-ml-1 inline-flex rounded-control p-2 text-text hover:bg-surface hover:text-accent active:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
       >
         <svg
           viewBox="0 0 24 24"

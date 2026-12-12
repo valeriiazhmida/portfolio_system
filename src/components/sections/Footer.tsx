@@ -1,5 +1,5 @@
 import { Logo } from '@/components/Logo';
-import { TextLink } from '@/components/TextLink';
+import { FooterNavigation } from '@/components/Navigation';
 import { navItems } from './navItems';
 
 /* Дві секції: лого й меню. До `md` одна під одною по лівому краю, від `md` по краях в один ряд. */
@@ -16,13 +16,7 @@ export function Footer() {
       </div>
       {/* `-ml-3` на телефоні вирівнює текст посилань із логотипом. */}
       <nav aria-label="Меню у футері" className="-ml-3 md:ml-0">
-        <ul className="flex flex-col items-start gap-2 md:flex-row md:gap-0 lg:gap-2">
-          {navItems.map(({ label, href }) => (
-            <li key={href} className="whitespace-nowrap">
-              <TextLink href={href}>{label}</TextLink>
-            </li>
-          ))}
-        </ul>
+        <FooterNavigation items={navItems} />
       </nav>
     </footer>
   );

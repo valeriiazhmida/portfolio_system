@@ -2,21 +2,32 @@ import Link from 'next/link';
 import type { AnchorHTMLAttributes } from 'react';
 
 export type TextLinkSize = 'md' | 'lg';
+export type TextLinkVariant = 'body' | 'nav';
 
 const sizes: Record<TextLinkSize, string> = {
   md: 'text-body',
   lg: 'text-lead font-medium',
 };
 
-/* Крупне посилання на hover не синіє, а підкреслюється: синій там уже займають заголовки поруч. */
-const hovers: Record<TextLinkSize, string> = {
-  md: 'hover:text-accent',
-  lg: 'hover:underline hover:underline-offset-4',
-};
+/* Спільні стани всіх посилань: наведення, натискання, фокус. */
+export const linkStates =
+  'hover:text-accent active:text-accent-hover ' +
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text';
+
+/* Посилання в тілі сторінки завжди підкреслене. */
+export const bodyLink = `text-text underline underline-offset-4 ${linkStates}`;
+
+/* Посилання в меню шапки й футера: без підкреслення, крім поточної сторінки. */
+export const navLink = `text-text ${linkStates}`;
+export const navLinkCurrent = `text-accent underline decoration-2 underline-offset-4 ${linkStates}`;
 
 export interface TextLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   /** Куди веде посилання. */
   href: string;
+  /** `body` — у тілі сторінки (підкреслене); `nav` — у меню (без підкреслення). */
+  variant?: TextLinkVariant;
+  /** Поточна сторінка (лише `nav`): `accent`, підкреслення й `aria-current="page"`. */
+  current?: boolean;
   /** Вимкнене посилання: нікуди не веде, але лишається у фокусі (aria-disabled). */
   disabled?: boolean;
   /** Розмір тексту: `md` — звичайний, `lg` — крупний, коли посилання головне на екрані. */
@@ -28,19 +39,29 @@ export interface TextLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
  */
 export function TextLink({
   href,
+  variant = 'body',
+  current = false,
   disabled = false,
   size = 'md',
   children,
   ...rest
 }: TextLinkProps) {
+  const look = disabled
+    ? 'cursor-not-allowed text-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text ' +
+      (variant === 'body' ? 'underline underline-offset-4' : '')
+    : variant === 'body'
+      ? bodyLink
+      : current
+        ? navLinkCurrent
+        : navLink;
+
   const shared = {
     ...rest,
     role: disabled ? 'link' : undefined,
     tabIndex: disabled ? 0 : rest.tabIndex,
     'aria-disabled': disabled || undefined,
-    className:
-      'inline-flex rounded-control px-3 py-2 font-ui ' + sizes[size] + ' focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text ' +
-      (disabled ? 'cursor-not-allowed text-text-muted' : 'text-text ' + hovers[size]),
+    'aria-current': current ? ('page' as const) : undefined,
+    className: `inline-flex rounded-control px-3 py-2 font-ui ${sizes[size]} ${look}`,
   };
 
   /* Сторінки сайту відкриваємо через `Link`; файли, пошту й зовнішні адреси — звичайним `<a>`. */

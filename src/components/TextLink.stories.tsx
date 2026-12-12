@@ -6,16 +6,18 @@ const meta = {
   component: TextLink,
   tags: ['autodocs'],
   argTypes: {
+    variant: { control: 'inline-radio', options: ['body', 'nav'] },
+    current: { control: 'boolean' },
     disabled: { control: 'boolean' },
     size: { control: 'inline-radio', options: ['md', 'lg'] },
   },
-  args: { children: 'Про мене', href: '#about', disabled: false, size: 'md' },
+  args: { children: 'Про мене', href: '#about', disabled: false, size: 'md', variant: 'body', current: false },
   parameters: {
     nextjs: { appDirectory: true },
     docs: {
       description: {
         component: `
-Текстове посилання без заливки й межі, наприклад пункти меню у футері.
+Текстове посилання без заливки й межі: у тілі сторінки (\`body\`) і в меню (\`nav\`).
 
 Адреси сторінок сайту (починаються з \`/\` і не є файлом) відкриваються через \`Link\` з Next.js, решта — звичайним \`a\`.
 
@@ -24,20 +26,24 @@ const meta = {
 | Параметр | Значення | За замовчуванням |
 | --- | --- | --- |
 | \`href\` | адреса посилання | обовʼязковий |
+| \`variant\` | \`body\` — підкреслене, для тіла сторінки; \`nav\` — без підкреслення, для меню | \`body\` |
+| \`current\` | поточна сторінка (для \`nav\`): \`accent\`, підкреслення 2 px, \`aria-current="page"\` | \`false\` |
 | \`disabled\` | \`true\` вимикає посилання через \`aria-disabled\` | \`false\` |
-| \`size\` | \`md\` — \`text-body\`; \`lg\` — крупний: \`text-lead\` з \`font-medium\`, на hover не синіє, а підкреслюється | \`md\` |
+| \`size\` | \`md\` — \`text-body\`; \`lg\` — крупний: \`text-lead\` з \`font-medium\` | \`md\` |
 | інші атрибути \`a\` | передаються посиланню | немає |
 
 ## Варіанти і стани
 
-- **Звичайний:** текст \`text\`.
+- **Звичайний:** текст \`text\`; \`body\` підкреслене, \`nav\` ні.
 - **Hover:** текст \`accent\`.
+- **Натискання:** текст \`accent-hover\`.
+- **Поточна сторінка:** \`accent\` з підкресленням 2 px.
 - **Focus (Tab):** контур кольору \`text\`.
 - **Disabled:** текст \`text-muted\`, посилання нікуди не веде, але лишається у фокусі.
 
 ## Токени
 
-Кольори: \`text\`, \`text-muted\`, \`accent\`. Текст: \`text-body\` (для \`lg\` див. таблицю вище), шрифт \`font-ui\`. Радіус: \`rounded-control\`. Відступи: \`px-3 py-2\`.
+Кольори: \`text\`, \`text-muted\`, \`accent\`, \`accent-hover\`. Текст: \`text-body\` (для \`lg\` див. таблицю вище), шрифт \`font-ui\`. Радіус: \`rounded-control\`. Відступи: \`px-3 py-2\`.
 
 ## Коли використовувати
 

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Logo } from './Logo';
+import { navLink, navLinkCurrent, TextLink } from './TextLink';
 
 export interface NavigationItem {
   /** Текст пункту. */
@@ -22,14 +23,8 @@ export interface NavigationProps {
 }
 
 /* У відкритому меню поле пункту 48 px заввишки (`py-3`), у рядку від `lg` — 40 px.
-   Фон відкритого меню вже `surface`, тому hover там `canvas`. */
-const link =
-  'block rounded-control px-4 py-3 font-ui text-body hover:bg-canvas lg:py-2 lg:hover:bg-surface ' +
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text';
-
-const linkDefault = 'text-text';
-/* Активний пункт: текст `accent` з підкресленням, без заливки. */
-const linkActive = 'text-accent underline decoration-2 underline-offset-4';
+   Кольори й стани — спільні для меню шапки й футера, див. TextLink. */
+const link = 'block rounded-control px-4 py-3 font-ui text-body lg:py-2';
 
 /**
  * Навігація сайту: імʼя зліва (веде на `/`), пункти справа. Від ширини `lg`
@@ -112,7 +107,7 @@ export function Navigation({
                   href={item.href}
                   aria-current={isActive ? 'page' : undefined}
                   onClick={close}
-                  className={`${link} ${isActive ? linkActive : linkDefault}`}
+                  className={`${link} ${isActive ? navLinkCurrent : navLink}`}
                 >
                   {item.label}
                 </Link>
@@ -132,5 +127,25 @@ export function Navigation({
         </ul>
       </div>
     </nav>
+  );
+}
+
+/**
+ * Ті самі пункти меню у футері: поточна сторінка позначена, як у шапці.
+ * Живе тут, бо `usePathname` потребує клієнтського файлу.
+ */
+export function FooterNavigation({ items }: { items: NavigationItem[] }) {
+  const pathname = usePathname();
+
+  return (
+    <ul className="flex flex-col items-start gap-2 md:flex-row md:gap-0 lg:gap-2">
+      {items.map(({ label, href }) => (
+        <li key={href} className="whitespace-nowrap">
+          <TextLink href={href} variant="nav" current={href === pathname}>
+            {label}
+          </TextLink>
+        </li>
+      ))}
+    </ul>
   );
 }
