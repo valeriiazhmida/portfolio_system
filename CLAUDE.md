@@ -77,9 +77,9 @@
 
 - **Button** (`Button.tsx`) — `variant`: `primary` (`bg-accent`) | `secondary` (межа, без заливки); `size`: `md` | `lg`. Стани: default, hover, focus-visible, disabled. З `href` рендериться `<a>` з тим самим виглядом; `download` разом з `href` завантажує файл. Вимкнена: проп `disabled` ставить `aria-disabled`, не атрибут `disabled`; `disabledReason` показує пояснення під кнопкою.
 - **FormField** (`FormField.tsx`) — текстове поле; `label` над полем, `error` під полем (іконка, `text-danger`, `role="alert"`, прихований префікс `errorPrefix`, типово «Помилка:»). `hint` — підказка під полем (поки є помилка, замість неї помилка); `counter` — лічильник праворуч, `counterOver` робить його `text-danger`. `multiline` дає `textarea` з `rounded-card`; `autoComplete` та інші атрибути передаються полю; власний `id` — для посилань зі зведення помилок. Стани: default, hover, focus-visible, disabled, error.
-- **Navigation** (`Navigation.tsx`) — пункти `items`, активний через `active` (`aria-current="page"`, `text-accent` з підкресленням). Від `lg` у рядок; на вужчому екрані бургер, меню поверх контенту, закривається Escape; `menuExtra` — додатковий вміст унизу цього меню (перемикач мови).
-- **TextLink** (`TextLink.tsx`) — текстове посилання без заливки; hover `text-accent`; `disabled` ставить `aria-disabled` і прибирає перехід. Пункти меню у футері.
-- **Logo** (`Logo.tsx`) — посилання на початок сторінки; hover `text-accent`.
+- **Navigation** (`Navigation.tsx`, клієнтський) — ім'я (`Logo`) зліва на `/`, пункти `items` через `Link`; активний визначається з адреси (`usePathname`, `aria-current="page"`, `text-accent` з підкресленням). Від `lg` у рядок; на вужчому екрані кнопка «Меню» (disclosure), меню поверх контенту, закривається Escape, натисканням пункту і зі зміною адреси; `menuExtra` — додатковий вміст унизу цього меню (перемикач мови).
+- **TextLink** (`TextLink.tsx`) — текстове посилання без заливки; hover `text-accent`; сторінки сайту відкриває через `Link`; `disabled` ставить `aria-disabled` і прибирає перехід. Пункти меню у футері.
+- **Logo** (`Logo.tsx`) — посилання на початок сторінки (`Link`); hover `text-accent`; `current` — стан поточної сторінки.
 - **LanguageSwitcher** (`LanguageSwitcher.tsx`) — UA | EN; поточна мова `font-medium text-text` з `aria-current`, решта `text-text-muted`, hover фон `bg-surface` (як у пунктів меню), з `inPanel` — `bg-canvas`. До `lg` стоїть у бургер-меню.
 
 Фокус у всіх: `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text`.

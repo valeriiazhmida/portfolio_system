@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { AnchorHTMLAttributes } from 'react';
 
 export type TextLinkSize = 'md' | 'lg';
@@ -32,19 +33,28 @@ export function TextLink({
   children,
   ...rest
 }: TextLinkProps) {
+  const shared = {
+    ...rest,
+    role: disabled ? 'link' : undefined,
+    tabIndex: disabled ? 0 : rest.tabIndex,
+    'aria-disabled': disabled || undefined,
+    className:
+      'inline-flex rounded-control px-3 py-2 font-ui ' + sizes[size] + ' focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text ' +
+      (disabled ? 'cursor-not-allowed text-text-muted' : 'text-text ' + hovers[size]),
+  };
+
+  /* Сторінки сайту відкриваємо через `Link`; файли, пошту й зовнішні адреси — звичайним `<a>`. */
+  if (!disabled && href.startsWith('/') && !/\.\w+$/.test(href)) {
+    return (
+      <Link {...shared} href={href}>
+        {children}
+      </Link>
+    );
+  }
+
   return (
-    <a
-      {...rest}
-      /* Без `href` посилання не спрацьовує; фокус і роль повертають атрибути нижче. */
-      href={disabled ? undefined : href}
-      role={disabled ? 'link' : undefined}
-      tabIndex={disabled ? 0 : rest.tabIndex}
-      aria-disabled={disabled || undefined}
-      className={
-        'inline-flex rounded-control px-3 py-2 font-ui ' + sizes[size] + ' focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text ' +
-        (disabled ? 'cursor-not-allowed text-text-muted' : 'text-text ' + hovers[size])
-      }
-    >
+    /* Без `href` посилання не спрацьовує; фокус і роль повертають атрибути вище. */
+    <a {...shared} href={disabled ? undefined : href}>
       {children}
     </a>
   );

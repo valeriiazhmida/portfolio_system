@@ -11,10 +11,13 @@ const meta = {
   },
   args: { children: 'Про мене', href: '#about', disabled: false, size: 'md' },
   parameters: {
+    nextjs: { appDirectory: true },
     docs: {
       description: {
         component: `
 Текстове посилання без заливки й межі, наприклад пункти меню у футері.
+
+Адреси сторінок сайту (починаються з \`/\` і не є файлом) відкриваються через \`Link\` з Next.js, решта — звичайним \`a\`.
 
 ## Параметри
 

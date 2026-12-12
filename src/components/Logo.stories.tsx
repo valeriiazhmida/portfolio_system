@@ -5,8 +5,12 @@ const meta = {
   title: 'Components/Logo',
   component: Logo,
   tags: ['autodocs'],
-  args: { href: '#', children: 'VALERIA ZHMIDA' },
+  argTypes: {
+    current: { control: 'boolean' },
+  },
+  args: { href: '#', children: 'VALERIA ZHMIDA', current: false },
   parameters: {
+    nextjs: { appDirectory: true },
     docs: {
       description: {
         component: `
@@ -18,9 +22,12 @@ const meta = {
 | --- | --- | --- |
 | \`href\` | куди веде логотип | \`#\` |
 | \`children\` | текст логотипа, лише латиниця | «VALERIA ZHMIDA» |
+| \`current\` | \`true\`: логотип веде на поточну сторінку (\`aria-current="page"\`) | \`false\` |
+| \`onClick\` | реакція на натискання | немає |
 
 ## Варіанти і стани
 
+- **Поточна сторінка:** текст \`accent\` з підкресленням 2 px.
 - **Default:** \`text\` на \`canvas\`, контраст 13,75:1.
 - **Розмір:** від ширини \`md\` — 20 px (\`text-logo\`), на вужчому екрані (планшет, телефон) — 16 px (\`text-body\`). Завжди в один рядок.
 - **Focus (Tab):** контур 2 px кольору \`text\` з відступом 8 px.

@@ -19,7 +19,7 @@ export interface LanguageSwitcherProps {
 }
 
 const link =
-  'rounded-control px-2 font-ui text-body ' +
+  'rounded-control font-ui text-body ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text';
 
 /**
@@ -48,7 +48,7 @@ export function LanguageSwitcher({
               lang={option.code === 'UA' ? 'uk' : option.code.toLowerCase()}
               aria-label={option.name}
               aria-current={isCurrent ? 'true' : undefined}
-              className={`${link} ${
+              className={`${link} ${inPanel ? 'px-4 py-3' : 'px-2'} ${
                 isCurrent ? 'font-medium text-text' : `text-text-muted ${inPanel ? 'hover:bg-canvas' : 'hover:bg-surface'}`
               }`}
             >

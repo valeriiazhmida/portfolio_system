@@ -1,5 +1,4 @@
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
-import { Logo } from '@/components/Logo';
 import { Navigation } from '@/components/Navigation';
 import { navItems } from './navItems';
 
@@ -15,18 +14,13 @@ export function Header() {
       id="nav"
       className="flex items-center gap-4 border-b border-line pb-2"
     >
-      <Logo href="/" />
-      <div className="-mr-3 ml-auto flex items-center lg:mr-0 lg:gap-8">
-        <Navigation
-          items={navItems}
-          menuExtra={
-            <LanguageSwitcher options={languages} current="UA" inPanel />
-          }
-        />
-        {/* До `lg` перемикач мови живе в меню-бургері. */}
-        <div className="hidden lg:block">
-          <LanguageSwitcher options={languages} current="UA" />
-        </div>
+      <Navigation
+        items={navItems}
+        menuExtra={<LanguageSwitcher options={languages} current="UA" inPanel />}
+      />
+      {/* До `lg` перемикач мови живе в меню. */}
+      <div className="hidden lg:block">
+        <LanguageSwitcher options={languages} current="UA" />
       </div>
     </header>
   );
