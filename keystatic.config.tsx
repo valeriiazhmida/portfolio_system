@@ -15,7 +15,7 @@ export default config({
       label: 'Work',
       slugField: 'title',
       // Кожен кейс — окрема тека з файлом index.mdoc.
-      path: 'src/content/work/*',
+      path: 'src/content/work/*/',
       // Документ по центру, решта полів збоку.
       entryLayout: 'content',
       format: { contentField: 'content' },
