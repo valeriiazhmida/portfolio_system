@@ -13,6 +13,12 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [{ source: "/storybook/", destination: "/storybook/index.html" }];
   },
+  // Кейси читаються з файлів під час роботи сайту на Vercel (оновлення сторінки раз на хвилину).
+  // Без цього файли кейсів не потрапляють на сервер і сторінка кейсу віддає 404.
+  outputFileTracingIncludes: {
+    "/work": ["./src/content/work/**/*", "./public/images/work/**/*", "./keystatic.config.tsx"],
+    "/work/*": ["./src/content/work/**/*", "./public/images/work/**/*", "./keystatic.config.tsx"],
+  },
   turbopack: {
     rules: {
       "*.css": {
