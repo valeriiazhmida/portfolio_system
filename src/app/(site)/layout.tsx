@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import "../globals.css";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
-import { fontHeading, fontLogo, fontUi } from "./fonts";
+import { fontHeading, fontLogo, fontUi } from "../fonts";
 
 export const metadata: Metadata = {
   title: "VALERIA ZHMIDA",
