@@ -111,7 +111,8 @@
 
 ## CMS (Keystatic)
 
-- Режим локальний (`storage: { kind: "local" }`); до GitHub підключимо пізніше.
+- Режим залежить від середовища (`keystatic.config.tsx`): на живому сайті (production) — GitHub, репозиторій `valeriiazhmida/portfolio_system`, збереження комітами в `main`; локально в dev — `local`. Щоб увімкнути GitHub-режим локально (створення GitHub App з адмінки), запускай dev окремо з `NEXT_PUBLIC_KEYSTATIC_GITHUB=1`.
+- Змінні Keystatic (`KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`) — у `.env.local` і в Vercel. Під час `next build` без них підставляються заглушки (`src/app/api/keystatic/[...params]/route.ts`), на сайті без справжніх значень вхід не працює.
 - Конфіг: `keystatic.config.tsx` у корені. Колекція `work` — кейси; адмінка англійською на `/keystatic`.
 - Кейси: `src/content/work/<slug>/index.mdoc` (текст кейсу — `fields.markdoc`, решта полів у шапці файлу).
 - Картинки кейсів (обкладинка, OG, картинки в тексті): `public/images/work/<slug>/`. Це виняток з правила 9: їх додає Keystatic.

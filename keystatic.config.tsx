@@ -3,9 +3,16 @@ import { collection, config, fields } from '@keystatic/core';
 // Тільки латиниця в нижньому регістрі, цифри й дефіс.
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+/* Режим збереження. На живому сайті (збірка `next build`, NODE_ENV=production) — GitHub: правки
+   йдуть комітами прямо в `main`. Локально за замовчуванням — файли проєкту. Щоб один раз створити
+   GitHub App з локальної адмінки, запусти dev окремо зі змінною NEXT_PUBLIC_KEYSTATIC_GITHUB=1. */
+const useGitHub =
+  process.env.NODE_ENV === 'production' || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === '1';
+
 export default config({
-  // Поки що все зберігається у файлах проєкту. До GitHub підключимо пізніше.
-  storage: { kind: 'local' },
+  storage: useGitHub
+    ? { kind: 'github', repo: { owner: 'valeriiazhmida', name: 'portfolio_system' } }
+    : { kind: 'local' },
   locale: 'en-US',
   ui: {
     brand: { name: 'Portfolio' },
