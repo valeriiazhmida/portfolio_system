@@ -1,0 +1,115 @@
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
+import { CaseBody } from '@/components/sections/CaseBody';
+import { CaseGrid } from '@/components/sections/CaseCard';
+import { TextLink } from '@/components/TextLink';
+import { getPublishedWork, getWorkCase } from '@/lib/work';
+
+/* Лише опубліковані кейси. Чернетки сюди не потрапляють, а за прямою адресою їх не знаходить
+   `getWorkCase` (див. `notFound()` нижче). Опис сторінки: docs/work.md. */
+export async function generateStaticParams() {
+  const works = await getPublishedWork();
+  /* З Cache Components масив не може бути порожнім: без опублікованих кейсів
+     віддаємо службову адресу, яку сторінка відхиляє як «не знайдено». */
+  return works.length > 0 ? works.map(({ slug }) => ({ slug })) : [{ slug: '__none__' }];
+}
+
+export async function generateMetadata({ params }: PageProps<'/work/[slug]'>): Promise<Metadata> {
+  const { slug } = await params;
+  const work = await getWorkCase(slug);
+  if (!work) return {};
+
+  return {
+    title: `${work.title} — VALERIA ZHMIDA`,
+    description: work.summary,
+    openGraph: {
+      title: work.title,
+      description: work.summary,
+      ...(work.ogImage && { images: [work.ogImage] }),
+    },
+  };
+}
+
+/* `params` чекаємо всередині `<Suspense>`: так Next.js готує спільну оболонку сторінки, поки адреса
+   невідома, а сам кейс підставляє, щойно `await params` дає адресу. */
+async function CaseContent({ params }: Pick<PageProps<'/work/[slug]'>, 'params'>) {
+  const { slug } = await params;
+  const work = await getWorkCase(slug);
+  if (!work) notFound();
+
+  const others = (await getPublishedWork()).filter((item) => item.slug !== work.slug);
+
+  return (
+    <>
+      <section className="flex flex-col gap-6 pt-4 font-ui text-body text-text lg:pt-8">
+        <div className="-ml-3 self-start"><TextLink href="/work">
+          ← Усі роботи
+        </TextLink></div>
+        <div className="flex flex-col gap-4">
+          <h1 className="font-heading text-heading text-text md:text-display-sm lg:text-display-md xl:text-display">
+            {work.title}
+          </h1>
+          <dl className="flex flex-wrap gap-x-8 gap-y-2">
+            <div>
+              <dt className="text-caption text-text-muted">Роль</dt>
+              <dd>{work.role}</dd>
+            </div>
+            <div>
+              <dt className="text-caption text-text-muted">Рік</dt>
+              <dd>{work.year}</dd>
+            </div>
+          </dl>
+          {work.tags.length > 0 && (
+            <ul aria-label="Теги" className="flex flex-wrap gap-2">
+              {work.tags.map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded-control border border-line px-3 py-2 text-caption text-text"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div className="border-l-4 border-accent pl-4 md:w-3/4">
+          <p className="text-lead font-normal lg:text-subheading">{work.summary}</p>
+        </div>
+        {work.cover && (
+          <Image
+            src={work.cover.src}
+            width={work.cover.width}
+            height={work.cover.height}
+            alt={work.coverAlt}
+            priority
+            sizes="(min-width: 1320px) 1320px, 100vw"
+            className="aspect-cover w-full rounded-card object-cover object-top"
+          />
+        )}
+      </section>
+
+      <section className="font-ui text-body text-text">
+        <div className="md:w-3/4 lg:w-2/3">
+          <CaseBody source={work.body} />
+        </div>
+      </section>
+
+      {others.length > 0 && (
+        <section id="other-work" className="flex flex-col gap-8 font-ui text-body text-text">
+          <h2 className="font-heading text-heading-sm md:text-heading-md lg:text-heading">Інші роботи</h2>
+          <CaseGrid works={others} />
+        </section>
+      )}
+    </>
+  );
+}
+
+export default function CasePage(props: PageProps<'/work/[slug]'>) {
+  return (
+    <Suspense fallback={<div aria-busy="true" className="min-h-first-screen" />}>
+      <CaseContent params={props.params} />
+    </Suspense>
+  );
+}

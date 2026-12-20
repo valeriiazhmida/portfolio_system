@@ -22,6 +22,11 @@ export interface NavigationProps {
   menuExtra?: ReactNode;
 }
 
+/* Пункт активний на своїй сторінці й на вкладених у неї: `/work` лишається поточним на `/work/soul-sync`.
+   Якорі (`/#cases`) і головна (`/`) вкладених не мають. */
+const isCurrent = (href: string, pathname: string) =>
+  href === pathname || (href !== '/' && !href.includes('#') && pathname.startsWith(`${href}/`));
+
 /* У відкритому меню поле пункту 48 px заввишки (`py-3`), у рядку від `lg` — 40 px.
    Кольори й стани — спільні для меню шапки й футера, див. TextLink. */
 const link = 'block rounded-control px-4 py-3 font-ui text-body lg:py-2';
@@ -100,7 +105,7 @@ export function Navigation({
           } absolute right-0 top-full z-10 mt-2 w-max min-w-full flex-col gap-2 rounded-card border border-line bg-surface p-4 lg:static lg:mt-0 lg:flex lg:flex-row lg:items-center lg:border-0 lg:bg-transparent lg:p-0`}
         >
           {items.map((item) => {
-            const isActive = item.href === pathname;
+            const isActive = isCurrent(item.href, pathname);
             return (
               <li key={item.href}>
                 <Link
@@ -141,7 +146,7 @@ export function FooterNavigation({ items }: { items: NavigationItem[] }) {
     <ul className="flex flex-col items-start gap-2 md:flex-row md:gap-0 lg:gap-2">
       {items.map(({ label, href }) => (
         <li key={href} className="whitespace-nowrap">
-          <TextLink href={href} variant="nav" current={href === pathname}>
+          <TextLink href={href} variant="nav" current={isCurrent(href, pathname)}>
             {label}
           </TextLink>
         </li>

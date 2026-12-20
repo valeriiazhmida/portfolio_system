@@ -1,6 +1,6 @@
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { Navigation } from '@/components/Navigation';
-import { navItems } from './navItems';
+import { headerNavItems } from './navItems';
 
 const languages = [
   { code: 'UA', name: 'Українська', href: '#ua' },
@@ -15,7 +15,7 @@ export function Header() {
       className="flex items-center gap-4 border-b border-line pb-2"
     >
       <Navigation
-        items={navItems}
+        items={headerNavItems}
         menuExtra={<LanguageSwitcher options={languages} current="UA" inPanel />}
       />
       {/* До `lg` перемикач мови живе в меню. */}

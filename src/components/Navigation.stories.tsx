@@ -6,6 +6,7 @@ import { Navigation } from './Navigation';
 const items = [
   { label: 'Про мене', href: '/about' },
   { label: 'Мої проєкти', href: '/#cases' },
+  { label: 'Роботи', href: '/work' },
   { label: 'Контакти', href: '/contact' },
 ];
 
@@ -72,7 +73,7 @@ const meta = {
 | \`label\` | назва меню для екранного диктора | «Головне меню» |
 | \`menuExtra\` | вміст унизу відкритого меню на вузькому екрані (під лінією \`line\`), наприклад \`LanguageSwitcher\` з \`inPanel\`; вибір посилання в ньому закриває меню | немає |
 
-Активний пункт не передається параметром: компонент визначає його з адреси (\`usePathname\`). Якорі (\`/#services\`) активними не бувають.
+Активний пункт не передається параметром: компонент визначає його з адреси (\`usePathname\`). Пункт активний і на вкладених адресах: \`Роботи\` (\`/work\`) лишається активним на \`/work/soul-sync\`. Якорі (\`/#services\`) активними не бувають.
 
 ## Варіанти і стани
 
@@ -80,7 +81,7 @@ const meta = {
 - **Hover:** текст \`accent\`, без фону.
 - **Натискання:** текст \`accent-hover\`.
 - **Focus (Tab):** контур 2 px кольору \`text\`.
-- **Активний пункт:** текст \`accent\` з підкресленням 2 px і \`aria-current="page"\`. На \`/\` це імʼя (лише колір, без підкреслення), на \`/about\` і \`/contact\` — відповідний пункт.
+- **Активний пункт:** текст \`accent\` з підкресленням 2 px і \`aria-current="page"\`. На \`/\` це імʼя (лише колір, без підкреслення), на \`/about\`, \`/work\` і \`/contact\` — відповідний пункт.
 - **Вузький екран:** кнопка «Меню» 48×48 px з \`aria-expanded\` і \`aria-controls\` (патерн disclosure, без \`role="menu"\`). Enter і пробіл відкривають та закривають, Tab і Shift+Tab ходять по пунктах, Escape закриває й повертає фокус на кнопку. Меню також закривається після натискання пункту й зі зміною адреси. Пункти у відкритому меню 48 px заввишки.
 
 ## Токени
@@ -127,6 +128,11 @@ export const AboutActive: Story = {
 export const ContactActive: Story = {
   name: 'Активні «Контакти» (/contact)',
   parameters: at('/contact'),
+};
+
+export const WorkActive: Story = {
+  name: 'Активні «Роботи» на сторінці кейсу (/work/soul-sync)',
+  parameters: at('/work/soul-sync'),
 };
 
 export const MenuClosed: Story = {
