@@ -1,8 +1,15 @@
+import type { Metadata } from 'next';
 import { About } from '@/components/sections/About';
 import { Cases } from '@/components/sections/Cases';
 import { Contact } from '@/components/sections/Contact';
 import { Hero } from '@/components/sections/Hero';
 import { Services } from '@/components/sections/Services';
+import { pageMetadata, siteName } from '@/lib/seo';
+
+export const metadata: Metadata = pageMetadata(
+  siteName,
+  'UX/UI дизайнер для малого та середнього бізнесу',
+);
 
 export default function Home() {
   return (

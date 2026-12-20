@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { CaseGrid } from '@/components/sections/CaseCard';
+import { pageMetadata } from '@/lib/seo';
 import { getPublishedWork } from '@/lib/work';
 
-export const metadata: Metadata = {
-  title: 'Роботи — VALERIA ZHMIDA',
-  description: 'Кейси UX/UI дизайнерки: задача, процес і результат.',
-};
+export const metadata: Metadata = pageMetadata(
+  'Роботи — VALERIA ZHMIDA',
+  'Кейси UX/UI дизайнерки: задача, процес і результат.',
+);
 
 /* Список робіт: лише опубліковані кейси з Keystatic, за полем «Order». Опис: docs/work.md. */
 export default async function WorkPage() {

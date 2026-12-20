@@ -5,6 +5,7 @@ import { Suspense } from 'react';
 import { CaseBody } from '@/components/sections/CaseBody';
 import { CaseGrid } from '@/components/sections/CaseCard';
 import { TextLink } from '@/components/TextLink';
+import { defaultOgImage, pageMetadata } from '@/lib/seo';
 import { getPublishedWork, getWorkCase } from '@/lib/work';
 
 /* Лише опубліковані кейси. Чернетки сюди не потрапляють, а за прямою адресою їх не знаходить
@@ -21,15 +22,8 @@ export async function generateMetadata({ params }: PageProps<'/work/[slug]'>): P
   const work = await getWorkCase(slug);
   if (!work) return {};
 
-  return {
-    title: `${work.title} — VALERIA ZHMIDA`,
-    description: work.summary,
-    openGraph: {
-      title: work.title,
-      description: work.summary,
-      ...(work.ogImage && { images: [work.ogImage] }),
-    },
-  };
+  /* Картинка з поля «Sharing image»; якщо її немає, беремо спільну. */
+  return pageMetadata(work.title, work.summary, work.ogImage ?? defaultOgImage);
 }
 
 /* `params` чекаємо всередині `<Suspense>`: так Next.js готує спільну оболонку сторінки, поки адреса

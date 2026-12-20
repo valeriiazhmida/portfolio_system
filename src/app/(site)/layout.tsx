@@ -2,11 +2,24 @@ import type { Metadata } from "next";
 import "../globals.css";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
+import { defaultOgImage, siteName } from "@/lib/seo";
 import { fontHeading, fontLogo, fontUi } from "../fonts";
 
+const description = "UX/UI дизайнер для малого та середнього бізнесу";
+
 export const metadata: Metadata = {
-  title: "VALERIA ZHMIDA",
-  description: "UX/UI дизайнер для малого та середнього бізнесу",
+  // Адреса живого сайту: від неї Next.js робить повні адреси картинок для шерингу.
+  metadataBase: new URL("https://portfoliosystem.vercel.app"),
+  title: siteName,
+  description,
+  openGraph: {
+    type: "website",
+    siteName,
+    title: siteName,
+    description,
+    images: [defaultOgImage],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
