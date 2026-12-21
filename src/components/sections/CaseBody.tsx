@@ -114,6 +114,7 @@ async function CaseImage({ src, alt }: { src: string; alt?: string }) {
         width={image.width}
         height={image.height}
         alt={alt ?? ''}
+        unoptimized={image.unoptimized}
         sizes="(min-width: 1024px) 66vw, (min-width: 768px) 75vw, 100vw"
         className="h-auto w-full rounded-card border border-line"
       />

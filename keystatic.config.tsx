@@ -27,6 +27,8 @@ export default config({
       entryLayout: 'content',
       format: { contentField: 'content' },
       columns: ['order', 'draft'],
+      // Посилання на превʼю в адмінці: відкриває кейс на сайті разом з чернетками.
+      previewUrl: '/api/preview/start?slug={slug}',
       schema: {
         title: fields.slug({
           name: {

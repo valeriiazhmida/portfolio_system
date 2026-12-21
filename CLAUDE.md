@@ -117,6 +117,7 @@
 - Кейси: `src/content/work/<slug>/index.mdoc` (текст кейсу — `fields.markdoc`, решта полів у шапці файлу).
 - Картинки кейсів (обкладинка, OG, картинки в тексті): `public/images/work/<slug>/`. Це виняток з правила 9: їх додає Keystatic.
 - На сайті кейси читає `src/lib/work.ts` (лише опубліковані, за полем `order`); сторінки `/work` і `/work/[slug]` описані в `docs/work.md`.
+- Превʼю чернеток (Draft Mode): `src/lib/preview.ts`, маршрути `src/app/api/preview/`, описано в `docs/work.md`. Сторінки читають кейси через `getWorkList` і `getWorkCase`; `getPublishedWork` — лише для `generateStaticParams`.
 - Два кореневі layout через route groups: `src/app/(site)/layout.tsx` — сайт (шапка, футер, фон), `src/app/(admin)/layout.tsx` — адмінка на весь екран. Адреси сторінок не змінюються. Нові сторінки сайту кладемо в `src/app/(site)/`.
 
 ## Посилання

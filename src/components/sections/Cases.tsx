@@ -1,12 +1,12 @@
 import Link from 'next/link';
-import { getPublishedWork } from '@/lib/work';
+import { getWorkList } from '@/lib/work';
 import { CaseGrid } from './CaseCard';
 import { sectionLink } from './sectionLink';
 
 /* Блок робіт на головній: опубліковані кейси з Keystatic за порядком і посилання на /work.
    Без жодного кейсу лишається тільки якір, `-mb-section` прибирає подвійний відступ. */
 export async function Cases() {
-  const works = await getPublishedWork();
+  const works = await getWorkList();
 
   if (works.length === 0) return <section id="cases" className="-mb-section" />;
 

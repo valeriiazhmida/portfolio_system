@@ -6,10 +6,10 @@ import { CaseBody } from '@/components/sections/CaseBody';
 import { CaseGrid } from '@/components/sections/CaseCard';
 import { TextLink } from '@/components/TextLink';
 import { defaultOgImage, pageMetadata } from '@/lib/seo';
-import { getPublishedWork, getWorkCase } from '@/lib/work';
+import { getPublishedWork, getWorkCase, getWorkList } from '@/lib/work';
 
 /* Лише опубліковані кейси. Чернетки сюди не потрапляють, а за прямою адресою їх не знаходить
-   `getWorkCase` (див. `notFound()` нижче). Опис сторінки: docs/work.md. */
+   `getWorkCase` (див. `notFound()` нижче), крім режиму превʼю. Опис сторінки: docs/work.md. */
 export async function generateStaticParams() {
   const works = await getPublishedWork();
   /* З Cache Components масив не може бути порожнім: без опублікованих кейсів
@@ -33,7 +33,7 @@ async function CaseContent({ params }: Pick<PageProps<'/work/[slug]'>, 'params'>
   const work = await getWorkCase(slug);
   if (!work) notFound();
 
-  const others = (await getPublishedWork()).filter((item) => item.slug !== work.slug);
+  const others = (await getWorkList()).filter((item) => item.slug !== work.slug);
 
   return (
     <>
@@ -78,6 +78,7 @@ async function CaseContent({ params }: Pick<PageProps<'/work/[slug]'>, 'params'>
             height={work.cover.height}
             alt={work.coverAlt}
             priority
+            unoptimized={work.cover.unoptimized}
             sizes="(min-width: 1320px) 1320px, 100vw"
             className="aspect-cover w-full rounded-card object-cover object-top"
           />

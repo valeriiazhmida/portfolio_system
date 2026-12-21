@@ -24,6 +24,7 @@ export function CaseCard({
           width={work.cover.width}
           height={work.cover.height}
           alt={work.coverAlt}
+          unoptimized={work.cover.unoptimized}
           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
           className="aspect-cover w-full rounded-card object-cover object-top"
         />

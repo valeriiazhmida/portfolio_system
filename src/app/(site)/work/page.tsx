@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { CaseGrid } from '@/components/sections/CaseCard';
 import { pageMetadata } from '@/lib/seo';
-import { getPublishedWork } from '@/lib/work';
+import { getWorkList } from '@/lib/work';
 
 export const metadata: Metadata = pageMetadata(
   'Роботи — VALERIA ZHMIDA',
@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata(
 
 /* Список робіт: лише опубліковані кейси з Keystatic, за полем «Order». Опис: docs/work.md. */
 export default async function WorkPage() {
-  const works = await getPublishedWork();
+  const works = await getWorkList();
 
   return (
     <section id="work" className="flex flex-col gap-8 pt-4 font-ui text-body text-text lg:pt-8">
