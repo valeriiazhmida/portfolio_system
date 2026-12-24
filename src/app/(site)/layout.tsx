@@ -40,7 +40,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Suspense fallback={null}>
                 <PreviewBanner />
               </Suspense>
-              <div className="pt-4">
+              {/* Окремий шар під час переходу між сторінками; `z-10` лишає меню поверх вмісту. */}
+              <div className="relative z-10 pt-4" style={{ viewTransitionName: "site-header" }}>
                 <Header />
               </div>
               <main className="flex flex-col gap-section">{children}</main>

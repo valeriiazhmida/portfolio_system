@@ -1,3 +1,4 @@
+import { PageTransition } from '@/components/motion/PageTransition';
 import { ScrollReveal } from '@/components/motion/ScrollReveal';
 import type { Metadata } from 'next';
 import { Intro } from '@/components/motion/Intro';
@@ -14,13 +15,15 @@ export const metadata: Metadata = pageMetadata(
 /* Опис сторінки: docs/contact.md. */
 export default function ContactPage() {
   return (
-    <ScrollReveal>
-      <Intro>
-        <ContactIntro>
-          <ContactChannels />
-        </ContactIntro>
-      </Intro>
-      <ContactFormSection />
-    </ScrollReveal>
+    <PageTransition>
+      <ScrollReveal>
+        <Intro>
+          <ContactIntro>
+            <ContactChannels />
+          </ContactIntro>
+        </Intro>
+        <ContactFormSection />
+      </ScrollReveal>
+    </PageTransition>
   );
 }

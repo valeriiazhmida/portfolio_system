@@ -1,3 +1,4 @@
+import { PageTransition } from '@/components/motion/PageTransition';
 import { ScrollReveal } from '@/components/motion/ScrollReveal';
 import type { Metadata } from 'next';
 import { Intro } from '@/components/motion/Intro';
@@ -15,17 +16,19 @@ export const metadata: Metadata = pageMetadata(
 
 export default function Home() {
   return (
-    <ScrollReveal>
-      {/* Перший екран; шапка з layout стоїть над ним. */}
-      <div className="flex min-h-first-screen flex-col">
-        <Intro>
-          <Hero />
-        </Intro>
-      </div>
-      <About />
-      <Services />
-      <Cases />
-      <Contact />
-    </ScrollReveal>
+    <PageTransition>
+      <ScrollReveal>
+        {/* Перший екран; шапка з layout стоїть над ним. */}
+        <div className="flex min-h-first-screen flex-col">
+          <Intro>
+            <Hero />
+          </Intro>
+        </div>
+        <About />
+        <Services />
+        <Cases />
+        <Contact />
+      </ScrollReveal>
+    </PageTransition>
   );
 }

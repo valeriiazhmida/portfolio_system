@@ -119,3 +119,31 @@
     opacity: 1;
   }
 }
+
+/* Перехід між сторінками (components/motion/PageTransition.tsx). Шапка стоїть на місці й
+   лишається поверх сторінок, що змінюються. Кліки під час переходу не губляться. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(.page),
+::view-transition-new(.page) {
+  animation-duration: 250ms;
+  animation-timing-function: ease;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

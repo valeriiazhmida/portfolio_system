@@ -18,6 +18,7 @@
 
 - Поява при скролі — `ScrollReveal` (`src/components/motion/ScrollReveal.tsx`): огортає вміст сторінки (і футер у layout). Позначки: `data-reveal="title"` (через `<IntroWords scroll>`), `"item"` (картки, рядки, абзаци), `"card"` (картки кейсів, з довшою чергою), `"line"` (лінія — окремий `span`, не `border-t`), `"wipe"` (блок із лінією ліворуч), `"photo"`; рух за скролом — `data-parallax="lift" | "float"`. Одна поява 500–800 мс.
 - Ілюстрації з власним сценарієм — `ArtReveal` (`src/components/motion/ArtReveal.tsx`): частини SVG позначаються `data-art`; повна сцена може тривати довше за 800 мс.
+- Перехід між сторінками — не GSAP, а View Transitions: вміст кожної нової сторінки сайту огортай `PageTransition` (`src/components/motion/PageTransition.tsx`), тривалість у `globals.css`. Адмінки це не стосується.
 - Кожен елемент зʼявляється один раз: анімація ставить `data-revealed`, і CSS його більше не ховає. Нову секцію позначай так само; не став позначки на елементи, які React замінює під час роботи (повідомлення форми).
 
 ## Робота з Git

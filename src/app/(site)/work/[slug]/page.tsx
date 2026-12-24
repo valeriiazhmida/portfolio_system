@@ -1,3 +1,4 @@
+import { PageTransition } from '@/components/motion/PageTransition';
 import { ScrollReveal } from '@/components/motion/ScrollReveal';
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -112,8 +113,10 @@ async function CaseContent({ params }: Pick<PageProps<'/work/[slug]'>, 'params'>
 
 export default function CasePage(props: PageProps<'/work/[slug]'>) {
   return (
-    <Suspense fallback={<div aria-busy="true" className="min-h-first-screen" />}>
-      <CaseContent params={props.params} />
-    </Suspense>
+    <PageTransition>
+      <Suspense fallback={<div aria-busy="true" className="min-h-first-screen" />}>
+        <CaseContent params={props.params} />
+      </Suspense>
+    </PageTransition>
   );
 }
