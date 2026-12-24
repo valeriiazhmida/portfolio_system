@@ -1,3 +1,4 @@
+import { IntroWords } from '@/components/motion/IntroWords';
 import Markdoc, { Tag, type Config, type Node } from '@markdoc/markdoc';
 import Image from 'next/image';
 import React, { createElement, type ReactNode } from 'react';
@@ -52,12 +53,20 @@ const config: Config = {
   },
 };
 
+/* Заголовок із простого тексту виходить по словах, з форматуванням усередині — цілим. */
+function headingContent(children: ReactNode) {
+  const parts = React.Children.toArray(children);
+  return parts.every((part) => typeof part === 'string')
+    ? { children: <IntroWords scroll text={parts.join('')} /> }
+    : { children, 'data-reveal': 'item' };
+}
+
 function CaseSubheading({ children }: { children?: ReactNode }) {
-  return <h2 className="pt-4 font-ui text-lead font-medium text-accent">{children}</h2>;
+  return <h2 className="pt-4 font-ui text-lead font-medium text-accent" {...headingContent(children)} />;
 }
 
 function CaseParagraph({ children }: { children?: ReactNode }) {
-  return <p className="text-body text-text md:text-lead md:font-light">{children}</p>;
+  return <p data-reveal="item" className="text-body text-text md:text-lead md:font-light">{children}</p>;
 }
 
 function CaseHeading({ level, children }: { level: number; children?: ReactNode }) {
@@ -65,12 +74,12 @@ function CaseHeading({ level, children }: { level: number; children?: ReactNode 
   return createElement(
     tag,
     {
+      ...headingContent(children),
       className:
         level <= 2
           ? 'pt-4 font-heading text-heading-sm md:text-heading-md lg:text-heading'
           : 'pt-4 font-ui text-lead font-medium text-accent',
     },
-    children,
   );
 }
 
@@ -87,7 +96,7 @@ function CaseList({ ordered, children }: { ordered?: boolean; children?: ReactNo
 }
 
 function CaseItem({ children }: { children?: ReactNode }) {
-  return <li>{children}</li>;
+  return <li data-reveal="item">{children}</li>;
 }
 
 function CaseLink({ href, children }: { href: string; children?: ReactNode }) {
@@ -108,7 +117,7 @@ async function CaseImage({ src, alt }: { src: string; alt?: string }) {
   if (!image) return null;
 
   return (
-    <span className="block w-full">
+    <span data-reveal="photo" data-parallax="float" className="block w-full">
       <Image
         src={image.src}
         width={image.width}

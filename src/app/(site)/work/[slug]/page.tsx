@@ -1,3 +1,4 @@
+import { ScrollReveal } from '@/components/motion/ScrollReveal';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
@@ -38,7 +39,7 @@ async function CaseContent({ params }: Pick<PageProps<'/work/[slug]'>, 'params'>
   const others = (await getWorkList()).filter((item) => item.slug !== work.slug);
 
   return (
-    <>
+    <ScrollReveal>
       <Intro>
         <section className="flex flex-col gap-6 pt-4 font-ui text-body text-text lg:pt-8">
           <div data-intro="label" className="-ml-3 self-start"><TextLink href="/work">
@@ -75,17 +76,19 @@ async function CaseContent({ params }: Pick<PageProps<'/work/[slug]'>, 'params'>
             <p className="text-lead font-normal lg:text-subheading">{work.summary}</p>
           </div>
           {work.cover && (
+            <div data-intro="photo" className="overflow-hidden rounded-card">
             <Image
               src={work.cover.src}
               width={work.cover.width}
               height={work.cover.height}
               alt={work.coverAlt}
               priority
-              data-intro="photo"
+              data-parallax="cover"
               unoptimized={work.cover.unoptimized}
               sizes="(min-width: 1320px) 1320px, 100vw"
-              className="aspect-cover w-full rounded-card object-cover object-top"
+              className="aspect-cover w-full object-cover object-top"
             />
+            </div>
           )}
         </section>
       </Intro>
@@ -98,11 +101,13 @@ async function CaseContent({ params }: Pick<PageProps<'/work/[slug]'>, 'params'>
 
       {others.length > 0 && (
         <section id="other-work" className="flex flex-col gap-8 font-ui text-body text-text">
-          <h2 className="font-heading text-heading-sm md:text-heading-md lg:text-heading">Інші роботи</h2>
+          <h2 className="font-heading text-heading-sm md:text-heading-md lg:text-heading">
+            <IntroWords scroll text="Інші роботи" />
+          </h2>
           <CaseGrid works={others} />
         </section>
       )}
-    </>
+    </ScrollReveal>
   );
 }
 

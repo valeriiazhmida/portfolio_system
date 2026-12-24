@@ -104,11 +104,12 @@
   min-height: calc(100svh - var(--header-height));
 }
 
-/* Вихід першого екрана (components/motion/Intro.tsx): позначені елементи приховані ще до
+/* Вихід першого екрана (Intro.tsx) і поява при скролі (ScrollReveal.tsx) у components/motion: позначені елементи приховані ще до
    запуску скриптів, щоб не блимали. Якщо скрипт не спрацює, через 4 с вони зʼявляться самі.
    Без скриптів або з вимкненим рухом не ховаємо нічого. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  [data-intro] {
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-intro]:not([data-revealed]),
+  [data-reveal]:not([data-revealed]) {
     opacity: 0;
     animation: intro-fallback 1ms linear 4s forwards;
   }

@@ -12,16 +12,20 @@ export function ContactIllustration({ sent }: { sent: boolean }) {
         strokeLinejoin="round"
         aria-hidden="true"
       >
-        <circle cx="132" cy="122" r="90" className="fill-canvas" stroke="none" />
+        <circle data-art="halo" cx="132" cy="122" r="90" className="fill-canvas" stroke="none" />
         {/* Лист, що визирає з конверта */}
-        <rect x="74" y="66" width="116" height="100" rx="8" className="fill-surface" />
-        <path d="M92 88h56M92 102h80M92 116h66" />
+        <g data-art="letter">
+          <rect x="74" y="66" width="116" height="100" rx="8" className="fill-surface" />
+          <path d="M92 88h56M92 102h80M92 116h66" />
+        </g>
         {/* Конверт */}
-        <path
-          d="M52 112l80 52 80-52v76a8 8 0 0 1-8 8H60a8 8 0 0 1-8-8z"
-          className="fill-surface"
-        />
-        <path d="m56 192 56-42M208 192l-56-42" />
+        <g data-art="envelope">
+          <path
+            d="M52 112l80 52 80-52v76a8 8 0 0 1-8 8H60a8 8 0 0 1-8-8z"
+            className="fill-surface"
+          />
+          <path d="m56 192 56-42M208 192l-56-42" />
+        </g>
         {sent ? (
           <>
             <circle cx="236" cy="62" r="34" className="fill-accent" />
@@ -30,15 +34,18 @@ export function ContactIllustration({ sent }: { sent: boolean }) {
         ) : (
           <>
             {/* Слід і паперовий літачок */}
-            <path d="M200 88c34 8 52-10 38-24s-30 12-4 18c18 4 32-10 38-28" strokeDasharray="4 8" />
-            <path d="m250 40 58-26-22 58-12-22z" className="fill-accent" />
-            <path d="m274 50 34-36" className="stroke-surface" />
+            <path data-art="trail" d="M200 88c34 8 52-10 38-24s-30 12-4 18c18 4 32-10 38-28" strokeDasharray="4 8" />
+            <g data-art="plane">
+              <path d="m250 40 58-26-22 58-12-22z" className="fill-accent" />
+              <path d="m274 50 34-36" className="stroke-surface" />
+            </g>
           </>
         )}
         {/* Дрібні акценти */}
-        <path d="M40 62v16M32 70h16M268 142v12M262 148h12" />
-        <circle cx="78" cy="30" r="4" />
-        <circle cx="244" cy="184" r="3" className="fill-accent" />
+        <path data-art="spark" d="M40 62v16M32 70h16" />
+        <path data-art="spark" d="M268 142v12M262 148h12" />
+        <circle data-art="spark" cx="78" cy="30" r="4" />
+        <circle data-art="spark" cx="244" cy="184" r="3" className="fill-accent" />
       </svg>
     </div>
   );

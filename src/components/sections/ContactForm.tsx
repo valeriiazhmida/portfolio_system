@@ -7,6 +7,7 @@ import {
   TRAP_FIELD,
   type ContactField,
 } from '@/app/actions/contactState';
+import { ArtReveal } from '@/components/motion/ArtReveal';
 import { Button } from '@/components/Button';
 import { FormField } from '@/components/FormField';
 import { ContactIllustration } from './ContactIllustration';
@@ -51,13 +52,15 @@ export function ContactForm() {
   return (
     <>
       <div className="flex flex-col gap-6 lg:justify-center">
-        <div className="border-l-4 border-accent pl-4">
+        <div data-reveal="wipe" className="border-l-4 border-accent pl-4">
           <p className={statement}>
             Маєте <span className={highlight}>вакансію</span> чи пропозицію про співпрацю?{' '}
             <span className={highlight}>Напишіть мені</span>.
           </p>
         </div>
-        <ContactIllustration sent={success} />
+        <ArtReveal art="envelope">
+          <ContactIllustration sent={success} />
+        </ArtReveal>
       </div>
 
     <div className="flex w-full flex-col">

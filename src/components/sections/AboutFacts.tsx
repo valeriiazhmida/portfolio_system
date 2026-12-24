@@ -1,3 +1,6 @@
+import { IntroWords } from '@/components/motion/IntroWords';
+
+
 const facts = [
   {
     title: 'Навчання',
@@ -25,12 +28,13 @@ export function AboutFacts() {
       className="flex flex-col gap-6 font-ui text-body text-text"
     >
       <h2 className="font-heading text-heading-sm md:text-heading-md lg:text-heading">
-        Кілька фактів про мене
+        <IntroWords scroll text="Кілька фактів про мене" />
       </h2>
       <div className="grid gap-4 lg:grid-cols-2">
         {facts.map((fact) => (
           <div
             key={fact.title}
+            data-reveal="item"
             className="flex flex-col gap-3 rounded-card border border-accent bg-surface p-6"
           >
             <h3 className="text-lead font-medium text-accent">{fact.title}</h3>

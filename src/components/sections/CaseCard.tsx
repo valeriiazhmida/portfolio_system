@@ -16,18 +16,21 @@ export function CaseCard({
   const Heading = headingLevel;
 
   return (
-    <li className="group relative flex flex-col gap-4 rounded-card border border-accent bg-surface p-6 text-pretty">
+    <li data-reveal="item" className="group relative flex flex-col gap-4 rounded-card border border-accent bg-surface p-6 text-pretty">
       {work.cover && (
         /* Рамка 16/10 лишає всі картки однаковими, хоч обкладинки різних пропорцій. */
+        <div className="overflow-hidden rounded-card">
         <Image
+          data-parallax="cover"
           src={work.cover.src}
           width={work.cover.width}
           height={work.cover.height}
           alt={work.coverAlt}
           unoptimized={work.cover.unoptimized}
           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-          className="aspect-cover w-full rounded-card object-cover object-top"
+          className="aspect-cover w-full object-cover object-top"
         />
+        </div>
       )}
       <div className="flex flex-col gap-3">
         <Heading className="text-lead font-medium text-accent">

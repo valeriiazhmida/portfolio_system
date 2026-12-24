@@ -1,3 +1,5 @@
+import { IntroWords } from '@/components/motion/IntroWords';
+
 const services = [
   {
     title: 'Від досліджень до макетів',
@@ -95,11 +97,13 @@ export function Services() {
       id="services"
       className="flex flex-col gap-8 font-ui text-body text-text"
     >
-      <h2 className="font-heading text-heading-sm md:text-heading-md lg:text-heading">Мої послуги</h2>
+      <h2 className="font-heading text-heading-sm md:text-heading-md lg:text-heading">
+        <IntroWords scroll text="Мої послуги" />
+      </h2>
 
       <div className="grid gap-4 lg:grid-cols-3">
         {services.map((service, index) => (
-          <div key={service.title} className="flex flex-col">
+          <div key={service.title} data-reveal="item" className="flex flex-col">
             {steps(index * 2)}
             <div className="flex flex-1 flex-col gap-4 rounded-card border border-accent bg-surface p-6 text-pretty">
               <div className="flex items-start justify-between gap-4">

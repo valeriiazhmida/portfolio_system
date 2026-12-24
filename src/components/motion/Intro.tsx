@@ -24,7 +24,8 @@ export function Intro({ children }: { children: ReactNode }) {
   useGSAP(
     () => {
       gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-        const all = gsap.utils.toArray<HTMLElement>('[data-intro]', root.current);
+        /* Показані раніше (повернення на сторінку) вдруге не анімуємо. */
+        const all = gsap.utils.toArray<HTMLElement>('[data-intro]:not([data-revealed])', root.current);
         /* Скрипт завантажився так пізно, що CSS уже показав вміст: не ховаємо його вдруге. */
         if (all.length === 0 || getComputedStyle(all[0]).opacity === '1') return;
         gsap.set(all, { animation: 'none' });
@@ -35,6 +36,7 @@ export function Intro({ children }: { children: ReactNode }) {
           const targets = all.filter((element) => element.dataset.intro === name);
           if (targets.length === 0) continue;
           const stagger = { amount: targets.length > 1 ? amount : 0 };
+          const onStart = () => targets.forEach((element) => element.setAttribute('data-revealed', ''));
 
           if (name === 'photo') {
             timeline.fromTo(
@@ -48,6 +50,7 @@ export function Intro({ children }: { children: ReactNode }) {
                 /* Старт без паузи, мʼякий фініш; на початку край ще прозорий. */
                 ease: 'sine.out',
                 clearProps: 'clipPath',
+                onStart,
               },
               start,
             );
@@ -55,7 +58,7 @@ export function Intro({ children }: { children: ReactNode }) {
             timeline.fromTo(
               targets,
               { opacity: 0, y: 16 },
-              { opacity: 1, y: 0, duration, stagger, clearProps: 'transform' },
+              { opacity: 1, y: 0, duration, stagger, clearProps: 'transform', onStart },
               start,
             );
           }

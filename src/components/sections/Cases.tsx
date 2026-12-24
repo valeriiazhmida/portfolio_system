@@ -1,3 +1,4 @@
+import { IntroWords } from '@/components/motion/IntroWords';
 import Link from 'next/link';
 import { getWorkList } from '@/lib/work';
 import { CaseGrid } from './CaseCard';
@@ -12,11 +13,15 @@ export async function Cases() {
 
   return (
     <section id="cases" className="flex flex-col gap-8 font-ui text-body text-text">
-      <h2 className="font-heading text-heading-sm md:text-heading-md lg:text-heading">Мої проєкти</h2>
+      <h2 className="font-heading text-heading-sm md:text-heading-md lg:text-heading">
+        <IntroWords scroll text="Мої проєкти" />
+      </h2>
       <CaseGrid works={works} />
-      <Link href="/work" className={`${sectionLink} self-start`}>
-        Усі роботи
-      </Link>
+      <div data-reveal="item" className="self-start">
+        <Link href="/work" className={sectionLink}>
+          Усі роботи
+        </Link>
+      </div>
     </section>
   );
 }

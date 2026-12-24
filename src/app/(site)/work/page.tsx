@@ -1,3 +1,4 @@
+import { ScrollReveal } from '@/components/motion/ScrollReveal';
 import type { Metadata } from 'next';
 import { Intro } from '@/components/motion/Intro';
 import { IntroWords } from '@/components/motion/IntroWords';
@@ -22,7 +23,9 @@ export default async function WorkPage() {
         </Intro>
       </h1>
       {works.length > 0 ? (
-        <CaseGrid works={works} headingLevel="h2" />
+        <ScrollReveal>
+          <CaseGrid works={works} headingLevel="h2" />
+        </ScrollReveal>
       ) : (
         <p className="text-lead text-text-muted">Кейси зʼявляться тут найближчим часом.</p>
       )}

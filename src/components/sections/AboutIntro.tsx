@@ -14,7 +14,7 @@ export function AboutIntro() {
       className="flex flex-1 flex-col gap-8 pt-4 pb-8 lg:pt-8 lg:grid lg:grid-cols-12 lg:items-center"
     >
       {/* mt-8 і lg:my-2: скотч над фото не заходить на шапку. */}
-      <div data-intro="photo" className="relative mx-auto mt-8 w-2/3 -rotate-3 md:w-1/2 lg:col-span-4 lg:mx-8 lg:my-2 lg:w-auto xl:mr-0 xl:w-full">
+      <div data-intro="photo" data-parallax="lift" className="relative mx-auto mt-8 w-2/3 -rotate-3 md:w-1/2 lg:col-span-4 lg:mx-8 lg:my-2 lg:w-auto xl:mr-0 xl:w-full">
         <Image
           src={aboutPhoto}
           alt="Валерія Жміда"

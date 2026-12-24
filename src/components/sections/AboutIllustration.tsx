@@ -11,9 +11,9 @@ export function AboutIllustration() {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d="M32 102C36 78 58 64 78 70S102 100 92 116 62 140 52 126 44 94 62 84 100 72 118 86 130 120 112 132 76 148 70 130 74 96 96 88 128 82 142 92 154 102 172 102H248" />
-      <circle cx="258" cy="102" r="10" className="fill-accent" stroke="none" />
-      <circle cx="258" cy="102" r="18" className="stroke-accent" strokeOpacity="0.35" />
+      <path data-art="line" d="M32 102C36 78 58 64 78 70S102 100 92 116 62 140 52 126 44 94 62 84 100 72 118 86 130 120 112 132 76 148 70 130 74 96 96 88 128 82 142 92 154 102 172 102H248" />
+      <circle data-art="dot" cx="258" cy="102" r="10" className="fill-accent" stroke="none" />
+      <circle data-art="ring" cx="258" cy="102" r="18" className="stroke-accent" strokeOpacity="0.35" />
     </svg>
   );
 }

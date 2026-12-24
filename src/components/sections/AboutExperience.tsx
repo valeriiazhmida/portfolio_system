@@ -1,3 +1,4 @@
+import { IntroWords } from '@/components/motion/IntroWords';
 import { ResumeLink } from './ResumeLink';
 
 const items = [
@@ -41,11 +42,12 @@ export function AboutExperience() {
       className="flex flex-col items-start gap-4 font-ui text-text md:w-3/4 lg:w-2/3"
     >
       <h2 className="font-heading text-heading-sm md:text-heading-md lg:text-heading">
-        Де я відточую навички
+        <IntroWords scroll text="Де я відточую навички" />
       </h2>
       <ul className="flex w-full flex-col">
         {items.map((item) => (
-          <li key={item.label} className="flex gap-4 border-t border-line py-6">
+          <li key={item.label} data-reveal="item" className="relative flex gap-4 py-6">
+            <span aria-hidden="true" data-reveal="line" className="absolute inset-x-0 top-0 h-px bg-line" />
             <div className="flex size-12 shrink-0 items-center justify-center rounded-card border border-line bg-surface text-accent">
               <svg
                 viewBox="0 0 24 24"
@@ -67,7 +69,9 @@ export function AboutExperience() {
           </li>
         ))}
       </ul>
-      <ResumeLink />
+      <div data-reveal="item">
+        <ResumeLink />
+      </div>
     </section>
   );
 }

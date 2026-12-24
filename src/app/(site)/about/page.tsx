@@ -1,3 +1,4 @@
+import { ScrollReveal } from '@/components/motion/ScrollReveal';
 import type { Metadata } from 'next';
 import { Intro } from '@/components/motion/Intro';
 import { AboutCta } from '@/components/sections/AboutCta';
@@ -14,7 +15,7 @@ export const metadata: Metadata = pageMetadata(
 /* Опис сторінки: docs/about.md. */
 export default function AboutPage() {
   return (
-    <>
+    <ScrollReveal>
       {/* Від `lg` перший екран, як на головній. Нижче вступ коротший за екран,
           тому без мінімальної висоти, щоб під ним не було порожнечі. */}
       <div className="flex flex-col lg:min-h-first-screen">
@@ -25,6 +26,6 @@ export default function AboutPage() {
       <AboutExperience />
       <AboutFacts />
       <AboutCta />
-    </>
+    </ScrollReveal>
   );
 }

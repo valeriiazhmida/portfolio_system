@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "../globals.css";
 import { Suspense } from "react";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
 import { PreviewBanner } from "@/components/sections/PreviewBanner";
@@ -44,7 +45,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </div>
               <main className="flex flex-col gap-section">{children}</main>
             </div>
-            <Footer />
+            <ScrollReveal>
+              <Footer />
+            </ScrollReveal>
           </div>
         </div>
       </body>
