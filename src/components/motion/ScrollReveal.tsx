@@ -6,7 +6,7 @@ import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap';
 /* Поява при скролі. Елементи позначаються `data-reveal`, рух за скролом — `data-parallax`.
    Кожен зʼявляється один раз: позначка `data-revealed` лишається на елементі, тож після
    повернення на сторінку він уже видимий. До старту елементи ховає CSS (globals.css). */
-type Kind = 'title' | 'line' | 'wipe' | 'item' | 'photo';
+type Kind = 'title' | 'line' | 'wipe' | 'item' | 'card' | 'photo';
 
 const reveals: Record<
   Kind,
@@ -20,6 +20,8 @@ const reveals: Record<
     each: 0.15, spread: 0.3, delay: 0.15,
   },
   item: { from: { y: 48 }, to: { y: 0, duration: 0.65 }, each: 0.15, spread: 0.6, delay: 0.15 },
+  /* Картки кейсів: довша пауза між ними, щоб черга була помітна. */
+  card: { from: { y: 48 }, to: { y: 0, duration: 0.65 }, each: 0.3, spread: 0.9, delay: 0.2 },
   photo: {
     from: { clipPath: 'inset(0% 0% 100% 0%)' },
     to: { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8 },

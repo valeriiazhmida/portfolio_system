@@ -16,7 +16,7 @@ export function CaseCard({
   const Heading = headingLevel;
 
   return (
-    <li data-reveal="item" className="group relative flex flex-col gap-4 rounded-card border border-accent bg-surface p-6 text-pretty">
+    <li data-reveal="card" className="group relative flex flex-col gap-4 rounded-card border border-accent bg-surface p-6 text-pretty">
       {work.cover && (
         /* Рамка 16/10 лишає всі картки однаковими, хоч обкладинки різних пропорцій. */
         <div className="overflow-hidden rounded-card">
