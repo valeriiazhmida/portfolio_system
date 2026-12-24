@@ -5,33 +5,49 @@ import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap';
 
 /* Власна поява ілюстрацій при скролі. Частини малюнка позначені в SVG атрибутом `data-art`.
    Як і решта `data-reveal`, програється один раз. */
-type Art = 'line' | 'envelope';
+type Art = 'about' | 'envelope';
 
 type Part = (name: string) => Element[];
 
-/* Та сама затримка, що в `wipe` у ScrollReveal: лінія й текст поруч стартують разом. */
-const textDelay = 0.15;
-
 const stories: Record<Art, (timeline: gsap.core.Timeline, part: Part) => void> = {
-  /* Лінія малюється зліва: клубок, пряма, і лише коли дійшла — зʼявляється точка. */
-  line: (timeline, part) => {
-    timeline
-      .fromTo(part('line'), { drawSVG: '0%' }, { drawSVG: '100%', duration: 1.8, ease: 'power1.inOut' }, textDelay)
-      .fromTo(
-        part('dot'),
-        { scale: 0, transformOrigin: '50% 50%' },
-        { scale: 1, duration: 0.4, ease: 'back.out(3)' },
-      )
-      .fromTo(
-        part('ring'),
-        { scale: 0.4, opacity: 0, transformOrigin: '50% 50%' },
-        { scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(2)' },
-        '-=0.2',
-      );
+  /* «Про мене» на головній: текст, за ним лінія зліва направо, крапка й кнопка. Разом ~1,7 с. */
+  about: (timeline, part) => {
+    /* До `lg` лінії немає: кнопка йде одразу за текстом. */
+    const drawn = part('line')[0]?.getClientRects().length;
+    timeline.fromTo(
+      part('text'),
+      { clipPath: 'inset(0% 100% 0% 0%)' },
+      { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'power2.out' },
+    );
+    if (drawn) {
+      timeline
+        .fromTo(part('line'), { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.9, ease: 'power1.inOut' }, 0.4)
+        .fromTo(
+          part('dot'),
+          { scale: 0, transformOrigin: '50% 50%' },
+          { scale: 1, duration: 0.4, ease: 'back.out(2)' },
+          1.1,
+        )
+        .fromTo(
+          part('ring'),
+          { scale: 0.4, opacity: 0, transformOrigin: '50% 50%' },
+          { scale: 1, opacity: 1, duration: 0.5, ease: 'sine.out' },
+          1.15,
+        );
+    }
+    timeline.fromTo(
+      part('button'),
+      { x: -12, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.7, ease: 'sine.out' },
+      /* Кнопка починає проявлятися ще до кінця лінії, щоб між ними не було паузи. */
+      drawn ? 1 : 0.4,
+    );
   },
   /* Конверт вискакує, з нього виїжджає лист, по пунктиру вилітає літачок. */
   envelope: (timeline, part) => {
+    /* Усі кроки нижче вдвічі швидші: разом близько 1,1 с. */
     timeline
+      .timeScale(2)
       .fromTo(
         part('halo'),
         { scale: 0, transformOrigin: '50% 50%' },
@@ -70,7 +86,15 @@ const stories: Record<Art, (timeline: gsap.core.Timeline, part: Part) => void> =
   },
 };
 
-export function ArtReveal({ art, children }: { art: Art; children: ReactNode }) {
+export function ArtReveal({
+  art,
+  className,
+  children,
+}: {
+  art: Art;
+  className?: string;
+  children: ReactNode;
+}) {
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -89,15 +113,11 @@ export function ArtReveal({ art, children }: { art: Art; children: ReactNode }) 
       /* Частини вже в початковому стані, тож саму обгортку можна показати. */
       gsap.set(element, { opacity: 1, animation: 'none' });
 
-      /* Лінія стежить за текстом своєї секції (і за тим самим порогом, що він), а не за собою. */
-      const text = art === 'line' ? element.closest('section')?.querySelector('[data-reveal="wipe"]') : null;
-      const trigger = text ?? element;
-
       ScrollTrigger.create({
-        trigger,
+        trigger: element,
         start: () =>
           Math.min(
-            trigger.getBoundingClientRect().top + window.scrollY - window.innerHeight * (text ? 0.9 : 0.85),
+            element.getBoundingClientRect().top + window.scrollY - window.innerHeight * (art === 'envelope' ? 0.95 : 0.85),
             ScrollTrigger.maxScroll(window) - 1,
           ),
         end: 'max',
@@ -109,7 +129,7 @@ export function ArtReveal({ art, children }: { art: Art; children: ReactNode }) 
   );
 
   return (
-    <div ref={root} data-reveal="art">
+    <div ref={root} data-reveal="art" className={className}>
       {children}
     </div>
   );

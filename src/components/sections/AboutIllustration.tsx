@@ -2,7 +2,7 @@
 export function AboutIllustration() {
   return (
     <svg
-      viewBox="0 0 320 160"
+      viewBox="28 54 250 96"
       className="h-auto w-full text-text-muted"
       fill="none"
       stroke="currentColor"
