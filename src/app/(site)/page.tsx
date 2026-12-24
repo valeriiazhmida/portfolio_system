@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Intro } from '@/components/motion/Intro';
 import { About } from '@/components/sections/About';
 import { Cases } from '@/components/sections/Cases';
 import { Contact } from '@/components/sections/Contact';
@@ -16,7 +17,9 @@ export default function Home() {
     <>
       {/* Перший екран; шапка з layout стоїть над ним. */}
       <div className="flex min-h-first-screen flex-col">
-        <Hero />
+        <Intro>
+          <Hero />
+        </Intro>
       </div>
       <About />
       <Services />

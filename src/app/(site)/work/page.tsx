@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { Intro } from '@/components/motion/Intro';
+import { IntroWords } from '@/components/motion/IntroWords';
 import { CaseGrid } from '@/components/sections/CaseCard';
 import { pageMetadata } from '@/lib/seo';
 import { getWorkList } from '@/lib/work';
@@ -14,7 +16,11 @@ export default async function WorkPage() {
 
   return (
     <section id="work" className="flex flex-col gap-8 pt-4 font-ui text-body text-text lg:pt-8">
-      <h1 className="font-heading text-heading-sm md:text-heading-md lg:text-heading">Роботи</h1>
+      <h1 className="font-heading text-heading-sm md:text-heading-md lg:text-heading">
+        <Intro>
+          <IntroWords text="Роботи" />
+        </Intro>
+      </h1>
       {works.length > 0 ? (
         <CaseGrid works={works} headingLevel="h2" />
       ) : (

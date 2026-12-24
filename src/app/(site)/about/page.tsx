@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Intro } from '@/components/motion/Intro';
 import { AboutCta } from '@/components/sections/AboutCta';
 import { AboutExperience } from '@/components/sections/AboutExperience';
 import { AboutFacts } from '@/components/sections/AboutFacts';
@@ -17,7 +18,9 @@ export default function AboutPage() {
       {/* Від `lg` перший екран, як на головній. Нижче вступ коротший за екран,
           тому без мінімальної висоти, щоб під ним не було порожнечі. */}
       <div className="flex flex-col lg:min-h-first-screen">
-        <AboutIntro />
+        <Intro>
+          <AboutIntro />
+        </Intro>
       </div>
       <AboutExperience />
       <AboutFacts />

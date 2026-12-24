@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
+import { Intro } from '@/components/motion/Intro';
+import { IntroWords } from '@/components/motion/IntroWords';
 import { CaseBody } from '@/components/sections/CaseBody';
 import { CaseGrid } from '@/components/sections/CaseCard';
 import { TextLink } from '@/components/TextLink';
@@ -37,53 +39,56 @@ async function CaseContent({ params }: Pick<PageProps<'/work/[slug]'>, 'params'>
 
   return (
     <>
-      <section className="flex flex-col gap-6 pt-4 font-ui text-body text-text lg:pt-8">
-        <div className="-ml-3 self-start"><TextLink href="/work">
-          ← Усі роботи
-        </TextLink></div>
-        <div className="flex flex-col gap-4">
-          <h1 className="font-heading text-heading text-text md:text-display-sm lg:text-display-md xl:text-display">
-            {work.title}
-          </h1>
-          <dl className="flex flex-wrap gap-x-8 gap-y-2">
-            <div>
-              <dt className="text-caption text-text-muted">Роль</dt>
-              <dd>{work.role}</dd>
-            </div>
-            <div>
-              <dt className="text-caption text-text-muted">Рік</dt>
-              <dd>{work.year}</dd>
-            </div>
-          </dl>
-          {work.tags.length > 0 && (
-            <ul aria-label="Теги" className="flex flex-wrap gap-2">
-              {work.tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-control border border-line px-3 py-2 text-caption text-text"
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
+      <Intro>
+        <section className="flex flex-col gap-6 pt-4 font-ui text-body text-text lg:pt-8">
+          <div data-intro="label" className="-ml-3 self-start"><TextLink href="/work">
+            ← Усі роботи
+          </TextLink></div>
+          <div className="flex flex-col gap-4">
+            <h1 className="font-heading text-heading text-text md:text-display-sm lg:text-display-md xl:text-display">
+              <IntroWords text={work.title} />
+            </h1>
+            <dl data-intro="text" className="flex flex-wrap gap-x-8 gap-y-2">
+              <div>
+                <dt className="text-caption text-text-muted">Роль</dt>
+                <dd>{work.role}</dd>
+              </div>
+              <div>
+                <dt className="text-caption text-text-muted">Рік</dt>
+                <dd>{work.year}</dd>
+              </div>
+            </dl>
+            {work.tags.length > 0 && (
+              <ul data-intro="text" aria-label="Теги" className="flex flex-wrap gap-2">
+                {work.tags.map((tag) => (
+                  <li
+                    key={tag}
+                    className="rounded-control border border-line px-3 py-2 text-caption text-text"
+                  >
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <div data-intro="text" className="border-l-4 border-accent pl-4 md:w-3/4">
+            <p className="text-lead font-normal lg:text-subheading">{work.summary}</p>
+          </div>
+          {work.cover && (
+            <Image
+              src={work.cover.src}
+              width={work.cover.width}
+              height={work.cover.height}
+              alt={work.coverAlt}
+              priority
+              data-intro="photo"
+              unoptimized={work.cover.unoptimized}
+              sizes="(min-width: 1320px) 1320px, 100vw"
+              className="aspect-cover w-full rounded-card object-cover object-top"
+            />
           )}
-        </div>
-        <div className="border-l-4 border-accent pl-4 md:w-3/4">
-          <p className="text-lead font-normal lg:text-subheading">{work.summary}</p>
-        </div>
-        {work.cover && (
-          <Image
-            src={work.cover.src}
-            width={work.cover.width}
-            height={work.cover.height}
-            alt={work.coverAlt}
-            priority
-            unoptimized={work.cover.unoptimized}
-            sizes="(min-width: 1320px) 1320px, 100vw"
-            className="aspect-cover w-full rounded-card object-cover object-top"
-          />
-        )}
-      </section>
+        </section>
+      </Intro>
 
       <section className="font-ui text-body text-text">
         <div className="md:w-3/4 lg:w-2/3">

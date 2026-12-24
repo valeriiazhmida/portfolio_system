@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import heroPhoto from '@/assets/hero-photo-framed.jpg';
 import { Button } from '@/components/Button';
+import { IntroWords } from '@/components/motion/IntroWords';
 
 /* Скотч на кутах фото: сіра стрічка навскіс, центр на куті. */
 const tape = 'absolute h-6 w-24 -rotate-45 bg-line/80';
@@ -17,21 +18,21 @@ export function Hero() {
         <div className="flex flex-col gap-4">
           <h1 className="font-heading text-heading text-text md:text-display-sm lg:text-display-md xl:text-display">
             <span className="xl:block xl:whitespace-nowrap">
-              Створюю вебпродукти,{' '}
+              <IntroWords text="Створюю вебпродукти," />{' '}
             </span>
             <span className="xl:block xl:whitespace-nowrap">
-              з&nbsp;якими можна працювати{' '}
+              <IntroWords text={'з\u00a0якими можна працювати'} />{' '}
             </span>
             <span className="font-bold italic text-accent whitespace-nowrap xl:block">
-              без інструкцій
+              <IntroWords text="без інструкцій" />
             </span>
           </h1>
-          <p className="font-ui text-lead text-text-muted">
+          <p data-intro="text" className="font-ui text-lead text-text-muted">
             UX/UI дизайнер для малого та середнього бізнесу
           </p>
         </div>
         {/* За шириною тексту, в один ряд, доки влазять; інакше одна під одною. */}
-        <div className="flex flex-wrap gap-2 md:gap-4">
+        <div data-intro="actions" className="flex flex-wrap gap-2 md:gap-4">
           <Button href="#contact" className="flex-none">
             Написати
           </Button>
@@ -45,7 +46,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="relative mx-auto w-2/3 -rotate-3 md:w-1/2 lg:col-span-4 lg:col-start-1 lg:row-start-1 lg:mx-8 lg:my-2 lg:w-auto xl:mr-0 xl:w-full">
+      <div data-intro="photo" className="relative mx-auto w-2/3 -rotate-3 md:w-1/2 lg:col-span-4 lg:col-start-1 lg:row-start-1 lg:mx-8 lg:my-2 lg:w-auto xl:mr-0 xl:w-full">
         <Image
           src={heroPhoto}
           alt="Валерія Жміда"

@@ -103,3 +103,18 @@
 @utility min-h-first-screen {
   min-height: calc(100svh - var(--header-height));
 }
+
+/* Вихід першого екрана (components/motion/Intro.tsx): позначені елементи приховані ще до
+   запуску скриптів, щоб не блимали. Якщо скрипт не спрацює, через 4 с вони зʼявляться самі.
+   Без скриптів або з вимкненим рухом не ховаємо нічого. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-intro] {
+    opacity: 0;
+    animation: intro-fallback 1ms linear 4s forwards;
+  }
+}
+@keyframes intro-fallback {
+  to {
+    opacity: 1;
+  }
+}
