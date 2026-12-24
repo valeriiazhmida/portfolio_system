@@ -24,7 +24,7 @@ export interface ButtonProps
 
 const base =
   'inline-flex items-center justify-center rounded-control font-ui text-body md:text-button cursor-pointer ' +
-  'transition duration-200 ease-out motion-reduce:transition-none ' +
+  'transition duration-200 ease-out motion-reduce:active:scale-100! ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text';
 
 const sizes: Record<ButtonSize, string> = {

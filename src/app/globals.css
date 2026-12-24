@@ -106,8 +106,8 @@
 
 /* Вихід першого екрана (Intro.tsx) і поява при скролі (ScrollReveal.tsx) у components/motion: позначені елементи приховані ще до
    запуску скриптів, щоб не блимали. Якщо скрипт не спрацює, через 4 с вони зʼявляться самі.
-   Без скриптів або з вимкненим рухом не ховаємо нічого. */
-@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+   Без скриптів не ховаємо нічого. Зі зменшеним рухом ці елементи лише проявляються. */
+@media screen and (scripting: enabled) {
   [data-intro]:not([data-revealed]),
   [data-reveal]:not([data-revealed]) {
     opacity: 0;
@@ -140,10 +140,9 @@
 ::view-transition-new(site-header) {
   animation: none;
 }
+/* Зменшений рух: перетікання лишається, а переміщення й зміну розмірів шарів вимикаємо. */
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
+  ::view-transition-group(*) {
     animation: none !important;
   }
 }

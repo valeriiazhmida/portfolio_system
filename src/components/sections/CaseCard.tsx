@@ -18,7 +18,7 @@ export function CaseCard({
   const Heading = headingLevel;
 
   return (
-    <li data-reveal="card" className="group relative flex flex-col gap-4 rounded-card border border-accent bg-surface p-6 text-pretty transition-colors duration-200 ease-out hover:border-accent-hover focus-within:border-accent-hover active:bg-canvas motion-reduce:transition-none">
+    <li data-reveal="card" className="group relative flex flex-col gap-4 rounded-card border border-accent bg-surface p-6 text-pretty transition-colors duration-200 ease-out hover:border-accent-hover focus-within:border-accent-hover active:bg-canvas">
       {work.cover && (
         /* Рамка 16/9 лишає всі картки однаковими й не ріже боки, де стоять назви проєктів
            (вужча 16/10 зрізала літери). Вищі обкладинки обрізаються лише знизу. */

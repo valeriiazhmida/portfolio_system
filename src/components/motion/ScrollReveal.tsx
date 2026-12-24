@@ -40,7 +40,9 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
 
   useGSAP(
     (_context, contextSafe) => {
-      if (!contextSafe || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!contextSafe) return;
+      /* Зменшений рух: та сама черга проявлення, але без зсувів, розкриття й руху за скролом. */
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       for (const [kind, { from, to, each, spread, delay }] of Object.entries(reveals)) {
         const targets = gsap.utils
@@ -53,7 +55,7 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
           });
         if (targets.length === 0) continue;
 
-        gsap.set(targets, { ...from, opacity: 0, animation: 'none' });
+        gsap.set(targets, { ...(calm ? {} : from), opacity: 0, animation: 'none' });
         ScrollTrigger.batch(targets, {
           /* Коли верх елемента дійшов до 90% висоти вікна. Не пізніше кінця прокрутки (мінус 1px):
              інакше елементи внизу або на сторінці без прокрутки так і лишилися б прихованими. */
@@ -66,7 +68,7 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
           once: true,
           onEnter: contextSafe((batch: Element[]) => {
             gsap.to(batch, {
-              ...to,
+              ...(calm ? { duration: to.duration } : to),
               opacity: 1,
               delay,
               ease: 'power2.out',
@@ -80,7 +82,7 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
         });
       }
 
-      for (const element of gsap.utils.toArray<HTMLElement>('[data-parallax]', root.current)) {
+      for (const element of calm ? [] : gsap.utils.toArray<HTMLElement>('[data-parallax]', root.current)) {
         const [from, to] = parallax[element.dataset.parallax ?? ''] ?? parallax.float;
         gsap.fromTo(element, from, {
           ...to,

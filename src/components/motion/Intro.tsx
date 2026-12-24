@@ -23,48 +23,50 @@ export function Intro({ children }: { children: ReactNode }) {
 
   useGSAP(
     () => {
-      gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-        /* Показані раніше (повернення на сторінку) вдруге не анімуємо. */
-        const all = gsap.utils.toArray<HTMLElement>('[data-intro]:not([data-revealed])', root.current);
-        /* Скрипт завантажився так пізно, що CSS уже показав вміст: не ховаємо його вдруге. */
-        if (all.length === 0 || getComputedStyle(all[0]).opacity === '1') return;
-        gsap.set(all, { animation: 'none' });
+      /* Зменшений рух: лише проявлення, без зсувів і розкриття. */
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* Показані раніше (повернення на сторінку) вдруге не анімуємо. */
+      const all = gsap.utils.toArray<HTMLElement>('[data-intro]:not([data-revealed])', root.current);
+      /* Скрипт завантажився так пізно, що CSS уже показав вміст: не ховаємо його вдруге. */
+      if (all.length === 0 || getComputedStyle(all[0]).opacity === '1') return;
+      gsap.set(all, { animation: 'none' });
 
-        const timeline = gsap.timeline({ defaults: { ease: 'power2.out' } });
-        let start = 0;
-        for (const { name, duration, next, amount } of parts) {
-          const targets = all.filter((element) => element.dataset.intro === name);
-          if (targets.length === 0) continue;
-          const stagger = { amount: targets.length > 1 ? amount : 0 };
-          const onStart = () => targets.forEach((element) => element.setAttribute('data-revealed', ''));
+      const timeline = gsap.timeline({ defaults: { ease: 'power2.out' } });
+      let start = 0;
+      for (const { name, duration, next, amount } of parts) {
+        const targets = all.filter((element) => element.dataset.intro === name);
+        if (targets.length === 0) continue;
+        const stagger = { amount: targets.length > 1 ? amount : 0 };
+        const onStart = () => targets.forEach((element) => element.setAttribute('data-revealed', ''));
 
-          if (name === 'photo') {
-            timeline.fromTo(
-              targets,
-              { opacity: 0, clipPath: photoHidden },
-              {
-                opacity: 1,
-                clipPath: photoShown,
-                duration,
-                stagger,
-                /* Старт без паузи, мʼякий фініш; на початку край ще прозорий. */
-                ease: 'sine.out',
-                clearProps: 'clipPath',
-                onStart,
-              },
-              start,
-            );
-          } else {
-            timeline.fromTo(
-              targets,
-              { opacity: 0, y: 16 },
-              { opacity: 1, y: 0, duration, stagger, clearProps: 'transform', onStart },
-              start,
-            );
-          }
-          start += next;
+        if (calm) {
+          timeline.fromTo(targets, { opacity: 0 }, { opacity: 1, duration, stagger, onStart }, start);
+        } else if (name === 'photo') {
+          timeline.fromTo(
+            targets,
+            { opacity: 0, clipPath: photoHidden },
+            {
+              opacity: 1,
+              clipPath: photoShown,
+              duration,
+              stagger,
+              /* Старт без паузи, мʼякий фініш; на початку край ще прозорий. */
+              ease: 'sine.out',
+              clearProps: 'clipPath',
+              onStart,
+            },
+            start,
+          );
+        } else {
+          timeline.fromTo(
+            targets,
+            { opacity: 0, y: 16 },
+            { opacity: 1, y: 0, duration, stagger, clearProps: 'transform', onStart },
+            start,
+          );
         }
-      });
+        start += next;
+      }
     },
     { scope: root },
   );

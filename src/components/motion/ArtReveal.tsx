@@ -101,7 +101,8 @@ export function ArtReveal({
     () => {
       const element = root.current;
       if (!element || element.dataset.revealed !== undefined) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      /* Зменшений рух: малюнок і все поруч просто проявляється цілим, без малювання й руху. */
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       /* Скрипт завантажився так пізно, що CSS уже показав малюнок: не ховаємо вдруге. */
       if (getComputedStyle(element).opacity === '1') return;
 
@@ -109,9 +110,14 @@ export function ArtReveal({
         paused: true,
         onStart: () => element.setAttribute('data-revealed', ''),
       });
-      stories[art](timeline, (name) => gsap.utils.toArray<Element>(`[data-art="${name}"]`, element));
-      /* Частини вже в початковому стані, тож саму обгортку можна показати. */
-      gsap.set(element, { opacity: 1, animation: 'none' });
+      if (calm) {
+        gsap.set(element, { opacity: 0, animation: 'none' });
+        timeline.to(element, { opacity: 1, duration: 0.6, ease: 'power2.out' });
+      } else {
+        stories[art](timeline, (name) => gsap.utils.toArray<Element>(`[data-art="${name}"]`, element));
+        /* Частини вже в початковому стані, тож саму обгортку можна показати. */
+        gsap.set(element, { opacity: 1, animation: 'none' });
+      }
 
       ScrollTrigger.create({
         trigger: element,

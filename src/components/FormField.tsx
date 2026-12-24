@@ -28,7 +28,7 @@ export type FormFieldProps = FormFieldOwnProps & (InputFieldProps | TextareaFiel
 
 const base =
   'w-full border-2 px-4 py-2 font-ui text-body text-text md:text-button ' +
-  'transition duration-200 ease-out motion-reduce:transition-none ' +
+  'transition duration-200 ease-out ' +
   'placeholder:text-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 ' +
   'focus-visible:outline-text';
 
