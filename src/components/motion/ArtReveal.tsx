@@ -10,7 +10,7 @@ type Art = 'about' | 'envelope';
 type Part = (name: string) => Element[];
 
 const stories: Record<Art, (timeline: gsap.core.Timeline, part: Part) => void> = {
-  /* «Про мене» на головній: текст, за ним лінія зліва направо, крапка й кнопка. Разом ~1,7 с. */
+  /* «Про мене» на головній: текст, за ним лінія зліва направо, крапка й кнопка. Разом 1,5 с. */
   about: (timeline, part) => {
     /* До `lg` лінії немає: кнопка йде одразу за текстом. */
     const drawn = part('line')[0]?.getClientRects().length;
@@ -21,26 +21,26 @@ const stories: Record<Art, (timeline: gsap.core.Timeline, part: Part) => void> =
     );
     if (drawn) {
       timeline
-        .fromTo(part('line'), { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.9, ease: 'power1.inOut' }, 0.4)
+        .fromTo(part('line'), { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.8, ease: 'power1.inOut' }, 0.35)
         .fromTo(
           part('dot'),
           { scale: 0, transformOrigin: '50% 50%' },
           { scale: 1, duration: 0.4, ease: 'back.out(2)' },
-          1.1,
+          0.95,
         )
         .fromTo(
           part('ring'),
           { scale: 0.4, opacity: 0, transformOrigin: '50% 50%' },
           { scale: 1, opacity: 1, duration: 0.5, ease: 'sine.out' },
-          1.15,
+          1,
         );
     }
     timeline.fromTo(
       part('button'),
       { x: -12, opacity: 0 },
-      { x: 0, opacity: 1, duration: 0.7, ease: 'sine.out' },
+      { x: 0, opacity: 1, duration: 0.6, ease: 'sine.out' },
       /* Кнопка починає проявлятися ще до кінця лінії, щоб між ними не було паузи. */
-      drawn ? 1 : 0.4,
+      drawn ? 0.9 : 0.4,
     );
   },
   /* Конверт вискакує, з нього виїжджає лист, по пунктиру вилітає літачок. */
