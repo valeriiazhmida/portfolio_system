@@ -29,11 +29,10 @@ const reveals: Record<
   },
 };
 
-/* Рух за скролом: `float` — увесь блок, `cover` — картинка всередині рамки з `overflow-hidden`. */
+/* Рух за скролом всього блока. Обкладинки кейсів не рухаємо: для цього їх довелося б обрізати. */
 const parallax: Record<string, [gsap.TweenVars, gsap.TweenVars]> = {
   lift: [{ y: 0 }, { y: -48 }],
   float: [{ y: 24 }, { y: -24 }],
-  cover: [{ yPercent: -4, scale: 1.1 }, { yPercent: 4, scale: 1.1 }],
 };
 
 export function ScrollReveal({ children }: { children: ReactNode }) {

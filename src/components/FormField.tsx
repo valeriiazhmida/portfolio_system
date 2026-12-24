@@ -28,6 +28,7 @@ export type FormFieldProps = FormFieldOwnProps & (InputFieldProps | TextareaFiel
 
 const base =
   'w-full border-2 px-4 py-2 font-ui text-body text-text md:text-button ' +
+  'transition duration-200 ease-out motion-reduce:transition-none ' +
   'placeholder:text-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 ' +
   'focus-visible:outline-text';
 
@@ -35,8 +36,8 @@ const base =
 const singleLine = 'rounded-control';
 const multiLine = 'rounded-card resize-y';
 
-const normal = 'border-text-muted bg-surface hover:border-text';
-const invalid = 'border-danger bg-surface hover:border-danger';
+const normal = 'border-text-muted bg-surface hover:border-text focus-visible:border-accent active:bg-canvas';
+const invalid = 'border-danger bg-surface hover:bg-canvas active:bg-canvas';
 const disabledStyles =
   'border-line bg-canvas text-text-muted cursor-not-allowed placeholder:text-text-muted';
 

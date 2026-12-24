@@ -5,7 +5,9 @@ import type { WorkSummary } from '@/lib/work';
 /* Картка кейсу: обкладинка, назва, роль і рік, теги, короткий опис. Вигляд — як у контентної
    картки, але вона клікабельна: посилання на назві розтягнуте на всю картку (`after:inset-0`),
    тож картка одна ціль для миші й клавіатури, а текст картки не дублюється в посиланні.
-   Hover: назва підкреслюється. Фокус: контур по всій картці. */
+   Hover і фокус: темніша рамка, обкладинка трохи збільшується, при hover назва підкреслюється;
+   фокус ще й дає контур по всій картці. Натискання: фон `canvas`, назва темнішає. Переходи лише
+   кольору на самій картці: її `transform` належить GSAP. */
 export function CaseCard({
   work,
   headingLevel = 'h3',
@@ -16,27 +18,29 @@ export function CaseCard({
   const Heading = headingLevel;
 
   return (
-    <li data-reveal="card" className="group relative flex flex-col gap-4 rounded-card border border-accent bg-surface p-6 text-pretty">
+    <li data-reveal="card" className="group relative flex flex-col gap-4 rounded-card border border-accent bg-surface p-6 text-pretty transition-colors duration-200 ease-out hover:border-accent-hover focus-within:border-accent-hover active:bg-canvas motion-reduce:transition-none">
       {work.cover && (
-        /* Рамка 16/10 лишає всі картки однаковими, хоч обкладинки різних пропорцій. */
+        /* Рамка 16/9 лишає всі картки однаковими й не ріже боки, де стоять назви проєктів
+           (вужча 16/10 зрізала літери). Вищі обкладинки обрізаються лише знизу. */
         <div className="overflow-hidden rounded-card">
+        <div className="transition-transform duration-300 ease-out group-focus-within:scale-102 group-hover:scale-102 group-active:scale-100 motion-reduce:scale-100! motion-reduce:transition-none">
         <Image
-          data-parallax="cover"
           src={work.cover.src}
           width={work.cover.width}
           height={work.cover.height}
           alt={work.coverAlt}
           unoptimized={work.cover.unoptimized}
           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-          className="aspect-cover w-full object-cover object-top"
+          className="aspect-video w-full object-cover object-top"
         />
+        </div>
         </div>
       )}
       <div className="flex flex-col gap-3">
         <Heading className="text-lead font-medium text-accent">
           <Link
             href={`/work/${work.slug}`}
-            className="underline-offset-4 group-hover:underline after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-text"
+            className="underline-offset-4 transition-colors duration-200 group-hover:underline group-active:text-accent-hover after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-text"
           >
             {work.title}
           </Link>

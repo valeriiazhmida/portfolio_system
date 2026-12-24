@@ -83,10 +83,9 @@ async function CaseContent({ params }: Pick<PageProps<'/work/[slug]'>, 'params'>
               height={work.cover.height}
               alt={work.coverAlt}
               priority
-              data-parallax="cover"
               unoptimized={work.cover.unoptimized}
               sizes="(min-width: 1320px) 1320px, 100vw"
-              className="aspect-cover w-full object-cover object-top"
+              className="aspect-video w-full object-cover object-top"
             />
             </div>
           )}

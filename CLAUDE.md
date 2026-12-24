@@ -16,7 +16,7 @@
 - Вихід першого екрана — `Intro` (`src/components/motion/Intro.tsx`): огортає перший екран сторінки, а елементи позначаються `data-intro="label" | "title" | "text" | "actions" | "photo"`. Порядок і тривалість (до 1,5 с) задані там; відсутні частини пропускаються. Заголовок ділиться на слова через `IntroWords`.
 - `data-intro` ставимо лише всередині `Intro`: CSS у `globals.css` ховає ці елементи ще до скриптів, щоб екран не блимав (через 4 с без скрипта вони зʼявляються самі). Це свідомо відсуває LCP, тож після змін перевіряємо PageSpeed.
 
-- Поява при скролі — `ScrollReveal` (`src/components/motion/ScrollReveal.tsx`): огортає вміст сторінки (і футер у layout). Позначки: `data-reveal="title"` (через `<IntroWords scroll>`), `"item"` (картки, рядки, абзаци), `"card"` (картки кейсів, з довшою чергою), `"line"` (лінія — окремий `span`, не `border-t`), `"wipe"` (блок із лінією ліворуч), `"photo"`; рух за скролом — `data-parallax="lift" | "float" | "cover"`. Одна поява 500–800 мс.
+- Поява при скролі — `ScrollReveal` (`src/components/motion/ScrollReveal.tsx`): огортає вміст сторінки (і футер у layout). Позначки: `data-reveal="title"` (через `<IntroWords scroll>`), `"item"` (картки, рядки, абзаци), `"card"` (картки кейсів, з довшою чергою), `"line"` (лінія — окремий `span`, не `border-t`), `"wipe"` (блок із лінією ліворуч), `"photo"`; рух за скролом — `data-parallax="lift" | "float"`. Одна поява 500–800 мс.
 - Ілюстрації з власним сценарієм — `ArtReveal` (`src/components/motion/ArtReveal.tsx`): частини SVG позначаються `data-art`; повна сцена може тривати довше за 800 мс.
 - Кожен елемент зʼявляється один раз: анімація ставить `data-revealed`, і CSS його більше не ховає. Нову секцію позначай так само; не став позначки на елементи, які React замінює під час роботи (повідомлення форми).
 
@@ -69,7 +69,7 @@
 
 - Відступи в компонентах: 8, 12, 16, 24, 32 px — числа 2, 3, 4, 6, 8 (`p-4`, `gap-2`, `px-6 py-3`).
 - Радіуси: `rounded-control` (кнопки, поля, пункти меню; повне заокруглення), `rounded-card` (16px, картки, випадне меню, багаторядкове поле).
-- Пропорції: `aspect-cover` (16/10), `aspect-portrait` (4/5), `aspect-hero` (2/1), `aspect-avatar` (1/1).
+- Пропорції: `aspect-video` (16/9, обкладинки кейсів; не обрізай їх збільшенням — на них є написи), `aspect-cover` (16/10), `aspect-portrait` (4/5), `aspect-hero` (2/1), `aspect-avatar` (1/1).
 - Токени розкладки, лише для сторінок: `max-w-page` (`--container-page`, 1320px) і `--spacing-section` (60px, відстань між великими секціями, наприклад `py-section`).
 - Перший екран: `min-h-first-screen` (вікно без шапки; висота шапки з відступом — `--header-height` у `globals.css`, 73px до `lg`, 65px від `lg`; змінюєш шапку — онови).
 - Тіні: `shadow-control` — лише під основною кнопкою; `shadow-photo` — лише під фото першого екрана. Колір у `shadow-control` (`rgb(79 70 229)`) не збігається з `accent`.
@@ -89,8 +89,8 @@
 
 Лежать у `src/components/`, поруч файл історії `*.stories.tsx`. Усі експортуються іменованим експортом.
 
-- **Button** (`Button.tsx`) — `variant`: `primary` (`bg-accent`) | `secondary` (межа, без заливки); `size`: `md` | `lg`. Стани: default, hover, focus-visible, disabled. З `href` рендериться `<a>` з тим самим виглядом; `download` разом з `href` завантажує файл. Вимкнена: проп `disabled` ставить `aria-disabled`, не атрибут `disabled`; `disabledReason` показує пояснення під кнопкою.
-- **FormField** (`FormField.tsx`) — текстове поле; `label` над полем, `error` під полем (іконка, `text-danger`, `role="alert"`, прихований префікс `errorPrefix`, типово «Помилка:»). `hint` — підказка під полем (поки є помилка, замість неї помилка); `counter` — лічильник праворуч, `counterOver` робить його `text-danger`. `multiline` дає `textarea` з `rounded-card`; `autoComplete` та інші атрибути передаються полю; власний `id` — для посилань зі зведення помилок. Стани: default, hover, focus-visible, disabled, error.
+- **Button** (`Button.tsx`) — `variant`: `primary` (`bg-accent`) | `secondary` (межа, без заливки); `size`: `md` | `lg`. Стани: default, hover, focus-visible, active, disabled. З `href` рендериться `<a>` з тим самим виглядом; `download` разом з `href` завантажує файл. Вимкнена: проп `disabled` ставить `aria-disabled`, не атрибут `disabled`; `disabledReason` показує пояснення під кнопкою.
+- **FormField** (`FormField.tsx`) — текстове поле; `label` над полем, `error` під полем (іконка, `text-danger`, `role="alert"`, прихований префікс `errorPrefix`, типово «Помилка:»). `hint` — підказка під полем (поки є помилка, замість неї помилка); `counter` — лічильник праворуч, `counterOver` робить його `text-danger`. `multiline` дає `textarea` з `rounded-card`; `autoComplete` та інші атрибути передаються полю; власний `id` — для посилань зі зведення помилок. Стани: default, hover, focus-visible, active, disabled, error.
 - **Navigation** (`Navigation.tsx`, клієнтський) — ім'я (`Logo`) зліва на `/`, пункти `items` через `Link`; активний визначається з адреси (`usePathname`, `aria-current="page"`, пункт лишається активним і на вкладених адресах: `/work` на `/work/<slug>`, `text-accent` з підкресленням). Від `lg` у рядок; на вужчому екрані кнопка «Меню» (disclosure), меню поверх контенту, закривається Escape, натисканням пункту і зі зміною адреси; `menuExtra` — додатковий вміст унизу цього меню (перемикач мови).
 - **TextLink** (`TextLink.tsx`) — текстове посилання без заливки; `variant`: `body` (тіло сторінки, завжди підкреслене) | `nav` (меню шапки й футера, без підкреслення; `current` — `accent` з підкресленням 2 px). Hover `text-accent`, натискання `text-accent-hover`, фону на hover немає. Сторінки сайту відкриває через `Link`; `disabled` ставить `aria-disabled` і прибирає перехід. Класи `bodyLink`, `navLink` звідси беруть `sectionLink` і `Navigation`; футер показує меню через `FooterNavigation` з `Navigation.tsx`.
 - **Logo** (`Logo.tsx`) — посилання на початок сторінки (`Link`); hover `text-accent`; `current` — стан поточної сторінки.
@@ -106,7 +106,7 @@
 4. Довільні значення в квадратних дужках заборонені: `p-[13px]`, `h-[150px]`, `text-[#fff]`.
 5. Нові кольори не додаємо.
 6. Використовуй готові компоненти замість нових; новий компонент — лише якщо готового немає.
-7. Кожен інтерактивний елемент має стани default, hover, focus і disabled; поле форми ще й помилку.
+7. Кожен інтерактивний елемент має стани default, hover, focus, active і disabled; поле форми ще й помилку. Переходи між станами — Tailwind (`transition`, 150–300 мс, `motion-reduce:transition-none`), без GSAP.
 8. Вимкнену кнопку робимо через `aria-disabled` з поясненням (`disabledReason`), не через `disabled`.
 9. Картинки лежать у `src/assets/` і імпортуються (`import photo from '@/assets/hero-photo.png'`), не з `public` за рядком.
 10. Після змін у компонентах оновлюй його історію й документацію в Storybook (скіл `storybook`).

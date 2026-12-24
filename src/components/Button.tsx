@@ -24,6 +24,7 @@ export interface ButtonProps
 
 const base =
   'inline-flex items-center justify-center rounded-control font-ui text-body md:text-button cursor-pointer ' +
+  'transition duration-200 ease-out motion-reduce:transition-none ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text';
 
 const sizes: Record<ButtonSize, string> = {
@@ -33,9 +34,9 @@ const sizes: Record<ButtonSize, string> = {
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    'bg-accent text-on-accent shadow-control hover:bg-accent-hover hover:shadow-none',
+    'bg-accent text-on-accent shadow-control hover:bg-accent-hover hover:shadow-none active:bg-accent-hover active:scale-98',
   secondary:
-    'border-2 border-text-muted bg-transparent text-text hover:bg-surface',
+    'border-2 border-text-muted bg-transparent text-text hover:border-text hover:bg-surface active:bg-line active:scale-98',
 };
 
 const disabledStyles: Record<ButtonVariant, string> = {
