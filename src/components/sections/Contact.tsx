@@ -1,10 +1,9 @@
 import { IntroWords } from '@/components/motion/IntroWords';
-import Link from 'next/link';
+import { Button } from '@/components/Button';
 import { ContactFormCard } from './ContactFormCard';
-import { sectionLink } from './sectionLink';
 
 /* Заголовок над карткою з формою. Сама картка — `ContactFormCard`, спільна з `/contact`.
-   Під карткою посилання на /contact. */
+   Під карткою кнопка на /contact. */
 export function Contact() {
   return (
     <section
@@ -15,12 +14,14 @@ export function Contact() {
         <IntroWords scroll text="Співпраця" />
       </h2>
       <ContactFormCard />
-      <p data-reveal="item" className="text-lead font-normal text-text-muted">
-        Інші способи зв&apos;язку — на сторінці{' '}
-        <Link href="/contact" className={sectionLink}>
+      <div data-reveal="item" className="flex flex-wrap items-center gap-4">
+        <p className="text-lead font-normal text-text-muted">
+          Інші способи зв&apos;язку — на сторінці
+        </p>
+        <Button href="/contact" variant="secondary">
           Контакти
-        </Link>
-      </p>
+        </Button>
+      </div>
     </section>
   );
 }

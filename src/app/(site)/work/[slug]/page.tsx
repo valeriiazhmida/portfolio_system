@@ -2,13 +2,13 @@ import { PageTransition } from '@/components/motion/PageTransition';
 import { ScrollReveal } from '@/components/motion/ScrollReveal';
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { Intro } from '@/components/motion/Intro';
 import { IntroWords } from '@/components/motion/IntroWords';
 import { CaseBody } from '@/components/sections/CaseBody';
 import { CaseGrid } from '@/components/sections/CaseCard';
-import { TextLink } from '@/components/TextLink';
 import { defaultOgImage, pageMetadata } from '@/lib/seo';
 import { getPublishedWork, getWorkCase, getWorkList } from '@/lib/work';
 
@@ -42,36 +42,58 @@ async function CaseContent({ params }: Pick<PageProps<'/work/[slug]'>, 'params'>
   return (
     <ScrollReveal>
       <Intro>
-        <section className="flex flex-col gap-6 pt-4 font-ui text-body text-text lg:pt-8">
-          <div data-intro="label" className="-ml-3 self-start"><TextLink href="/work">
-            ← Усі роботи
-          </TextLink></div>
-          <div className="flex flex-col gap-4">
-            <h1 className="font-heading text-heading text-text md:text-display-sm lg:text-display-md xl:text-display">
-              <IntroWords text={work.title} />
-            </h1>
-            <dl data-intro="text" className="flex flex-wrap gap-x-8 gap-y-2">
-              <div>
-                <dt className="text-caption text-text-muted">Роль</dt>
-                <dd>{work.role}</dd>
-              </div>
-              <div>
-                <dt className="text-caption text-text-muted">Рік</dt>
-                <dd>{work.year}</dd>
-              </div>
-            </dl>
-            {work.tags.length > 0 && (
-              <ul data-intro="text" aria-label="Теги" className="flex flex-wrap gap-2">
-                {work.tags.map((tag) => (
-                  <li
-                    key={tag}
-                    className="rounded-control border border-line px-3 py-2 text-caption text-text"
-                  >
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-            )}
+        <section className="flex flex-col gap-6 pt-2 font-ui text-body text-text">
+          {/* Стрілка й заголовок ближче одне до одного, ніж решта блоків. */}
+          <div className="flex flex-col gap-2">
+            {/* Лише стрілка, стани — як в іконки копіювання пошти на /contact. */}
+            <div data-intro="label" className="-ml-3 self-start">
+              <Link
+                href="/work"
+                aria-label="Усі роботи"
+                title="Усі роботи"
+                className="inline-flex rounded-control p-2 text-text hover:bg-surface hover:text-accent active:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="size-8"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 12H4m7-7-7 7 7 7" />
+                </svg>
+              </Link>
+            </div>
+            <div className="flex flex-col gap-4">
+              <h1 className="font-heading text-heading text-text md:text-display-sm lg:text-display-md xl:text-display">
+                <IntroWords text={work.title} />
+              </h1>
+              <dl data-intro="text" className="flex flex-wrap gap-x-8 gap-y-2">
+                <div>
+                  <dt className="text-caption text-text-muted">Роль</dt>
+                  <dd>{work.role}</dd>
+                </div>
+                <div>
+                  <dt className="text-caption text-text-muted">Рік</dt>
+                  <dd>{work.year}</dd>
+                </div>
+              </dl>
+              {work.tags.length > 0 && (
+                <ul data-intro="text" aria-label="Теги" className="flex flex-wrap gap-2">
+                  {work.tags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="rounded-control border border-line px-3 py-2 text-caption text-text"
+                    >
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </div>
           <div data-intro="text" className="border-l-4 border-accent pl-4 md:w-3/4">
             <p className="text-lead font-normal lg:text-subheading">{work.summary}</p>

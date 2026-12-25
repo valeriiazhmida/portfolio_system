@@ -1,4 +1,5 @@
-import { useId, type ButtonHTMLAttributes, type MouseEvent } from 'react';
+import Link from 'next/link';
+import { useId,type ButtonHTMLAttributes, type MouseEvent } from 'react';
 
 export type ButtonVariant = 'primary' | 'secondary';
 export type ButtonSize = 'md' | 'lg';
@@ -14,8 +15,8 @@ export interface ButtonProps
   /** Пояснення під вимкненою кнопкою, звʼязане з нею через aria-describedby. */
   disabledReason?: string;
   /**
-   * Якщо задано, замість `<button>` рендериться посилання `<a>` з тим самим
-   * виглядом. Для дій, що ведуть на секцію чи сторінку. Не поєднується з `disabled`.
+   * Якщо задано, замість `<button>` рендериться посилання з тим самим
+   * виглядом (сторінки сайту — через `Link`). Для дій, що ведуть на секцію чи сторінку. Не поєднується з `disabled`.
    */
   href?: string;
   /** Разом з `href`: посилання завантажує файл. Рядок задає назву збереженого файлу. */
@@ -82,14 +83,21 @@ export function Button({
     .join(' ');
 
   if (href !== undefined) {
+    const linkClasses = [base, sizes[size], variants[variant], className]
+      .filter(Boolean)
+      .join(' ');
+
+    /* Сторінки сайту відкриваємо через `Link` (з переходом між сторінками); якорі, файли й зовнішні адреси — звичайним `<a>`. */
+    if (!download && href.startsWith('/') && !/\.\w+$/.test(href)) {
+      return (
+        <Link href={href} className={linkClasses}>
+          {children}
+        </Link>
+      );
+    }
+
     return (
-      <a
-        href={href}
-        download={download}
-        className={[base, sizes[size], variants[variant], className]
-          .filter(Boolean)
-          .join(' ')}
-      >
+      <a href={href} download={download} className={linkClasses}>
         {children}
       </a>
     );

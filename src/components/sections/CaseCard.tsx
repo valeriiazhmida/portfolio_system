@@ -5,8 +5,8 @@ import type { WorkSummary } from '@/lib/work';
 /* Картка кейсу: обкладинка, назва, роль і рік, теги, короткий опис. Вигляд — як у контентної
    картки, але вона клікабельна: посилання на назві розтягнуте на всю картку (`after:inset-0`),
    тож картка одна ціль для миші й клавіатури, а текст картки не дублюється в посиланні.
-   Hover і фокус: темніша рамка, обкладинка трохи збільшується, при hover назва підкреслюється;
-   фокус ще й дає контур по всій картці. Натискання: фон `canvas`, назва темнішає. Переходи лише
+   Hover і фокус: обкладинка трохи збільшується, при hover назва підкреслюється, колір рамки не
+   змінюється; фокус ще й дає контур по всій картці. Натискання: фон `canvas`, назва темнішає. Переходи лише
    кольору на самій картці: її `transform` належить GSAP. */
 export function CaseCard({
   work,
@@ -18,11 +18,12 @@ export function CaseCard({
   const Heading = headingLevel;
 
   return (
-    <li data-reveal="card" className="group relative flex flex-col gap-4 rounded-card border border-accent bg-surface p-6 text-pretty transition-colors duration-200 ease-out hover:border-accent-hover focus-within:border-accent-hover active:bg-canvas">
+    <li data-reveal="card" className="group relative flex flex-col gap-4 rounded-card border border-accent bg-surface p-6 text-pretty transition-colors duration-200 ease-out active:bg-canvas">
       {work.cover && (
         /* Рамка 16/9 лишає всі картки однаковими й не ріже боки, де стоять назви проєктів
-           (вужча 16/10 зрізала літери). Вищі обкладинки обрізаються лише знизу. */
-        <div className="overflow-hidden rounded-card">
+           (вужча 16/10 зрізала літери). Вищі обкладинки обрізаються лише знизу.
+           Тонка світло-синя межа (`accent` 25%), щоб світла обкладинка не зливалася з карткою. */
+        <div className="overflow-hidden rounded-card border border-accent/25">
         <div className="transition-transform duration-300 ease-out group-focus-within:scale-102 group-hover:scale-102 group-active:scale-100 motion-reduce:scale-100! motion-reduce:transition-none">
         <Image
           src={work.cover.src}

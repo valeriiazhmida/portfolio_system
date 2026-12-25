@@ -1,10 +1,9 @@
 import { IntroWords } from '@/components/motion/IntroWords';
-import Link from 'next/link';
+import { Button } from '@/components/Button';
 import { getWorkList } from '@/lib/work';
 import { CaseGrid } from './CaseCard';
-import { sectionLink } from './sectionLink';
 
-/* Блок робіт на головній: опубліковані кейси з Keystatic за порядком і посилання на /work.
+/* Блок робіт на головній: опубліковані кейси з Keystatic за порядком і кнопка на /work.
    Без жодного кейсу лишається тільки якір, `-mb-section` прибирає подвійний відступ. */
 export async function Cases() {
   const works = await getWorkList();
@@ -17,10 +16,10 @@ export async function Cases() {
         <IntroWords scroll text="Мої проєкти" />
       </h2>
       <CaseGrid works={works} />
-      <div data-reveal="item" className="self-start">
-        <Link href="/work" className={sectionLink}>
+      <div data-reveal="item" className="flex justify-center">
+        <Button href="/work" variant="secondary">
           Усі роботи
-        </Link>
+        </Button>
       </div>
     </section>
   );
