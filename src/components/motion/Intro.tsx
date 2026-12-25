@@ -5,6 +5,7 @@ import { gsap, useGSAP } from '@/lib/gsap';
 
 /* Вихід першого екрана. Елементи позначаються атрибутом `data-intro`, до старту їх ховає CSS
    (globals.css), тому екран не блимає. Відсутні частини пропускаються без паузи.
+   Вихід програється при кожному відкритті сторінки, зокрема після повернення на неї.
    Найдовший вихід (усі п'ять частин) триває 1,5 с. */
 const parts = [
   { name: 'label', duration: 0.3, next: 0.08, amount: 0 },
@@ -25,7 +26,6 @@ export function Intro({ children }: { children: ReactNode }) {
     () => {
       /* Зменшений рух: лише проявлення, без зсувів і розкриття. */
       const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      /* Показані раніше (повернення на сторінку) вдруге не анімуємо. */
       const all = gsap.utils.toArray<HTMLElement>('[data-intro]:not([data-revealed])', root.current);
       /* Скрипт завантажився так пізно, що CSS уже показав вміст: не ховаємо його вдруге. */
       if (all.length === 0 || getComputedStyle(all[0]).opacity === '1') return;
@@ -67,6 +67,10 @@ export function Intro({ children }: { children: ReactNode }) {
         }
         start += next;
       }
+
+      /* Ідемо зі сторінки (Next.js її не видаляє, а ховає): знімаємо позначки, щоб CSS знову
+         сховав елементи й після повернення вихід програвся з початку, без блимання. */
+      return () => all.forEach((element) => element.removeAttribute('data-revealed'));
     },
     { scope: root },
   );

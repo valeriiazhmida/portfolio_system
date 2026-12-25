@@ -52,7 +52,7 @@
 
 ## Компоненти системи
 
-`Logo`, `Navigation`, `LanguageSwitcher`, `TextLink`. Секції `Header` і `Footer` лежать у `src/components/sections/`.
+`Logo`, `Navigation`, `LanguageSwitcher`, `TextLink`. Секції `Header` і `Footer` лежать у `src/components/sections/`; пункти меню обох — у `navItems.ts` поруч.
 
 ## Посилання, що поки нікуди не ведуть
 
